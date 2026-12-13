@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Anything not matched below is denied. Server code (Admin SDK) bypasses these rules.
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && request.auth.token.email_verified == true
+        && request.auth.token.get('role', '') in ['admin', 'superadmin'];
+    }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    function isPublic() {
+      return resource.data.get('published', false) == true && resource.data.get('deleted', false) == false;
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow update: if isOwner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['displayName', 'phone', 'notificationPrefs', 'updatedAt'])
+        && request.resource.data.get('displayName', '') is string
+        && request.resource.data.get('displayName', '').size() <= 100
+        && request.resource.data.get('phone', '') is string
+        && request.resource.data.get('phone', '').size() <= 20
+        && request.resource.data.get('notificationPrefs', {}) is map
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    match /causes/{id}        { allow read: if isPublic() || isAdmin(); }
+    match /projects/{id}      { allow read: if isPublic() || isAdmin(); }
+    match /projectUpdates/{id}{ allow read: if isPublic() || isAdmin(); }
+    match /sidebarAds/{id}    { allow read: if isPublic() || isAdmin(); }
+    match /news/{id}          { allow read: if isAdmin() || (isPublic() && resource.data.publishedAt <= request.time); }
+    match /annualReports/{id} { allow read: if isAdmin(); }
+    match /testimonials/{id}  { allow read: if isPublic() || isAdmin(); }
+    match /siteSettings/public{ allow read: if true; }
+    match /siteSettings/{id}  { allow read: if isAdmin(); }
+
+    match /donations/{id}     { allow read: if isAdmin() || (signedIn() && resource.data.donorId == request.auth.uid); }
+    match /notifications/{id} { allow read: if signedIn() && resource.data.userId == request.auth.uid; }
+    match /volunteers/{id}    { allow read: if isAdmin() || isOwner(id); }
+
+    match /volunteerApplications/{id} { allow read: if isAdmin(); }
+    match /contactMessages/{id}       { allow read: if isAdmin(); }
+    match /newsletterSubscribers/{id} { allow read: if isAdmin(); }
+    match /paymentTransactions/{id}   { allow read: if isAdmin(); }
+    match /activityLogs/{id}          { allow read: if isAdmin(); }
+    match /roles/{id}                 { allow read: if isAdmin(); }
+    // No client writes anywhere except the owner's profile fields above.
+  }
+}

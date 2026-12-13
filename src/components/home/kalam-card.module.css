@@ -1,0 +1,43 @@
+.card{--beat:1.2s;position:relative;margin-inline:auto;width:min(100%,calc(80vh*2/3),480px);aspect-ratio:2/3;container-type:inline-size;overflow:hidden;border-radius:5%/3.34%;
+  background:radial-gradient(ellipse 85% 70% at 50% 49%,var(--color-brand-800) 0%,var(--color-brand-900) 45%,var(--color-brand-950) 100%);
+  box-shadow:0 18px 48px rgba(0,0,0,.55)}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;
+  background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.rays{position:absolute;left:50%;top:49%;width:0;height:0;z-index:1;pointer-events:none;animation:rayPulse var(--beat) ease-in-out infinite}
+.rl{position:absolute;display:block;width:200cqw;height:200cqw;left:-100cqw;top:-100cqw}
+.rl.ra{animation:spin 140s linear infinite;opacity:.9}
+.rl.rb{animation:spin 190s linear infinite reverse;opacity:.8}
+.rl.rc{animation:spin 110s linear infinite;opacity:.65}
+.dust{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.halo{position:absolute;left:50%;top:49%;width:80cqw;height:80cqw;margin:-40cqw 0 0 -40cqw;z-index:2;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,130,95,.38) 0%,rgba(255,205,120,.2) 30%,rgba(255,225,150,0) 68%);animation:halo var(--beat) ease-in-out infinite}
+.part{position:absolute;left:50%;transform:translate(-50%,-50%);z-index:3}
+.beat{position:relative;transform-origin:50% 50%;animation:beat var(--beat) ease-in-out infinite;animation-delay:var(--d,0s);--glow:255,90,70}
+.part :global(img){display:block;width:100%;height:auto}
+.hoo{top:14%;width:32%;--d:.12s}
+.hoo .beat,.muh .beat{--glow:120,255,170}
+.allah{top:49%;width:58%}
+.allah .lt{position:absolute;width:82%;left:46.5%;top:49%;transform:translate(-50%,-50%)}
+.muh{top:85%;width:64%;--d:.2s}
+.muh .lt{position:absolute;width:83%;left:50.5%;top:53%;transform:translate(-50%,-50%)}
+.hoo .beat{--d:.12s}.muh .beat{--d:.2s}
+@keyframes beat{
+  0%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(var(--glow),0))}
+  14%{transform:scale(1.085);filter:drop-shadow(0 0 2.4cqw rgba(var(--glow),.75))}
+  28%{transform:scale(1);filter:drop-shadow(0 0 .6cqw rgba(var(--glow),.2))}
+  42%{transform:scale(1.055);filter:drop-shadow(0 0 1.8cqw rgba(var(--glow),.55))}
+  70%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(var(--glow),0))}}
+@keyframes halo{0%,70%,100%{opacity:.25;transform:scale(.92)}14%{opacity:1;transform:scale(1.12)}28%{opacity:.4;transform:scale(.98)}42%{opacity:.8;transform:scale(1.07)}}
+@keyframes rayPulse{0%,70%,100%{opacity:.78}14%{opacity:1}28%{opacity:.85}42%{opacity:.96}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shimmer{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes flicker{0%,100%{opacity:.75}22%{opacity:.45}38%{opacity:.95}61%{opacity:.55}80%{opacity:.9}}
+@keyframes beatSoft{0%,100%{transform:scale(1)}20%{transform:scale(1.025)}45%{transform:scale(1.015)}}
+@media (prefers-reduced-motion:reduce){
+  .rl,.rays{animation:none}
+  .beat{animation-name:beatSoft;filter:none}
+  .halo{animation:none;opacity:.5}}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:7;pointer-events:none;box-shadow:0 0 0 .45cqw rgba(200,166,75,.6) inset,0 0 0 1.6cqw rgba(0,0,0,.4) inset,0 0 0 1.9cqw rgba(200,166,75,.18) inset}
+
+
+.urdu{letter-spacing:0;word-spacing:.08em;font-family:var(--font-urdu),serif;font-weight:400}

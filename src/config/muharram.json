@@ -1,0 +1,15 @@
+{
+  "slug": "muharram",
+  "title": "Muharram Appeal",
+  "summary": "Give the gift of compassion this Muharram.",
+  "phone": "+44 7977 591061",
+  "options": ["Chicken", "Biryani", "Daleem", "Mutton", "One Cow Share"],
+  "body": [
+    { "type": "heading", "text": "The sacred month of Muharram" },
+    { "type": "paragraph", "text": "Muharram opens the Islamic year and is one of its four sacred months. It is a time to remember the sacrifice and patience shown at Karbala, and to care for people in need." },
+    { "type": "heading", "text": "Hot meals for families" },
+    { "type": "paragraph", "text": "Your gift helps provide warm cooked food to families facing hunger, especially around the 10th of Muharram (Ashura)." },
+    { "type": "heading", "text": "Clean water" },
+    { "type": "paragraph", "text": "In memory of the thirst endured at Karbala, the appeal also supports water hand pumps that give communities lasting access to water." }
+  ]
+}
