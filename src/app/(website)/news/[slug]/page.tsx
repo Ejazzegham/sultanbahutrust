@@ -64,7 +64,7 @@ export default async function ArticlePage({ params }: Props) {
               <MediaImage src={article.imageUrl} alt={article.imageAlt ?? article.title} sizes="(min-width:768px) 48rem, 100vw" priority />
             </div>
           </Reveal>
-          <p className="mt-10 border-l-4 border-gold-500 pl-5 font-serif text-xl leading-relaxed text-brand-900 sm:text-2xl">{article.excerpt}</p>
+          <p dir="auto" className="mt-10 border-l-4 border-gold-500 pl-5 font-serif text-xl leading-relaxed text-brand-900 sm:text-2xl">{article.excerpt}</p>
           <div className="mt-8 text-lg leading-8"><ContentBlocks blocks={article.body} /></div>
           <div className="mt-12 flex flex-col gap-5 rounded-3xl border border-line bg-brand-50/60 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
             <div className="flex items-center gap-3">

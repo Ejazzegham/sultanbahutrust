@@ -15,9 +15,6 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   founder: "Hazrat Sakhi Sultan Fiaz ul Hassan Sarwari Qadri",
   techPartner: { name: "Bahu Technology", url: "https://bahutechnology.vercel.app" },
-  showSampleNotice: process.env.NEXT_PUBLIC_SHOW_SAMPLE_NOTICE !== "false",
-  /** Flip to "true" once Firestore (Phase 3/4) is storing contact + volunteer submissions. Until then forms show an honest notice. */
-  formsConnected: process.env.NEXT_PUBLIC_FORMS_CONNECTED === "true",
   /** Admin-configured Google Maps embed URL (moves to Settings in Phase 6). Only google.com/maps/embed URLs are accepted. */
   mapEmbedUrl: (process.env.NEXT_PUBLIC_MAP_EMBED_URL || "").startsWith("https://www.google.com/maps/embed")
     ? (process.env.NEXT_PUBLIC_MAP_EMBED_URL as string)

@@ -9,6 +9,7 @@ import { PageHero } from "@/components/common/page-hero";
 import { FacebookIcon, InstagramIcon, LinkedinIcon, XIcon, YoutubeIcon } from "@/components/common/social-icons";
 import { ContactForm } from "@/components/forms/contact-form";
 import { siteConfig } from "@/config/site";
+import { adminReady } from "@/lib/firebase/admin";
 import { pageMetadata } from "@/lib/seo";
 import { listFaqs } from "@/services/content";
 
@@ -117,7 +118,7 @@ export default async function ContactPage() {
             <section aria-labelledby="contact-form-title" className="p-6 sm:p-10 lg:p-12">
               <h2 id="contact-form-title" className="text-3xl font-semibold">Send a message</h2>
               <p className="mt-2 text-sm text-muted">Fields marked with * are required.</p>
-              <div className="mt-7"><ContactForm connected={siteConfig.formsConnected} /></div>
+              <div className="mt-7"><ContactForm connected={adminReady} /></div>
             </section>
           </div>
         </Reveal>

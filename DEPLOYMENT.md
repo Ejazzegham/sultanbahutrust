@@ -15,7 +15,6 @@
 6. Deploy rules and indexes:
    `npx firebase-tools login`
    `npx firebase-tools deploy --only firestore --project YOUR_PROJECT_ID`
-7. Set `NEXT_PUBLIC_FORMS_CONNECTED=true`.
 
 ## 3. First administrator
 1. Register on the website and verify the email.
@@ -41,7 +40,7 @@
 
 ## 7. Before launch
 - `npm test`, `npm run typecheck`, `npm run lint`, `npm run build`
-- Delete sample content and set `NEXT_PUBLIC_SHOW_SAMPLE_NOTICE=false`.
+- Delete any sample content.
 - Enter verified organization details and have the Privacy Policy and Terms reviewed.
 - Test on the live site: register, verify, password reset, contact, volunteer, donation and confirmation, receipt, image upload, admin edit.
 - Check on a phone that a normal user cannot open `/admin`.

@@ -1,5 +1,26 @@
 @import "tailwindcss";
 
+/* Urdu / Arabic-script text anywhere on the site (news, causes, projects, admin…) uses Jameel Noori Nastaleeq.
+   The unicode-range means the file is only downloaded on pages that actually contain Urdu,
+   and English text keeps Plus Jakarta Sans. */
+@font-face {
+  font-family: "Jameel Noori Nastaleeq";
+  src: url("./fonts/jameel-noori-nastaleeq-kasheeda.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+2010-2011, U+25CC;
+}
+
+@font-face {
+  font-family: "Jameel Noori Nastaleeq";
+  src: url("./fonts/jameel-noori-nastaleeq-kasheeda.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+2010-2011, U+25CC;
+}
+
 @theme {
   --color-brand-950: #03281a;
   --color-brand-900: #054a2b;
@@ -16,8 +37,8 @@
   --color-muted: #64746a;
   --color-line: #dbe7de;
 
-  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Jameel Noori Nastaleeq", "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Jameel Noori Nastaleeq", "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
 
   --radius-card: 1rem;
   --shadow-card: 0 1px 2px rgb(7 91 53 / 0.06), 0 8px 24px -12px rgb(7 91 53 / 0.18);
@@ -258,4 +279,13 @@
   .sky-star, .sky-star-html, .sky-halo, .sky-window { animation: none !important; }
   .sky-star, .sky-star-html { opacity: 0.7; }
   .sky-lantern { animation: none !important; opacity: 0; }
+}
+
+/* Urdu (Nastaleeq) has tall, stacked marks: give right-to-left / Urdu text generous line height and no
+   letter-spacing so nothing is clipped. Unlayered on purpose so it wins over Tailwind's leading-* utilities.
+   :dir(rtl) also matches dir="auto" elements that resolve to right-to-left. */
+:lang(ur), :lang(pa-PK), :dir(rtl) {
+  letter-spacing: 0 !important;
+  line-height: 2.1 !important;
+  word-spacing: 0.05em;
 }

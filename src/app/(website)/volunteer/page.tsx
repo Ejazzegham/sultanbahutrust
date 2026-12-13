@@ -5,7 +5,7 @@ import { BookOpen, CalendarHeart, ClipboardCheck, HeartHandshake, Megaphone, Use
 import { Container } from "@/components/common/container";
 import { PageHero } from "@/components/common/page-hero";
 import { VolunteerForm } from "@/components/forms/volunteer-form";
-import { siteConfig } from "@/config/site";
+import { adminReady } from "@/lib/firebase/admin";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -75,7 +75,7 @@ export default function VolunteerPage() {
           <section aria-labelledby="vol-form-title" className={`${card} border-t-4 border-t-gold-500 p-5 sm:p-9`}>
             <h2 id="vol-form-title" className="text-3xl font-semibold text-brand-900">Volunteer registration</h2>
             <p className="mt-2 text-sm text-muted">Fields marked * are required.</p>
-            <div className="mt-6"><VolunteerForm connected={siteConfig.formsConnected} /></div>
+            <div className="mt-6"><VolunteerForm connected={adminReady} /></div>
           </section>
           <aside aria-labelledby="faq-title" className="space-y-3 lg:sticky lg:top-24 lg:self-start">
             <h2 id="faq-title" className="text-2xl font-semibold">Common questions</h2>

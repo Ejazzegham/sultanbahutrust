@@ -32,7 +32,7 @@ Requires Node.js 22+ (22.18+ for `npm run seed`).
 
 ## Phase 1 notes
 
-- **Sample content:** the homepage uses `src/config/sample-data.ts`. Nothing there is real. Stats show "—" until real figures are entered. A thin banner says so; set `NEXT_PUBLIC_SHOW_SAMPLE_NOTICE=false` at launch.
+- **Sample content:** the homepage uses `src/config/sample-data.ts`. Nothing there is real. Stats show "—" until real figures are entered.
 - **Homepage layout:** header and hero are full width. Below the hero is a 78/22 grid (`lg` and up) with the "Current Projects" sidebar inside it, so it never touches the hero, header or footer. Below `lg` it becomes a swipeable carousel under the hero. With no active ads the sidebar disappears and content takes full width.
 - **Images:** every content image goes through `components/common/media-image.tsx`; Phase 7 points it at Cloudflare. Until then a neutral placeholder shows.
 - **Newsletter:** the form validates on client and server, but `/api/newsletter` returns 503 until Firestore is connected, so it never pretends to subscribe anyone.
@@ -45,8 +45,8 @@ Requires Node.js 22+ (22.18+ for `npm run seed`).
 **Pages built:** `/about`, `/causes` (+`/[slug]`), `/projects` (+`/[slug]`, grid/list), `/news` (+`/[slug]`, pagination), `/contact` (form, map, FAQ), `/volunteer` (form), `/privacy`, `/terms`.
 
 - **Data layer:** every page reads through `src/services/content.ts`. It serves sample data from `src/config/sample-content.ts` today; Phase 4 replaces the function bodies with Firestore queries (same signatures), so pages do not change. Filtering, search and pagination logic already lives there.
-- **Nothing invented:** founder biography, history, team, achievements and reports are labelled editable placeholders (or an empty state). Sample causes/projects/articles are marked by the site-wide sample banner. Image slots show a neutral placeholder.
-- **Forms:** contact and volunteer validate on client and server (Zod, honeypot). Their APIs (`/api/contact`, `/api/volunteer`) return **503** until Firestore is connected, and the UI shows that error and an info notice, never a fake success. Set `NEXT_PUBLIC_FORMS_CONNECTED=true` when Phase 3/4 lands to drop the notice.
+- **Nothing invented:** founder biography, history, team, achievements and reports are labelled editable placeholders (or an empty state). Image slots show a neutral placeholder.
+- **Forms:** contact and volunteer validate on client and server (Zod, honeypot). Their APIs (`/api/contact`, `/api/volunteer`) return **503** until Firestore is connected, and the UI shows that error and an info notice, never a fake success. The notice disappears automatically once the Firebase Admin credentials are set.
 - **Filters:** plain GET forms, so they work without JavaScript and every result is a shareable URL. URL params are allow-listed before use.
 - **Contact map:** set `NEXT_PUBLIC_MAP_EMBED_URL` to a `https://www.google.com/maps/embed...` URL; anything else is ignored. Moves to admin Settings in Phase 6.
 - **Legal pages:** drafts in `src/config/legal.ts`, shown with a "pending legal review" banner. They need professional review before launch.
@@ -74,7 +74,6 @@ src/lib/  src/types/
 5. `npx firebase-tools login`, then `npx firebase-tools deploy --only firestore --project <id>`.
 6. Register on the site, verify your email, then `npm run set-role -- you@example.com superadmin` and sign in again.
 7. Optional: Authentication → Templates → set the action URL to `https://<domain>/reset-password`.
-8. Set `NEXT_PUBLIC_FORMS_CONNECTED=true`.
 
 **Data:** public content documents need `published: true` and `deleted: false`. Roles are Auth custom claims set only by server code. `rateLimits` holds form throttling counters (server only).
 

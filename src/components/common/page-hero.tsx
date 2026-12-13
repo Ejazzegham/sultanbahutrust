@@ -84,11 +84,11 @@ export function PageHero({ title, eyebrow, description, crumbs, children, art, o
               {eyebrow}
             </p>
           )}
-          <h1 className="hero-rise mt-3 line-clamp-3 max-w-3xl text-3xl font-semibold leading-[1.1] sm:text-4xl xl:text-5xl" style={rise(170)}>
+          <h1 dir="auto" className="hero-rise mt-3 line-clamp-3 max-w-3xl text-3xl font-semibold leading-[1.1] sm:text-4xl xl:text-5xl" style={rise(170)}>
             {title}
           </h1>
           {description && (
-            <p className="hero-rise mt-4 max-w-2xl whitespace-pre-line text-base leading-relaxed text-white/75 sm:text-lg" style={rise(250)}>
+            <p dir="auto" className="hero-rise mt-4 max-w-2xl whitespace-pre-line text-base leading-relaxed text-white/75 sm:text-lg" style={rise(250)}>
               {description}
             </p>
           )}
