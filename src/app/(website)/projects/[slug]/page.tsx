@@ -18,6 +18,7 @@ import { projectHeroLines } from "@/config/page-heroes";
 import { pageMetadata } from "@/lib/seo";
 import { getProject, listRelatedProjects } from "@/services/content";
 import type { ProjectStatus } from "@/types/content";
+import { RichText } from "@/components/common/rich-text";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -140,8 +141,8 @@ export default async function ProjectDetailPage({ params }: Props) {
                   {project.updates.map((u) => (
                     <li key={u.id} className="rounded-2xl border border-line p-5">
                       <time dateTime={u.date} className="text-xs font-semibold uppercase tracking-wide text-brand-700">{formatDate(u.date)}</time>
-                      <h3 className="mt-1 text-lg font-semibold">{u.title}</h3>
-                      <p dir="auto" className="mt-1 text-sm text-muted">{u.body}</p>
+                      <h3 className="mt-1 text-lg font-semibold"><RichText text={u.title} /></h3>
+                      <p dir="auto" className="mt-1 text-sm text-muted"><RichText text={u.body} /></p>
                     </li>
                   ))}
                 </ul>

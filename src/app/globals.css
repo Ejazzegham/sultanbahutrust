@@ -21,6 +21,26 @@
   unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+2010-2011, U+25CC;
 }
 
+/* Arabic text (Quran verses, durood, Arabic phrases) uses PDMS Saleem QuranFont. Urdu stays on Jameel Noori.
+   Both share one Unicode block, so Arabic is marked lang="ar" (see components/common/rich-text.tsx) and styled below. */
+@font-face {
+  font-family: "PDMS Saleem QuranFont";
+  src: url("./fonts/pdms-saleem-quranfont.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+2010-2011, U+25CC;
+}
+
+@font-face {
+  font-family: "PDMS Saleem QuranFont";
+  src: url("./fonts/pdms-saleem-quranfont.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+2010-2011, U+25CC;
+}
+
 @theme {
   --color-brand-950: #03281a;
   --color-brand-900: #054a2b;
@@ -284,8 +304,13 @@
 /* Urdu (Nastaleeq) has tall, stacked marks: give right-to-left / Urdu text generous line height and no
    letter-spacing so nothing is clipped. Unlayered on purpose so it wins over Tailwind's leading-* utilities.
    :dir(rtl) also matches dir="auto" elements that resolve to right-to-left. */
-:lang(ur), :lang(pa-PK), :dir(rtl) {
+:lang(ur), :lang(ar), :lang(pa-PK), :dir(rtl) {
   letter-spacing: 0 !important;
   line-height: 2.1 !important;
   word-spacing: 0.05em;
+}
+
+/* Arabic passages: Quran font first, Urdu font as the fallback for any glyph it lacks. Unlayered so it wins over font-serif/headings. */
+:lang(ar) {
+  font-family: "PDMS Saleem QuranFont", "Jameel Noori Nastaleeq", ui-serif, serif;
 }

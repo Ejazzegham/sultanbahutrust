@@ -3,6 +3,7 @@ import { Quote } from "lucide-react";
 import { Eyebrow } from "@/components/about/ornaments";
 import { Reveal } from "@/components/common/motion";
 import type { Testimonial } from "@/types/content";
+import { RichText } from "@/components/common/rich-text";
 
 export function Testimonials({ items }: { items: Testimonial[] }) {
   if (items.length === 0) return null;
@@ -16,7 +17,7 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
           <span aria-hidden className="mx-auto mt-4 block h-1 w-14 rounded-full bg-gold-500" />
           <figure className="relative mt-12">
             <Quote className="mx-auto size-10 text-gold-500" aria-hidden />
-            <blockquote className="mt-5 font-serif text-2xl leading-relaxed text-ink sm:text-3xl">{first.quote}</blockquote>
+            <blockquote className="mt-5 font-serif text-2xl leading-relaxed text-ink sm:text-3xl"><RichText text={first.quote} /></blockquote>
             <figcaption className="mt-8 flex items-center justify-center gap-3 text-sm">
               {first.imageUrl && <Image src={first.imageUrl} alt={first.name} width={48} height={48} className="size-12 rounded-full object-cover ring-2 ring-gold-500" />}
               <span><span className="font-semibold">{first.name}</span> <span className="text-muted">· {first.role}</span></span>

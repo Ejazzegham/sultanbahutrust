@@ -4,6 +4,7 @@ import { MediaImage } from "@/components/common/media-image";
 import { articleCategories, labelFor } from "@/config/categories";
 import { cn, formatDate } from "@/lib/utils";
 import type { Article } from "@/types/content";
+import { RichText } from "@/components/common/rich-text";
 
 /** Rough reading time from the article body (about 200 words a minute). */
 export function readingMinutes(article: Pick<Article, "body" | "excerpt">) {
@@ -33,9 +34,9 @@ export function ArticleCard({ article, large }: { article: Article; large?: bool
             <span className="inline-flex items-center gap-1.5"><Clock className="size-3.5" aria-hidden />{minutes} min read</span>
           </div>
           <h3 dir="auto" className="font-serif text-3xl font-semibold leading-tight sm:text-4xl">
-            <Link href={href} className="after:absolute after:inset-0 hover:text-gold-400">{article.title}</Link>
+            <Link href={href} className="after:absolute after:inset-0 hover:text-gold-400"><RichText text={article.title} /></Link>
           </h3>
-          <p dir="auto" className="line-clamp-4 text-base leading-relaxed text-white/75">{article.excerpt}</p>
+          <p dir="auto" className="line-clamp-4 text-base leading-relaxed text-white/75"><RichText text={article.excerpt} /></p>
           <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-gold-400">
             Read the story <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden />
           </span>
@@ -56,9 +57,9 @@ export function ArticleCard({ article, large }: { article: Article; large?: bool
           <span className="inline-flex items-center gap-1.5"><Clock className="size-3.5" aria-hidden />{minutes} min read</span>
         </div>
         <h3 dir="auto" className="line-clamp-2 font-serif text-xl font-semibold leading-snug text-ink">
-          <Link href={href} className="after:absolute after:inset-0 group-hover:text-brand-700">{article.title}</Link>
+          <Link href={href} className="after:absolute after:inset-0 group-hover:text-brand-700"><RichText text={article.title} /></Link>
         </h3>
-        <p dir="auto" className="line-clamp-3 text-sm leading-relaxed text-muted">{article.excerpt}</p>
+        <p dir="auto" className="line-clamp-3 text-sm leading-relaxed text-muted"><RichText text={article.excerpt} /></p>
         <span className={cn("mt-auto inline-flex items-center gap-2 pt-3 text-sm font-semibold text-brand-700")}>
           Read more <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden />
         </span>

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { formatMoney, percentFunded } from "@/lib/utils";
 import type { ProjectCard as Project } from "@/types/content";
+import { RichText } from "@/components/common/rich-text";
 
 export const statusMeta = {
   "in-progress": { label: "In Progress", tone: "progress" },
@@ -27,13 +28,13 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
         <div className="absolute inset-x-5 bottom-4 text-white">
           <p className="flex items-center gap-1 text-xs text-gold-400"><MapPin className="size-3.5" aria-hidden /> {project.location}</p>
           <h3 dir="auto" className="mt-1 text-xl font-semibold leading-snug">
-            <Link href={`/projects/${project.slug}`}>{project.title}</Link>
+            <Link href={`/projects/${project.slug}`}><RichText text={project.title} /></Link>
           </h3>
         </div>
       </div>
       <div aria-hidden className={`bg-gradient-to-r from-gold-600 via-gold-400 to-gold-600 ${featured ? "h-0.5 md:h-auto md:w-0.5 md:bg-gradient-to-b" : "h-0.5"}`} />
       <div className={`flex flex-1 flex-col gap-3 ${featured ? "p-6 sm:p-8" : "p-5"}`}>
-        <p dir="auto" className={`text-sm leading-relaxed text-muted ${featured ? "line-clamp-4 sm:text-base" : "line-clamp-2"}`}>{project.description}</p>
+        <p dir="auto" className={`text-sm leading-relaxed text-muted ${featured ? "line-clamp-4 sm:text-base" : "line-clamp-2"}`}><RichText text={project.description} /></p>
         <div className="mt-auto space-y-2.5">
           <div className="flex items-baseline justify-between gap-2">
             <p className="font-serif text-xl font-semibold text-brand-900">{formatMoney(project.raised)}</p>

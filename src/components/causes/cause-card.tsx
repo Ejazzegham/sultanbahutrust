@@ -8,6 +8,7 @@ import { Progress } from "@/components/ui/progress";
 import { causeCategories, labelFor } from "@/config/categories";
 import { formatMoney, percentFunded } from "@/lib/utils";
 import type { Cause } from "@/types/content";
+import { RichText } from "@/components/common/rich-text";
 
 export function CauseCard({ cause }: { cause: Cause }) {
   const pct = percentFunded(cause.raised, cause.goal);
@@ -30,9 +31,9 @@ export function CauseCard({ cause }: { cause: Cause }) {
         <div>
           <p className="text-xs font-semibold text-gold-600">{labelFor(causeCategories, cause.category)}</p>
           <h3 dir="auto" className="mt-1 text-xl font-semibold leading-snug">
-            <Link href={`/causes/${cause.slug}`} className="hover:text-brand-700">{cause.title}</Link>
+            <Link href={`/causes/${cause.slug}`} className="hover:text-brand-700"><RichText text={cause.title} /></Link>
           </h3>
-          <p dir="auto" className="mt-2 line-clamp-3 text-sm text-muted">{cause.summary}</p>
+          <p dir="auto" className="mt-2 line-clamp-3 text-sm text-muted"><RichText text={cause.summary} /></p>
         </div>
         <div className="mt-auto space-y-2">
           <Progress value={pct} label={`${cause.title} funding`} />

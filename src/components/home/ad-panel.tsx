@@ -9,24 +9,25 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { SidebarAd } from "@/types/content";
 
-const VISIBLE = 3; // ads on screen at once
-const INTERVAL = 30000; // ms before the ads rotate (30 seconds)
+const DEFAULT_VISIBLE = 3; // ads on screen at once when a caller does not say (the desktop rail passes 5)
+const INTERVAL = 20000; // ms between slides (20 seconds)
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const detailsHref = (ad: SidebarAd) => ad.href ?? `/projects/${ad.projectSlug}`;
 const donateHref = (ad: SidebarAd) => (ad.href ? `/donate?appeal=${ad.href.split("/").pop()}` : `/donate?project=${ad.projectSlug}`);
 
 /**
- * Premium live-ad column. Shows up to three tall ads stacked vertically, each with its full image.
- * The column is as long as its ads (longer than the screen) and scrolls with the page.
- * Every 30 seconds the ads rotate: the top ad flips away and comes round again at the bottom, the
- * others move up one place (A B C -> B C A -> C A B). With more than three ads, the next ad in the
- * list flips in at the bottom instead. Pauses on hover/focus. No funding figures.
+ * Premium live-ad column. Shows up to `visible` tall ads stacked vertically (5 on the desktop rail),
+ * each with its full image. The column is as long as its ads and scrolls with the page.
+ * When there are more ads than fit, a new ad slides in every 20 seconds: the top ad flips away, the
+ * others move up one place and the next ad in the list flips in at the bottom (it wraps round to the
+ * first ad again). With `visible` ads or fewer nothing moves. Pauses on hover/focus. No funding figures.
  */
-export function AdPanel({ ads, className, fill = false, rest }: { ads: SidebarAd[]; className?: string; fill?: boolean; rest?: React.ReactNode }) {
+export function AdPanel({ ads, className, fill = false, rest, visible: visibleCount = DEFAULT_VISIBLE }: { ads: SidebarAd[]; className?: string; fill?: boolean; rest?: React.ReactNode; visible?: number }) {
   const reduce = useReducedMotion();
   const total = ads.length;
-  const many = total > 1; // rotates whenever there is more than one ad
+  const many = total > visibleCount; // only rotates when there are more ads than fit on screen
+  const compact = visibleCount > 3; // 4+ ads stacked: slightly shorter slots so the rail stays in proportion with the page
   const [start, setStart] = useState(0);
   const paused = useRef(false);
   const elapsed = useRef(0);
@@ -58,7 +59,7 @@ export function AdPanel({ ads, className, fill = false, rest }: { ads: SidebarAd
 
   // `start` counts every step ever taken. An ad's key includes how many laps it has done, so an ad
   // that wraps from the top to the bottom is a "new" card there and gets the flip-in animation.
-  const visible = Array.from({ length: Math.min(VISIBLE, total) }, (_, k) => {
+  const visible = Array.from({ length: Math.min(visibleCount, total) }, (_, k) => {
     const j = start + k;
     return { ad: ads[((j % total) + total) % total]!, key: `${ads[((j % total) + total) % total]!.id}-${Math.floor(j / total)}` };
   });
@@ -91,7 +92,7 @@ export function AdPanel({ ads, className, fill = false, rest }: { ads: SidebarAd
       </div>
 
       {/* The stack: equal-height rows, so a slide is a pure upward move */}
-      <div className="relative grid gap-3 [perspective:1400px] [--slot:26rem] lg:[--slot:27rem] xl:[--slot:31rem]" style={{ gridAutoRows: "var(--slot)", height: `calc(${visible.length} * var(--slot) + ${visible.length - 1} * 0.75rem)` }}>
+      <div className={cn("relative grid gap-3 [perspective:1400px]", compact ? "[--slot:22rem] lg:[--slot:23rem] xl:[--slot:26rem]" : "[--slot:26rem] lg:[--slot:27rem] xl:[--slot:31rem]")} style={{ gridAutoRows: "var(--slot)", height: `calc(${visible.length} * var(--slot) + ${visible.length - 1} * 0.75rem)` }}>
         <AnimatePresence initial mode="popLayout">
           {visible.map(({ ad, key }, k) => (
             <motion.article

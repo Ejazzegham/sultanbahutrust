@@ -4,6 +4,7 @@ import { MediaImage } from "@/components/common/media-image";
 import { Reveal } from "@/components/common/motion";
 import { SectionHeading } from "@/components/home/section-heading";
 import type { CauseCard } from "@/types/content";
+import { RichText } from "@/components/common/rich-text";
 
 const icons: Record<string, LucideIcon> = {
   education: GraduationCap,
@@ -38,8 +39,8 @@ export function CausesGrid({ causes }: { causes: CauseCard[] }) {
                     <span className="inline-flex size-10 items-center justify-center rounded-full bg-gold-500 text-brand-950">
                       <Icon className="size-5" aria-hidden />
                     </span>
-                    <h3 dir="auto" className="mt-3 text-lg font-semibold leading-snug sm:text-xl">{c.title}</h3>
-                    <p dir="auto" className="mt-1 line-clamp-2 text-xs text-white/75 sm:text-sm">{c.description}</p>
+                    <h3 dir="auto" className="mt-3 text-lg font-semibold leading-snug sm:text-xl"><RichText text={c.title} /></h3>
+                    <p dir="auto" className="mt-1 line-clamp-2 text-xs text-white/75 sm:text-sm"><RichText text={c.description} /></p>
                   </div>
                 </Link>
               </Reveal>

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { formatMoney, percentFunded } from "@/lib/utils";
 import type { Project } from "@/types/content";
+import { RichText } from "@/components/common/rich-text";
 
 /** Horizontal row used by the "list" view on /projects. */
 export function ProjectListItem({ project }: { project: Project }) {
@@ -23,10 +24,10 @@ export function ProjectListItem({ project }: { project: Project }) {
       <div className="flex flex-col gap-3 p-5">
         <div>
           <h3 dir="auto" className="text-xl font-semibold leading-snug">
-            <Link href={`/projects/${project.slug}`} className="hover:text-brand-700">{project.title}</Link>
+            <Link href={`/projects/${project.slug}`} className="hover:text-brand-700"><RichText text={project.title} /></Link>
           </h3>
           <p className="mt-1 flex items-center gap-1 text-xs text-muted"><MapPin className="size-3.5" aria-hidden /> {project.location}</p>
-          <p dir="auto" className="mt-2 text-sm text-muted">{project.description}</p>
+          <p dir="auto" className="mt-2 text-sm text-muted"><RichText text={project.description} /></p>
         </div>
         <div className="mt-auto flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div className="min-w-0 flex-1 space-y-1.5 md:max-w-sm">
