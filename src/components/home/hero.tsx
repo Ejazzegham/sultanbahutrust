@@ -93,13 +93,16 @@ export function Hero({ eyebrow, heading, description, imageUrl }: HeroProps) {
             </div>
           </div>
 
-          <div className="animate-float absolute -left-4 bottom-16 rounded-2xl border border-white/20 bg-white/10 px-4 py-3 shadow-2xl backdrop-blur-md sm:-left-10">
-            <p className="font-serif text-3xl font-semibold text-gold-400">1983</p>
-            <p className="flex items-center gap-1 text-xs text-white/80"><MapPin className="size-3.5" aria-hidden /> Balsall Heath, Birmingham</p>
-          </div>
-          <div className="animate-float-delay absolute -right-3 top-24 rounded-2xl border border-white/20 bg-white/10 px-4 py-3 shadow-2xl backdrop-blur-md sm:-right-8">
-            <p className="font-serif text-3xl font-semibold text-gold-400">20+</p>
-            <p className="flex items-center gap-1 text-xs text-white/80"><Network className="size-3.5" aria-hidden /> Centres across the UK</p>
+          {/* On phones the two cards sit under the arch so they never cover the face; from sm up they float over the frame edges. */}
+          <div className="mt-5 flex items-stretch justify-center gap-3 sm:contents">
+            <div className="animate-float min-w-0 flex-1 rounded-2xl border border-white/20 bg-white/10 px-3.5 py-3 shadow-2xl backdrop-blur-md sm:absolute sm:-left-10 sm:bottom-16 sm:flex-none sm:px-4">
+              <p className="font-serif text-2xl font-semibold text-gold-400 sm:text-3xl">1983</p>
+              <p className="flex items-start gap-1 text-xs text-white/80"><MapPin className="mt-0.5 size-3.5 shrink-0" aria-hidden /> Balsall Heath, Birmingham</p>
+            </div>
+            <div className="animate-float-delay min-w-0 flex-1 rounded-2xl border border-white/20 bg-white/10 px-3.5 py-3 shadow-2xl backdrop-blur-md sm:absolute sm:-right-8 sm:top-24 sm:flex-none sm:px-4">
+              <p className="font-serif text-2xl font-semibold text-gold-400 sm:text-3xl">20+</p>
+              <p className="flex items-start gap-1 text-xs text-white/80"><Network className="mt-0.5 size-3.5 shrink-0" aria-hidden /> Centres across the UK</p>
+            </div>
           </div>
         </motion.div>
       </Container>

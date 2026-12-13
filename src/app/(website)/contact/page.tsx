@@ -1,6 +1,6 @@
 import { pageHeroes } from "@/config/page-heroes";
 import { getSite } from "@/services/site";
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Navigation, Phone } from "lucide-react";
 import { Container } from "@/components/common/container";
 import { Reveal, Stagger, StaggerItem } from "@/components/common/motion";
 import { Rosette } from "@/components/common/rosette";
@@ -129,22 +129,45 @@ export default async function ContactPage() {
               <h2 id="map-title" className="text-3xl font-semibold">Find us</h2>
               <span aria-hidden className="mb-2 h-px flex-1 bg-gradient-to-r from-gold-500/60 to-transparent" />
             </div>
-            {siteConfig.mapEmbedUrl ? (
-              <div className="mt-5 aspect-[16/9] overflow-hidden rounded-[2rem] border border-line p-2 shadow-lift sm:aspect-[21/9]">
-                <iframe title="Map showing the Trust's location" src={siteConfig.mapEmbedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="size-full rounded-3xl border-0" allowFullScreen />
+            <div className="mt-5 overflow-hidden rounded-[2rem] border border-line bg-white shadow-lift">
+              <div className="aspect-[4/3] sm:aspect-[21/9]">
+                <iframe title="Map showing the Trust's location in Jhang" src={siteConfig.mapEmbedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="size-full border-0" allowFullScreen />
               </div>
-            ) : (
-              <p className="mt-5 rounded-3xl border border-dashed border-brand-600/30 bg-brand-50 p-8 text-sm text-muted">The map will appear here once the Trust&rsquo;s location is configured.</p>
-            )}
+              <div className="flex flex-col gap-4 border-t border-line p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+                <div className="flex items-start gap-3">
+                  <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-gold-500 text-brand-950"><MapPin className="size-5" aria-hidden /></span>
+                  <div>
+                    <p className="font-semibold">Darbar Sharif Hazrat Sultan Bahu (RH)</p>
+                    <p className="text-sm text-muted">{address || siteConfig.contact.address}</p>
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(siteConfig.mapQuery)}`} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full bg-brand-800 px-5 text-sm font-semibold text-white transition hover:bg-brand-700">
+                    <Navigation className="size-4" aria-hidden /> Get directions
+                  </a>
+                  <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.mapQuery)}`} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full border border-line px-5 text-sm font-semibold text-brand-800 transition hover:border-brand-600/40 hover:bg-brand-50">
+                    Open in Google Maps <ArrowUpRight className="size-4" aria-hidden />
+                  </a>
+                </div>
+              </div>
+            </div>
           </section>
         </Reveal>
 
         <Reveal>
-          <section aria-labelledby="faq-title" className="mt-16 max-w-3xl">
-            <div className="flex items-end gap-4">
-              <h2 id="faq-title" className="text-3xl font-semibold">Frequently asked questions</h2>
+          <section aria-labelledby="faq-title" className="relative isolate mt-16 overflow-hidden rounded-[2rem] border border-line bg-brand-50/60 p-6 shadow-lift sm:p-10 lg:p-12">
+            <div aria-hidden className="absolute -right-24 -top-24 -z-10 size-72 rounded-full bg-gold-500/10 blur-3xl" />
+            <div className="grid gap-10 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-14">
+              <div className="lg:sticky lg:top-28 lg:self-start">
+                <span aria-hidden className="block h-1 w-12 rounded-full bg-gold-500" />
+                <h2 id="faq-title" className="mt-5 text-3xl font-semibold leading-tight sm:text-4xl">Frequently asked questions</h2>
+                <p className="mt-4 text-sm leading-relaxed text-muted">Straightforward answers about giving, volunteering and how the Trust works. If you cannot find what you need, write to us and we will reply by email.</p>
+                <a href="#contact-form-title" className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-brand-800 px-5 text-sm font-semibold text-white transition hover:bg-brand-700">
+                  Ask us a question <ArrowUpRight className="size-4" aria-hidden />
+                </a>
+              </div>
+              <ContactFaq items={faqs} />
             </div>
-            <div className="mt-5"><ContactFaq items={faqs} /></div>
           </section>
         </Reveal>
       </Container>

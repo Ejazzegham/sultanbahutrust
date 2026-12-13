@@ -5,6 +5,9 @@
  * until then optional values come from environment variables and are hidden when empty.
  */
 
+const defaultAddress = "Masjad e Hussain, Darbar Sharif Hazrat Sultan Bahu RH, Jhang, Pakistan";
+const mapQuery = "Masjad e Hussain Darbar Sharif Hazrat Sultan Bahu RH Jhang";
+
 export const siteConfig = {
   name: "Sultan Bahu Trust",
   charityNumber: "292697",
@@ -15,14 +18,16 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   founder: "Hazrat Sakhi Sultan Fiaz ul Hassan Sarwari Qadri",
   techPartner: { name: "Bahu Technology", url: "https://bahutechnology.vercel.app" },
-  /** Admin-configured Google Maps embed URL (moves to Settings in Phase 6). Only google.com/maps/embed URLs are accepted. */
-  mapEmbedUrl: (process.env.NEXT_PUBLIC_MAP_EMBED_URL || "").startsWith("https://www.google.com/maps/embed")
+  /** Admin-configured Google Maps embed URL (moves to Settings in Phase 6). Only google.com/maps URLs are accepted; blank uses the Trust's address search. */
+  mapEmbedUrl: /^https:\/\/www\.google\.com\/maps(\/embed|\?)/.test(process.env.NEXT_PUBLIC_MAP_EMBED_URL || "")
     ? (process.env.NEXT_PUBLIC_MAP_EMBED_URL as string)
-    : "",
+    : `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`,
+  /** Search text used for the "Open in Google Maps" / "Get directions" buttons. */
+  mapQuery,
   contact: {
     email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
     phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "",
-    address: process.env.NEXT_PUBLIC_CONTACT_ADDRESS || "",
+    address: process.env.NEXT_PUBLIC_CONTACT_ADDRESS || defaultAddress,
   },
   social: {
     facebook: process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK || "https://www.facebook.com/sultanfiazulhassan?mibextid=LQQJ4d",
