@@ -46,5 +46,8 @@
     "postcss": "^8.5.35",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "jwks-rsa": "3.2.2"
   }
 }
