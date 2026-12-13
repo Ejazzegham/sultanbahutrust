@@ -31,7 +31,7 @@ export default async function HomePage() {
       <div className="relative bg-gradient-to-b from-white via-brand-50/70 to-white">
         <div aria-hidden className="bg-lattice mask-fade-radial pointer-events-none absolute inset-x-0 top-0 h-[40rem] opacity-[0.35]" />
         <Container className="relative py-16 sm:py-24">
-          <div className={cn("grid gap-8", hasSidebar && "lg:grid-cols-[minmax(0,1fr)_19rem] xl:grid-cols-[minmax(0,1fr)_22rem] 2xl:grid-cols-[minmax(0,1fr)_24rem]")}>
+          <div className={cn("grid gap-8", hasSidebar && "lg:grid-cols-[minmax(0,1fr)_19rem] xl:grid-cols-[minmax(0,1fr)_24rem] 2xl:grid-cols-[minmax(0,1fr)_26rem]")}>
             <div className="min-w-0 space-y-24 sm:space-y-28">
               <Heritage />
               {causes.length > 0 ? <CausesGrid causes={causes} /> : <Pillars />}

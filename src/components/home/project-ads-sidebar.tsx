@@ -24,15 +24,17 @@ function RailSupport() {
 }
 
 /**
- * Desktop (lg+): a rail that runs the full length of the page content. Five ads show at once; with more
- * than five a new one slides in every 20 seconds. The panel stretches edge to edge, top to bottom;
- * the ads keep their poster proportions and a donate card fills the rest.
+ * Desktop (lg+): a rail that runs the full length of the page content, filled top to bottom with as many
+ * large ads as it can take. If more ads exist than fit, a new one slides in every 20 seconds. A donate
+ * card appears only when there are too few ads to cover the length.
  */
 export function ProjectAdsSidebar({ ads }: { ads: SidebarAd[] }) {
   if (ads.length === 0) return null;
   return (
-    <aside aria-label="Current projects" className="hidden lg:block">
-      <AdPanel ads={ads} fill visible={5} rest={<RailSupport />} />
+    <aside aria-label="Current projects" className="relative hidden min-h-[44rem] lg:block">
+      <div className="absolute inset-0">
+        <AdPanel ads={ads} fill visible={5} rest={<RailSupport />} />
+      </div>
     </aside>
   );
 }

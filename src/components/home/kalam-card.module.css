@@ -1,4 +1,4 @@
-.card{--beat:1.2s;position:relative;margin-inline:auto;width:min(100%,calc(80vh*2/3),480px);aspect-ratio:2/3;container-type:inline-size;overflow:hidden;border-radius:5%/3.34%;
+.card{--beat:1.2s;position:relative;margin-inline:auto;width:min(100%,calc(var(--card-h,80vh)*2/3),480px);aspect-ratio:2/3;container-type:inline-size;overflow:hidden;border-radius:5%/3.34%;
   background:radial-gradient(ellipse 85% 70% at 50% 49%,var(--color-brand-800) 0%,var(--color-brand-900) 45%,var(--color-brand-950) 100%);
   box-shadow:0 18px 48px rgba(0,0,0,.55)}
 .card::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;
