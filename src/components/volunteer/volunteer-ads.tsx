@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { animate, useReducedMotion } from "framer-motion";
 import { Pause, Play } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
@@ -47,34 +47,119 @@ const theme: Record<VolunteerAdTheme, { card: string; shape: string; eyebrow: st
   },
 };
 
-function AdCard({ ad }: { ad: VolunteerAd }) {
+type Lang = "ur" | "en";
+
+/* Urdu is set much larger than English because Nastaleeq draws small at the same font size. */
+const size: Record<Lang, { eyebrow: string; saying: string; heading: string; body: string; cta: string; foot: string }> = {
+  ur: { eyebrow: "text-2xl", saying: "text-[1.45rem]", heading: "text-[2.25rem]", body: "text-[1.5rem]", cta: "text-[1.4rem]", foot: "text-base" },
+  en: { eyebrow: "text-base font-semibold", saying: "text-lg italic", heading: "text-3xl font-semibold", body: "text-lg leading-8", cta: "text-base", foot: "text-xs" },
+};
+
+function AdCard({ ad, lang }: { ad: VolunteerAd; lang: Lang }) {
   const t = theme[ad.theme];
+  const z = size[lang];
+  const text = ad[lang];
   return (
-    <article className={cn("relative flex min-h-[33.75rem] flex-col items-center overflow-hidden rounded-3xl px-7 pb-6 pt-8 text-center shadow-lift", t.card)}>
+    <article lang={lang} dir={lang === "ur" ? "rtl" : "ltr"} className={cn("relative flex h-full min-h-[40rem] flex-col items-center overflow-hidden rounded-3xl px-7 pb-7 pt-9 text-center sm:px-9", t.card)}>
       <span aria-hidden className={cn("pointer-events-none absolute -right-[4.4rem] -top-[4.4rem] size-48 border-[1.5px]", t.shape)} />
       <span aria-hidden className={cn("pointer-events-none absolute -right-[4.4rem] -top-[4.4rem] size-48 rotate-45 border-[1.5px]", t.shape)} />
       <span aria-hidden className={cn("pointer-events-none absolute inset-2.5 rounded-2xl border", t.shape)} />
 
-      <p lang="ur" dir="rtl" className={cn("relative text-base", t.eyebrow)}>{ad.eyebrow}</p>
-      {ad.arabic && <p lang="ar" dir="rtl" className={cn("relative mt-1.5 text-[1.9rem]", t.arabic)}>{ad.arabic}</p>}
-      {ad.emblem && <p lang="ur" dir="rtl" className={cn("relative mt-1 text-6xl", t.arabic)}>{ad.emblem}</p>}
-      <p lang="ur" dir="rtl" className={cn("relative mt-1 text-base", t.text)}>{ad.saying}</p>
-      <h3 lang="ur" dir="rtl" className={cn("relative mt-2.5 text-[1.55rem] font-normal", t.heading)}>{ad.heading}</h3>
-      <p lang="ur" dir="rtl" className={cn("relative mt-2 text-base", t.body)}>{ad.body}</p>
+      <p className={cn("relative", z.eyebrow, t.eyebrow)}>{text.eyebrow}</p>
+      {ad.arabic && <p lang="ar" dir="rtl" className={cn("relative mt-3 text-[2.4rem]", t.arabic)}>{ad.arabic}</p>}
+      {ad.emblem && <p lang="ur" dir="rtl" className={cn("relative mt-1 text-7xl", t.arabic)}>{ad.emblem}</p>}
+      <p className={cn("relative mt-2", z.saying, t.text)}>{text.saying}</p>
+      <h3 className={cn("relative mt-4", z.heading, t.heading)}>{text.heading}</h3>
+      <p className={cn("relative mt-3 max-w-md", z.body, t.body)}>{text.body}</p>
 
-      <Link href={ad.href} lang="ur" className={cn("relative mt-auto whitespace-normal text-base font-normal", t.cta)}>{ad.cta}</Link>
-      <p className={cn("relative mt-3 text-[0.65rem] tracking-wide", t.foot)}>Sultan Bahu Trust · Registered charity {siteConfig.charityNumber}</p>
+      <div className="relative mt-auto pt-6">
+        <Link href={ad.href} className={cn(t.cta, "h-auto min-h-12 whitespace-normal py-2 font-normal", z.cta)}>{text.cta}</Link>
+      </div>
+      <p className={cn("relative mt-4", z.foot, t.foot)}>
+        {lang === "ur" ? "سلطان باہو ٹرسٹ، رجسٹرڈ چیریٹی نمبر " : "Sultan Bahu Trust, registered charity "}
+        <bdi>{siteConfig.charityNumber}</bdi>
+      </p>
     </article>
   );
 }
 
+/** Points of an eight-point star (two overlapping squares), in pixels. */
+function star(cx: number, cy: number, radius: number, turn: number): [number, number][] {
+  return Array.from({ length: 16 }, (_, i) => {
+    const r = i % 2 ? radius * 0.7654 : radius;
+    const a = (i * Math.PI) / 8 + turn;
+    return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  });
+}
+
 /**
- * One ad at a time, changing by itself every 15 seconds. Pauses while the visitor hovers over it or has
- * focus inside it, and has a Pause button plus dots to jump to a particular ad.
+ * One language column. When the ad changes, the new card opens out of an eight-point star that turns as it
+ * grows, edged in gold, over the card that was there before.
+ */
+function StarSlot({ ad, previous, lang, delay, spin }: { ad: VolunteerAd; previous: VolunteerAd | null; lang: Lang; delay: number; spin: 1 | -1 }) {
+  const reduce = useReducedMotion();
+  const card = useRef<HTMLDivElement>(null);
+  const edge = useRef<SVGSVGElement>(null);
+
+  useLayoutEffect(() => {
+    const el = card.current;
+    const svg = edge.current;
+    if (!el || !svg || !previous || reduce) return;
+    const w = el.offsetWidth;
+    const h = el.offsetHeight;
+    const full = (Math.hypot(w, h) / 2 / 0.7654) * 1.03; // inner corners of the star reach past the card corners
+    const [inner, outer] = Array.from(svg.querySelectorAll("polygon"));
+    const draw = (p: number) => {
+      const turn = spin * (1 - p) * (Math.PI / 2);
+      const radius = full * p;
+      el.style.clipPath = `polygon(${star(w / 2, h / 2, radius, turn).map(([x, y]) => `${x}px ${y}px`).join(",")})`;
+      inner?.setAttribute("points", star(w / 2, h / 2, radius, turn).join(" "));
+      outer?.setAttribute("points", star(w / 2, h / 2, radius * 1.14 + 14, -turn).join(" "));
+      svg.style.opacity = p > 0 ? String(1 - p ** 4) : "0";
+    };
+    draw(0);
+    const run = animate(0, 1, {
+      duration: 1.4,
+      delay,
+      ease: [0.7, 0, 0.25, 1],
+      onUpdate: draw,
+      onComplete: () => {
+        el.style.clipPath = "";
+        svg.style.opacity = "0";
+      },
+    });
+    return () => {
+      run.stop();
+      el.style.clipPath = "";
+      svg.style.opacity = "0";
+    };
+  }, [ad.id, previous, reduce, delay, spin]);
+
+  return (
+    <div className="relative grid overflow-hidden rounded-3xl shadow-lift">
+      {previous && !reduce && (
+        <div key={previous.id} aria-hidden inert className="[grid-area:1/1]">
+          <AdCard ad={previous} lang={lang} />
+        </div>
+      )}
+      <div key={ad.id} ref={card} className="relative [grid-area:1/1]">
+        <AdCard ad={ad} lang={lang} />
+      </div>
+      <svg ref={edge} aria-hidden className="pointer-events-none absolute inset-0 size-full opacity-0">
+        <polygon fill="none" stroke="#e0c883" strokeWidth="3" />
+        <polygon fill="none" stroke="#c8a64b" strokeWidth="1.25" />
+      </svg>
+    </div>
+  );
+}
+
+/**
+ * The same ad in Urdu and English side by side, changing by itself every 15 seconds. Pauses while the visitor
+ * hovers over it or has focus inside it, and has a Pause button plus dots to jump to a particular ad.
  */
 export function VolunteerAds({ ads }: { ads: VolunteerAd[] }) {
   const reduce = useReducedMotion();
-  const [index, setIndex] = useState(0);
+  const [{ index, last: before }, setShown] = useState<{ index: number; last: number | null }>({ index: 0, last: null });
   const [playing, setPlaying] = useState(true);
   const hover = useRef(false);
   const elapsed = useRef(0);
@@ -90,7 +175,7 @@ export function VolunteerAds({ ads }: { ads: VolunteerAd[] }) {
       if (!hover.current) elapsed.current += dt;
       if (elapsed.current >= INTERVAL) {
         elapsed.current = 0;
-        setIndex((i) => (i + 1) % total);
+        setShown((s) => ({ index: (s.index + 1) % total, last: s.index }));
       }
       raf = requestAnimationFrame(tick);
     };
@@ -100,32 +185,27 @@ export function VolunteerAds({ ads }: { ads: VolunteerAd[] }) {
 
   if (total === 0) return null;
   const ad = ads[index % total]!;
+  const previous = before === null ? null : (ads[before % total] ?? null);
   const go = (i: number) => {
     elapsed.current = 0;
-    setIndex(i);
+    setShown((s) => (i === s.index ? s : { index: i, last: s.index }));
   };
 
   return (
     <section
       aria-label="Featured"
       aria-roledescription="carousel"
-      className="space-y-3"
+      className="space-y-4"
       onMouseEnter={() => (hover.current = true)}
       onMouseLeave={() => (hover.current = false)}
       onFocus={() => (hover.current = true)}
       onBlur={() => (hover.current = false)}
     >
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div
-          key={ad.id}
-          initial={reduce ? false : { opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={reduce ? undefined : { opacity: 0, y: -14 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <AdCard ad={ad} />
-        </motion.div>
-      </AnimatePresence>
+      <div className="grid gap-5 md:grid-cols-2">
+        {/* Urdu sits on the right on wide screens, matching its reading direction, and first on phones */}
+        <div className="grid md:order-2"><StarSlot ad={ad} previous={previous} lang="ur" delay={0} spin={1} /></div>
+        <div className="grid md:order-1"><StarSlot ad={ad} previous={previous} lang="en" delay={0.25} spin={-1} /></div>
+      </div>
 
       {total > 1 && (
         <div className="flex items-center justify-center gap-3">

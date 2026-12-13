@@ -314,3 +314,16 @@
 :lang(ar) {
   font-family: "PDMS Saleem QuranFont", "Jameel Noori Nastaleeq", ui-serif, serif;
 }
+
+/* ---------- Urdu reading sizes ----------
+   Nastaleeq draws much smaller than Latin letters at the same font size, so right-to-left news text gets
+   its own, larger scale. English text is not affected. */
+.read-body:lang(ur) { font-size: clamp(1.45rem, 1.3rem + 0.7vw, 1.7rem); }
+.read-heading:lang(ur) { font-size: clamp(1.8rem, 1.55rem + 1.1vw, 2.25rem); }
+.read-lead:lang(ur) { font-size: clamp(1.6rem, 1.4rem + 0.9vw, 1.95rem); }
+.read-hero-title:lang(ur) { font-size: clamp(2.2rem, 1.7rem + 2vw, 3.4rem); }
+.read-hero-desc:lang(ur) { font-size: clamp(1.4rem, 1.25rem + 0.6vw, 1.65rem); }
+.read-card-title:lang(ur) { font-size: 1.75rem; }
+.read-card-excerpt:lang(ur) { font-size: 1.3rem; }
+.read-feature-title:lang(ur) { font-size: clamp(2.1rem, 1.7rem + 1.6vw, 2.75rem); }
+.read-feature-excerpt:lang(ur) { font-size: 1.45rem; }

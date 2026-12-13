@@ -1,3 +1,4 @@
+import { textDirection } from "@/lib/script";
 import { Container } from "@/components/common/container";
 import { Breadcrumbs } from "@/components/common/breadcrumbs";
 import { HeroArt } from "@/components/common/hero-art";
@@ -85,11 +86,11 @@ export function PageHero({ title, eyebrow, description, crumbs, children, art, o
               {eyebrow}
             </p>
           )}
-          <h1 dir="auto" className="hero-rise mt-3 line-clamp-3 max-w-3xl text-3xl font-semibold leading-[1.1] sm:text-4xl xl:text-5xl" style={rise(170)}>
+          <h1 {...textDirection(title)} className="read-hero-title hero-rise mt-3 line-clamp-3 max-w-3xl text-3xl font-semibold leading-[1.1] sm:text-4xl xl:text-5xl" style={rise(170)}>
             <RichText text={title} />
           </h1>
           {description && (
-            <p dir="auto" className="hero-rise mt-4 max-w-2xl whitespace-pre-line text-base leading-relaxed text-white/75 sm:text-lg" style={rise(250)}>
+            <p {...textDirection(description)} className="read-hero-desc hero-rise mt-4 max-w-2xl whitespace-pre-line text-base leading-relaxed text-white/75 sm:text-lg" style={rise(250)}>
               <RichText text={description} />
             </p>
           )}

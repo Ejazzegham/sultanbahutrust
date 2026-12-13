@@ -84,3 +84,13 @@ export function splitRuns(text: string): Run[] {
   });
   return runs;
 }
+
+/**
+ * Direction and language for a block of admin-written text. Text whose first letter is in the Arabic script
+ * is marked as Urdu so the Urdu sizes and line spacing in globals.css apply. (CSS :dir() cannot be relied
+ * on for this: the build rewrites it into a :lang() match.)
+ */
+export function textDirection(text: string): { dir: "rtl"; lang: "ur" } | { dir: "auto" } {
+  const first = text.match(/\p{L}/u)?.[0];
+  return first && ARABIC_SCRIPT.test(first) ? { dir: "rtl", lang: "ur" } : { dir: "auto" };
+}

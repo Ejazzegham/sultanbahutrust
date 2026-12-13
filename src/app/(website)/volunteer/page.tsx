@@ -73,6 +73,8 @@ export default function VolunteerPage() {
           </ol>
         </section>
 
+        <VolunteerAds ads={volunteerAds} />
+
         <div id="apply" className="grid scroll-mt-24 gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
           <section aria-labelledby="vol-form-title" className={`${card} border-t-4 border-t-gold-500 p-5 sm:p-9`}>
             <h2 id="vol-form-title" className="text-3xl font-semibold text-brand-900">Volunteer registration</h2>
@@ -87,7 +89,6 @@ export default function VolunteerPage() {
                 <p className="mt-3 text-sm text-muted">{f.a}</p>
               </details>
             ))}
-            <div className="pt-3"><VolunteerAds ads={volunteerAds} /></div>
           </aside>
         </div>
       </Container>
