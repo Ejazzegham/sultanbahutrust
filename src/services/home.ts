@@ -42,7 +42,7 @@ export async function getHome() {
       if (!p) return [];
       return [{ id: a.id, projectSlug: p.slug, title: a.title || p.title, description: a.description || p.description, imageUrl: a.imageUrl ?? p.imageUrl, status: p.status, raised: p.raised, target: p.target }];
     });
-  const ads = s.sidebarEnabled === false ? [] : [...(await appealAds()), ...projectAds].slice(0, 12); // the sidebar shows 5 at a time and slides in a new one every 20 seconds when there are more
+  const ads = s.sidebarEnabled === false ? [] : [...(await appealAds()), ...projectAds].slice(0, 12); // the sidebar shows 3 at a time and the next 3 jump in every 10 seconds when there are more
 
   return {
     ads,

@@ -3,28 +3,97 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, HandHeart, ImageIcon, Megaphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { SidebarAd } from "@/types/content";
 
-const DEFAULT_VISIBLE = 3; // ads on screen at once when a caller does not say (the desktop rail passes 5)
+const DEFAULT_VISIBLE = 3; // ads on screen at once
 const GAP = 24; // px between ads (matches gap-6)
-const SHAPE = 1.22; // preferred ad height as a multiple of its width
-const INTERVAL = 20000; // ms between slides (20 seconds)
+const SHAPE = 1.22; // preferred ad height as a multiple of its width (used when there are fewer ads than slots)
+const MIN_SLOT = 300; // px; below this height an ad would lose its title and button
+const INTERVAL = 10000; // ms between sets of ads (10 seconds)
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const detailsHref = (ad: SidebarAd) => ad.href ?? `/projects/${ad.projectSlug}`;
 const donateHref = (ad: SidebarAd) => (ad.href ? `/donate?appeal=${ad.href.split("/").pop()}` : `/donate?project=${ad.projectSlug}`);
 
+/** One ad: its picture (the whole picture is always visible, with a blurred copy filling any spare room) and a Donate button. */
+function AdCard({ ad, k, reduce, priority }: { ad: SidebarAd; k: number; reduce: boolean | null; priority: boolean }) {
+  return (
+    <article className="group/card relative flex size-full min-h-0 flex-col overflow-hidden rounded-2xl bg-brand-900 ring-1 ring-white/10 transition-shadow duration-300 hover:ring-gold-500/70">
+      {!reduce && (
+        <motion.span
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-1/4 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent"
+          initial={{ x: "-150%" }}
+          animate={{ x: "520%" }}
+          transition={{ duration: 1.6, ease: "easeInOut", repeat: Infinity, repeatDelay: 7 + (k % 5) * 2.5 }}
+        />
+      )}
+      <Link href={detailsHref(ad)} aria-label={`${ad.title}: view details`} className="relative block min-h-0 flex-1 overflow-hidden">
+        {ad.imageUrl ? (
+          <>
+            <Image src={ad.imageUrl} alt="" aria-hidden fill sizes="12rem" className="scale-125 object-cover opacity-60 blur-2xl" />
+            <Image src={ad.imageUrl} alt={ad.imageAlt ?? ad.title} fill sizes="(min-width:1536px) 40rem, 36rem" priority={priority} className="object-contain transition-transform duration-700 ease-out group-hover/card:scale-105" />
+          </>
+        ) : (
+          <span className="flex size-full items-center justify-center bg-gradient-to-br from-brand-800 to-brand-950 text-gold-400/50">
+            <ImageIcon className="size-12" aria-hidden />
+          </span>
+        )}
+      </Link>
+
+      <div className="border-t-2 border-gold-500/60 bg-brand-950 p-4 text-center">
+        <h3 dir="auto" className="line-clamp-2 font-serif text-lg font-semibold leading-snug">{ad.title}</h3>
+        <Button asChild variant="gold" className="relative mt-3 w-full overflow-hidden">
+          <Link href={donateHref(ad)}>
+            <span aria-hidden className="absolute inset-y-0 left-0 w-1/3 -translate-x-[150%] -skew-x-12 bg-white/50 blur-sm transition-transform duration-700 group-hover/card:translate-x-[400%]" />
+            <HandHeart aria-hidden /> Donate
+          </Link>
+        </Button>
+      </div>
+    </article>
+  );
+}
+
+type Shown = { ad: SidebarAd; key: string };
+
 /**
- * Premium live-ad column: tall ads stacked vertically, each photo filling its card. With `fill` (the desktop
- * rail) it works out how many ads the full length of the rail can take and sizes them to cover it exactly.
- * Otherwise it shows `visible` ads.
- * When there are more ads than fit, a new ad slides in every 20 seconds: the top ad flips away, the
- * others move up one place and the next ad in the list flips in at the bottom (it wraps round to the
- * first ad again). With `visible` ads or fewer nothing moves. Pauses on hover/focus. No funding figures.
+ * One place in the stack. When the set of ads changes, the new ad jumps up from the bottom edge of its own place,
+ * bounces past the top and settles, over the ad that was there before. `delay` staggers the places one after another.
+ */
+function JumpSlot({ now, before, k, delay, reduce }: { now: Shown; before: Shown | null; k: number; delay: number; reduce: boolean | null }) {
+  return (
+    <div className="relative min-h-0 overflow-hidden rounded-2xl">
+      {before && !reduce && (
+        <div key={before.key} aria-hidden inert className="absolute inset-0">
+          <AdCard ad={before.ad} k={k} reduce={reduce} priority={false} />
+        </div>
+      )}
+      <motion.div
+        key={now.key}
+        className="absolute inset-0"
+        initial={before ? (reduce ? { opacity: 0 } : { y: "104%" }) : false}
+        animate={reduce ? { opacity: 1 } : { y: ["104%", "-5%", "0%", "-2%", "0%", "-0.6%", "0%"] }}
+        transition={
+          reduce
+            ? { duration: 0.4 }
+            : { duration: 1.3, delay, times: [0, 0.38, 0.55, 0.68, 0.8, 0.9, 1], ease: ["easeOut", "easeIn", "easeOut", "easeIn", "easeOut", "easeIn"] }
+        }
+      >
+        <AdCard ad={now.ad} k={k} reduce={reduce} priority={k === 0} />
+      </motion.div>
+    </div>
+  );
+}
+
+/**
+ * Premium live-ad column. Shows 3 ads at a time. With `fill` (the desktop rail) the 3 ads share the full length of
+ * the rail between them, so they cover it. Every 10 seconds the next 3 ads jump in from the bottom, one place after
+ * another, and it wraps round to the first ad again. With 3 ads or fewer nothing moves. Pauses on hover/focus.
+ * The arrows step to the previous / next 3. No funding figures are shown.
  */
 export function AdPanel({ ads, className, fill = false, rest, visible: visibleCount = DEFAULT_VISIBLE }: { ads: SidebarAd[]; className?: string; fill?: boolean; rest?: React.ReactNode; visible?: number }) {
   const reduce = useReducedMotion();
@@ -42,20 +111,22 @@ export function AdPanel({ ads, className, fill = false, rest, visible: visibleCo
     const measure = () => {
       if (!el.clientHeight || !header.current) return; // hidden below the lg breakpoint
       const ideal = (el.clientWidth - 24) * SHAPE;
+      let count = Math.min(total, visibleCount);
       // panel padding and border, the header, and the space under it
       let room = el.clientHeight - 26 - header.current.offsetHeight - 16;
-      const fits = () => Math.max(1, Math.floor((room + GAP) / (ideal + GAP)));
-      if (fits() < total) room -= 28 + 16; // leave space for the previous / next controls
-      const count = Math.min(total, fits());
-      const slot = Math.floor(Math.min((room - (count - 1) * GAP) / count, ideal * 1.25));
+      if (total > count) room -= 28 + 16; // leave space for the previous / next controls
+      count = Math.max(1, Math.min(count, Math.floor((room + GAP) / (MIN_SLOT + GAP))));
+      const share = (room - (count - 1) * GAP) / count;
+      // a full set of ads covers the whole rail; a short list keeps a sensible shape and leaves the rest to the donate card
+      const slot = Math.floor(total >= visibleCount ? share : Math.min(share, ideal * 1.25));
       const spare = room - count * slot - (count - 1) * GAP;
       setFit((f) => (f && f.count === count && f.slot === slot && f.spare === spare ? f : { count, slot, spare }));
     };
     const observer = new ResizeObserver(measure);
     observer.observe(el);
     return () => observer.disconnect();
-  }, [fill, total]);
-  const [start, setStart] = useState(0);
+  }, [fill, total, visibleCount]);
+  const [{ start, before }, setPage] = useState<{ start: number; before: number | null }>({ start: 0, before: null });
   const paused = useRef(false);
   const elapsed = useRef(0);
   const bar = useRef<HTMLSpanElement>(null);
@@ -70,26 +141,28 @@ export function AdPanel({ ads, className, fill = false, rest, visible: visibleCo
       if (!paused.current) elapsed.current += dt;
       if (elapsed.current >= INTERVAL) {
         elapsed.current = 0;
-        setStart((s) => s + 1);
+        setPage((p) => ({ start: p.start + shown, before: p.start }));
       }
       if (bar.current) bar.current.style.width = `${(elapsed.current / INTERVAL) * 100}%`;
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [many, reduce, total]);
+  }, [many, reduce, shown]);
 
+  // step = +1 for the next set of ads, -1 for the previous set
   const go = (step: number) => {
     elapsed.current = 0;
-    setStart((s) => s + step);
+    setPage((p) => ({ start: p.start + step * shown, before: p.start }));
   };
 
-  // `start` counts every step ever taken. An ad's key includes how many laps it has done, so an ad
-  // that wraps from the top to the bottom is a "new" card there and gets the flip-in animation.
-  const visible = Array.from({ length: shown }, (_, k) => {
-    const j = start + k;
-    return { ad: ads[((j % total) + total) % total]!, key: `${ads[((j % total) + total) % total]!.id}-${Math.floor(j / total)}` };
-  });
+  // `start` is the position in the list of the first ad on screen; it keeps counting up and wraps round the list.
+  // The key includes it, so an ad that comes back round is a new card and jumps in again.
+  const pick = (from: number, k: number): Shown => {
+    const j = from + k;
+    const ad = ads[((j % total) + total) % total]!;
+    return { ad, key: `${ad.id}@${from}` };
+  };
 
   return (
     <motion.div
@@ -119,56 +192,17 @@ export function AdPanel({ ads, className, fill = false, rest, visible: visibleCo
         </span>
       </div>
 
-      {/* The stack: equal-height rows, so a slide is a pure upward move */}
+      {/* The stack: equal-height places, filled top to bottom */}
       <div
-        className="relative grid gap-6 [--slot:25rem] [perspective:1400px]"
+        className="relative grid gap-6 [--slot:25rem]"
         style={{
           gridAutoRows: fit ? `${fit.slot}px` : "var(--slot)",
           height: fit ? shown * fit.slot + (shown - 1) * GAP : `calc(${shown} * var(--slot) + ${shown - 1} * ${GAP}px)`,
         }}
       >
-        <AnimatePresence initial mode="popLayout">
-          {visible.map(({ ad, key }, k) => (
-            <motion.article
-              key={key}
-              layout={!reduce}
-              initial={reduce ? false : { opacity: 0, y: 70, rotateX: -70, scale: 0.96, transformOrigin: "50% 100%" }}
-              animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
-              exit={reduce ? undefined : { opacity: 0, y: -50, rotateX: 70, scale: 0.96, transformOrigin: "50% 0%" }}
-              transition={{ opacity: { duration: 0.7 }, y: { duration: 1, ease: EASE }, rotateX: { duration: 1, ease: EASE }, scale: { duration: 1, ease: EASE }, layout: { type: "spring", stiffness: 120, damping: 24 } }}
-              className="group/card relative flex min-h-0 flex-col overflow-hidden rounded-2xl bg-brand-900 ring-1 ring-white/10 transition-shadow duration-300 hover:ring-gold-500/70 hover:shadow-[0_0_24px_-4px_rgb(200_166_75/0.45)]"
-            >
-              {!reduce && (
-                <motion.span
-                  aria-hidden
-                  className="pointer-events-none absolute inset-y-0 left-0 z-10 w-1/4 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent"
-                  initial={{ x: "-150%" }}
-                  animate={{ x: "520%" }}
-                  transition={{ duration: 1.6, ease: "easeInOut", repeat: Infinity, repeatDelay: 7 + (k % 5) * 2.5 }}
-                />
-              )}
-              <Link href={detailsHref(ad)} aria-label={`${ad.title}: view details`} className="relative block min-h-0 flex-1 overflow-hidden">
-                {ad.imageUrl ? (
-                  <Image src={ad.imageUrl} alt={ad.imageAlt ?? ad.title} fill sizes="(min-width:1536px) 40rem, 36rem" priority={k === 0} className="object-cover transition-transform duration-700 ease-out group-hover/card:scale-105" />
-                ) : (
-                  <span className="flex size-full items-center justify-center bg-gradient-to-br from-brand-800 to-brand-950 text-gold-400/50">
-                    <ImageIcon className="size-12" aria-hidden />
-                  </span>
-                )}
-              </Link>
-
-              <div className="border-t-2 border-gold-500/60 bg-brand-950 p-4 text-center">
-                <h3 dir="auto" className="line-clamp-2 font-serif text-lg font-semibold leading-snug">{ad.title}</h3>
-                <Button asChild variant="gold" className="relative mt-3 w-full overflow-hidden">
-                  <Link href={donateHref(ad)}>
-                    <span aria-hidden className="absolute inset-y-0 left-0 w-1/3 -translate-x-[150%] -skew-x-12 bg-white/50 blur-sm transition-transform duration-700 group-hover/card:translate-x-[400%]" />
-                    <HandHeart aria-hidden /> Donate
-                  </Link>
-                </Button>
-              </div>
-            </motion.article>
-          ))}
-        </AnimatePresence>
+        {Array.from({ length: shown }, (_, k) => (
+          <JumpSlot key={k} now={pick(start, k)} before={before === null ? null : pick(before, k)} k={k} delay={k * 0.22} reduce={reduce} />
+        ))}
       </div>
 
       {many && (

@@ -1,3 +1,20 @@
+# Update: home page sidebar ads, 3 at a time
+
+- The "Current Projects" ad rail on the home page shows **3 ads at a time**, and the 3 ads share the **whole height of the rail** between them
+  (about 390 x 1050 px each on a 1920px-wide screen), so no empty area is left under them.
+- Every **10 seconds** the next 3 ads **jump up from the bottom** of their places, one after another (top, middle, bottom), bounce and settle.
+  After the last ads it starts again from the first. With 3 ads or fewer nothing moves.
+- The arrows under the ads step to the previous / next 3. Hovering pauses the timer. "Reduce motion" gives a simple fade.
+- The whole picture of each ad is always visible; a blurred copy of it fills any spare room, so tall places do not crop posters.
+- With fewer than 3 ads the ads keep a normal shape and the donate card fills the rest, as before.
+- Phones / tablets (the block under the hero) use the same 3-at-a-time, 10-second rotation.
+- To change the speed: `INTERVAL` in `src/components/home/ad-panel.tsx`. To show a different number at once: `visible={3}` in
+  `src/components/home/project-ads-sidebar.tsx`.
+
+Files: `src/components/home/ad-panel.tsx`, `src/components/home/project-ads-sidebar.tsx`, `src/services/home.ts` (comment only).
+
+---
+
 # Update: volunteer ads under "Common questions", jump effect, bigger animated card
 
 - **Volunteer page:** the Urdu + English ads now sit directly under "Common questions" (right column), both exactly the same size
