@@ -88,8 +88,8 @@ export function KalamEBahu() {
           </div>
 
           <div className="order-first lg:order-none">
-            {/* the animation and the volunteer ads share one width (30rem = 480px max), centred in the column */}
-            <div className="mx-auto flex w-full max-w-[30rem] flex-col gap-6">
+            {/* the animation and the volunteer ads share one width (28.75rem = 460px max), centred in the column */}
+            <div className="mx-auto flex w-full max-w-[28.75rem] flex-col gap-6">
               <KalamCard />
               <VolunteerAds ads={homeVolunteerAds} layout="column" basePath="/volunteer" showUrdu={showUr} showEnglish={showEn} />
             </div>
