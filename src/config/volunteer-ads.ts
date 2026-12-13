@@ -1,6 +1,7 @@
 /**
- * Ads on the Volunteer page. Each ad is shown twice side by side, in Urdu and in English, and the pair
- * changes every 15 seconds. Edit the wording here. `href` can be a page, a page section (/#kalam)
+ * Ads on the Volunteer page (under "Common questions") and on the home page (under the animated card).
+ * Each ad is shown twice, in Urdu and in English, and the pair
+ * changes every 10 seconds. Edit the wording here. `href` can be a page, a page section (/#kalam)
  * or a section of this page (#apply).
  */
 export type VolunteerAdTheme = "emerald" | "cream" | "night";
@@ -88,3 +89,6 @@ export const volunteerAds: VolunteerAd[] = [
     },
   },
 ];
+
+/** Home page: the same ads, without the Kalam ad (that ad would just link to the section it sits in). */
+export const homeVolunteerAds: VolunteerAd[] = volunteerAds.filter((a) => a.id !== "kalam");

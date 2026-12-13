@@ -1,15 +1,15 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { animate, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Pause, Play } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import type { VolunteerAd, VolunteerAdTheme } from "@/config/volunteer-ads";
 
-const INTERVAL = 15000; // ms between ads (15 seconds)
+const INTERVAL = 10000; // ms between ads (10 seconds)
 
 const theme: Record<VolunteerAdTheme, { card: string; shape: string; eyebrow: string; arabic: string; text: string; heading: string; body: string; foot: string; cta: string }> = {
   emerald: {
@@ -49,33 +49,34 @@ const theme: Record<VolunteerAdTheme, { card: string; shape: string; eyebrow: st
 
 type Lang = "ur" | "en";
 
-/* Urdu is set much larger than English because Nastaleeq draws small at the same font size. */
+/* Urdu is set larger than English because Nastaleeq draws small at the same font size. Sized for a narrow column. */
 const size: Record<Lang, { eyebrow: string; saying: string; heading: string; body: string; cta: string; foot: string }> = {
-  ur: { eyebrow: "text-2xl", saying: "text-[1.45rem]", heading: "text-[2.25rem]", body: "text-[1.5rem]", cta: "text-[1.4rem]", foot: "text-base" },
-  en: { eyebrow: "text-base font-semibold", saying: "text-lg italic", heading: "text-3xl font-semibold", body: "text-lg leading-8", cta: "text-base", foot: "text-xs" },
+  ur: { eyebrow: "text-xl", saying: "text-lg", heading: "text-[1.85rem] leading-[1.7]", body: "text-xl leading-[2]", cta: "text-lg", foot: "text-sm" },
+  en: { eyebrow: "text-sm font-semibold uppercase tracking-wide", saying: "text-base italic", heading: "text-2xl font-semibold", body: "text-base leading-7", cta: "text-base", foot: "text-xs" },
 };
 
-function AdCard({ ad, lang }: { ad: VolunteerAd; lang: Lang }) {
+function AdCard({ ad, lang, basePath }: { ad: VolunteerAd; lang: Lang; basePath: string }) {
   const t = theme[ad.theme];
   const z = size[lang];
   const text = ad[lang];
+  const href = ad.href.startsWith("#") ? `${basePath}${ad.href}` : ad.href;
   return (
-    <article lang={lang} dir={lang === "ur" ? "rtl" : "ltr"} className={cn("relative flex h-full min-h-[40rem] flex-col items-center overflow-hidden rounded-3xl px-7 pb-7 pt-9 text-center sm:px-9", t.card)}>
-      <span aria-hidden className={cn("pointer-events-none absolute -right-[4.4rem] -top-[4.4rem] size-48 border-[1.5px]", t.shape)} />
-      <span aria-hidden className={cn("pointer-events-none absolute -right-[4.4rem] -top-[4.4rem] size-48 rotate-45 border-[1.5px]", t.shape)} />
-      <span aria-hidden className={cn("pointer-events-none absolute inset-2.5 rounded-2xl border", t.shape)} />
+    <article lang={lang} dir={lang === "ur" ? "rtl" : "ltr"} className={cn("relative flex h-full flex-col items-center justify-center overflow-hidden rounded-3xl px-5 py-8 text-center", t.card)}>
+      <span aria-hidden className={cn("pointer-events-none absolute -right-[4.4rem] -top-[4.4rem] size-40 border-[1.5px]", t.shape)} />
+      <span aria-hidden className={cn("pointer-events-none absolute -right-[4.4rem] -top-[4.4rem] size-40 rotate-45 border-[1.5px]", t.shape)} />
+      <span aria-hidden className={cn("pointer-events-none absolute inset-2 rounded-2xl border", t.shape)} />
 
       <p className={cn("relative", z.eyebrow, t.eyebrow)}>{text.eyebrow}</p>
-      {ad.arabic && <p lang="ar" dir="rtl" className={cn("relative mt-3 text-[2.4rem]", t.arabic)}>{ad.arabic}</p>}
-      {ad.emblem && <p lang="ur" dir="rtl" className={cn("relative mt-1 text-7xl", t.arabic)}>{ad.emblem}</p>}
+      {ad.arabic && <p lang="ar" dir="rtl" className={cn("relative mt-2 text-[1.9rem] leading-[1.9]", t.arabic)}>{ad.arabic}</p>}
+      {ad.emblem && <p lang="ur" dir="rtl" className={cn("relative mt-1 text-6xl", t.arabic)}>{ad.emblem}</p>}
       <p className={cn("relative mt-2", z.saying, t.text)}>{text.saying}</p>
-      <h3 className={cn("relative mt-4", z.heading, t.heading)}>{text.heading}</h3>
-      <p className={cn("relative mt-3 max-w-md", z.body, t.body)}>{text.body}</p>
+      <h3 className={cn("relative mt-3", z.heading, t.heading)}>{text.heading}</h3>
+      <p className={cn("relative mt-2 max-w-md", z.body, t.body)}>{text.body}</p>
 
-      <div className="relative mt-auto pt-6">
-        <Link href={ad.href} className={cn(t.cta, "h-auto min-h-12 whitespace-normal py-2 font-normal", z.cta)}>{text.cta}</Link>
+      <div className="relative pt-6">
+        <Link href={href} className={cn(t.cta, "h-auto min-h-11 whitespace-normal px-5 py-2 font-normal", z.cta)}>{text.cta}</Link>
       </div>
-      <p className={cn("relative mt-4", z.foot, t.foot)}>
+      <p className={cn("relative mt-3", z.foot, t.foot)}>
         {lang === "ur" ? "سلطان باہو ٹرسٹ، رجسٹرڈ چیریٹی نمبر " : "Sultan Bahu Trust, registered charity "}
         <bdi>{siteConfig.charityNumber}</bdi>
       </p>
@@ -83,81 +84,64 @@ function AdCard({ ad, lang }: { ad: VolunteerAd; lang: Lang }) {
   );
 }
 
-/** Points of an eight-point star (two overlapping squares), in pixels. */
-function star(cx: number, cy: number, radius: number, turn: number): [number, number][] {
-  return Array.from({ length: 16 }, (_, i) => {
-    const r = i % 2 ? radius * 0.7654 : radius;
-    const a = (i * Math.PI) / 8 + turn;
-    return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
-  });
-}
-
 /**
- * One language column. When the ad changes, the new card opens out of an eight-point star that turns as it
- * grows, edged in gold, over the card that was there before.
+ * One language slot. Every ad is laid out invisibly in the same cell so the slot is always as tall as the tallest
+ * ad (nothing shifts when the ad changes). When the ad changes, the new card jumps up from the bottom edge, bounces
+ * twice and settles, over the card that was there before.
  */
-function StarSlot({ ad, previous, lang, delay, spin }: { ad: VolunteerAd; previous: VolunteerAd | null; lang: Lang; delay: number; spin: 1 | -1 }) {
+function JumpSlot({ ads, ad, previous, lang, delay, basePath }: { ads: VolunteerAd[]; ad: VolunteerAd; previous: VolunteerAd | null; lang: Lang; delay: number; basePath: string }) {
   const reduce = useReducedMotion();
-  const card = useRef<HTMLDivElement>(null);
-  const edge = useRef<SVGSVGElement>(null);
-
-  useLayoutEffect(() => {
-    const el = card.current;
-    const svg = edge.current;
-    if (!el || !svg || !previous || reduce) return;
-    const w = el.offsetWidth;
-    const h = el.offsetHeight;
-    const full = (Math.hypot(w, h) / 2 / 0.7654) * 1.03; // inner corners of the star reach past the card corners
-    const [inner, outer] = Array.from(svg.querySelectorAll("polygon"));
-    const draw = (p: number) => {
-      const turn = spin * (1 - p) * (Math.PI / 2);
-      const radius = full * p;
-      el.style.clipPath = `polygon(${star(w / 2, h / 2, radius, turn).map(([x, y]) => `${x}px ${y}px`).join(",")})`;
-      inner?.setAttribute("points", star(w / 2, h / 2, radius, turn).join(" "));
-      outer?.setAttribute("points", star(w / 2, h / 2, radius * 1.14 + 14, -turn).join(" "));
-      svg.style.opacity = p > 0 ? String(1 - p ** 4) : "0";
-    };
-    draw(0);
-    const run = animate(0, 1, {
-      duration: 1.4,
-      delay,
-      ease: [0.7, 0, 0.25, 1],
-      onUpdate: draw,
-      onComplete: () => {
-        el.style.clipPath = "";
-        svg.style.opacity = "0";
-      },
-    });
-    return () => {
-      run.stop();
-      el.style.clipPath = "";
-      svg.style.opacity = "0";
-    };
-  }, [ad.id, previous, reduce, delay, spin]);
-
+  const animateIn = previous !== null;
   return (
     <div className="relative grid overflow-hidden rounded-3xl shadow-lift">
+      {ads.map((a) => (
+        <div key={a.id} aria-hidden inert className="invisible [grid-area:1/1]">
+          <AdCard ad={a} lang={lang} basePath={basePath} />
+        </div>
+      ))}
       {previous && !reduce && (
-        <div key={previous.id} aria-hidden inert className="[grid-area:1/1]">
-          <AdCard ad={previous} lang={lang} />
+        <div key={previous.id} aria-hidden inert className="absolute inset-0">
+          <AdCard ad={previous} lang={lang} basePath={basePath} />
         </div>
       )}
-      <div key={ad.id} ref={card} className="relative [grid-area:1/1]">
-        <AdCard ad={ad} lang={lang} />
-      </div>
-      <svg ref={edge} aria-hidden className="pointer-events-none absolute inset-0 size-full opacity-0">
-        <polygon fill="none" stroke="#e0c883" strokeWidth="3" />
-        <polygon fill="none" stroke="#c8a64b" strokeWidth="1.25" />
-      </svg>
+      <motion.div
+        key={ad.id}
+        className="absolute inset-0"
+        initial={animateIn ? (reduce ? { opacity: 0 } : { y: "104%" }) : false}
+        animate={reduce ? { opacity: 1 } : { y: ["104%", "-7%", "0%", "-2.5%", "0%", "-0.8%", "0%"] }}
+        transition={
+          reduce
+            ? { duration: 0.4 }
+            : { duration: 1.3, delay, times: [0, 0.38, 0.55, 0.68, 0.8, 0.9, 1], ease: ["easeOut", "easeIn", "easeOut", "easeIn", "easeOut", "easeIn"] }
+        }
+      >
+        <AdCard ad={ad} lang={lang} basePath={basePath} />
+      </motion.div>
     </div>
   );
 }
 
 /**
- * The same ad in Urdu and English side by side, changing by itself every 15 seconds. Pauses while the visitor
- * hovers over it or has focus inside it, and has a Pause button plus dots to jump to a particular ad.
+ * The same ad in Urdu and English, changing by itself every 10 seconds with a jump-up from the bottom. Pauses while
+ * the visitor hovers over it or has focus inside it, and has a Pause button plus dots to jump to a particular ad.
+ *
+ * layout "sidebar": the pair stacks in a narrow column (side by side on tablets), as on the Volunteer page.
+ * layout "column":  the pair always stacks, as under the animated card on the home page.
+ * basePath is put in front of in-page links such as "#apply" when the ads are shown on another page.
  */
-export function VolunteerAds({ ads }: { ads: VolunteerAd[] }) {
+export function VolunteerAds({
+  ads,
+  layout = "sidebar",
+  basePath = "",
+  showUrdu = true,
+  showEnglish = true,
+}: {
+  ads: VolunteerAd[];
+  layout?: "sidebar" | "column";
+  basePath?: string;
+  showUrdu?: boolean;
+  showEnglish?: boolean;
+}) {
   const reduce = useReducedMotion();
   const [{ index, last: before }, setShown] = useState<{ index: number; last: number | null }>({ index: 0, last: null });
   const [playing, setPlaying] = useState(true);
@@ -195,16 +179,25 @@ export function VolunteerAds({ ads }: { ads: VolunteerAd[] }) {
     <section
       aria-label="Featured"
       aria-roledescription="carousel"
-      className="space-y-4"
+      className="space-y-3"
       onMouseEnter={() => (hover.current = true)}
       onMouseLeave={() => (hover.current = false)}
       onFocus={() => (hover.current = true)}
       onBlur={() => (hover.current = false)}
     >
-      <div className="grid gap-5 md:grid-cols-2">
-        {/* Urdu sits on the right on wide screens, matching its reading direction, and first on phones */}
-        <div className="grid md:order-2"><StarSlot ad={ad} previous={previous} lang="ur" delay={0} spin={1} /></div>
-        <div className="grid md:order-1"><StarSlot ad={ad} previous={previous} lang="en" delay={0.25} spin={-1} /></div>
+      {/* auto-rows-fr keeps the Urdu and English cards exactly the same size */}
+      <div className={cn("grid auto-rows-fr gap-5", layout === "sidebar" && "sm:grid-cols-2 lg:grid-cols-1")}>
+        {/* Urdu comes first on phones and sits on the right on tablets, matching its reading direction */}
+        {showUrdu && (
+          <div className={cn("grid", layout === "sidebar" && "sm:order-2 lg:order-none")}>
+            <JumpSlot ads={ads} ad={ad} previous={previous} lang="ur" delay={0} basePath={basePath} />
+          </div>
+        )}
+        {showEnglish && (
+          <div className={cn("grid", layout === "sidebar" && "sm:order-1 lg:order-none")}>
+            <JumpSlot ads={ads} ad={ad} previous={previous} lang="en" delay={showUrdu ? 0.25 : 0} basePath={basePath} />
+          </div>
+        )}
       </div>
 
       {total > 1 && (

@@ -8,7 +8,8 @@ import { kalamTeachings, kalamVerses } from "@/config/kalam";
 import { cn } from "@/lib/utils";
 import { KalamAudio } from "./kalam-audio";
 import { KalamCard } from "./kalam-card";
-import { JoinVolunteerCard } from "./join-volunteer-card";
+import { VolunteerAds } from "@/components/volunteer/volunteer-ads";
+import { homeVolunteerAds } from "@/config/volunteer-ads";
 import s from "./kalam-card.module.css";
 
 const urdu = localFont({
@@ -87,10 +88,10 @@ export function KalamEBahu() {
           </div>
 
           <div className="order-first lg:order-none">
-            {/* both cards share one width; on desktop the animation is sized so the pair fits on screen */}
-            <div className="mx-auto flex w-[min(100%,480px,calc(var(--card-h,80vh)*2/3))] flex-col gap-4 lg:sticky lg:top-28 lg:[--card-h:max(20rem,calc(100vh-22rem))]">
+            {/* the animation fills the whole column; the volunteer ads follow it, so the column is as tall as the text beside it */}
+            <div className="mx-auto flex w-full max-w-xl flex-col gap-6 lg:max-w-none">
               <KalamCard />
-              <JoinVolunteerCard urdu={showUr} english={showEn} />
+              <VolunteerAds ads={homeVolunteerAds} layout="column" basePath="/volunteer" showUrdu={showUr} showEnglish={showEn} />
             </div>
           </div>
         </div>
