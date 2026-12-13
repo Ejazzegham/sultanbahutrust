@@ -20,5 +20,5 @@ export async function signUpload(key: string, type: string, size: number) {
 export const readStart = (key: string) => client().fetch(objectUrl(key), { headers: { Range: "bytes=0-15" } });
 export const deleteObject = async (key: string) => {
   const res = await client().fetch(objectUrl(key), { method: "DELETE" });
-  if (!res.ok) throw new Error(`R2 delete failed: ${res.status}`);
+  if (!res.ok && res.status !== 404) throw new Error(`R2 delete failed: ${res.status}`); // 404: already gone, which is the goal
 };

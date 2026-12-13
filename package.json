@@ -11,7 +11,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/security.test.mjs",
+    "test": "node --test tests/security.test.mjs tests/media-usage.test.mjs",
     "set-role": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/set-role.mjs",
     "seed": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/seed.mjs"
   },

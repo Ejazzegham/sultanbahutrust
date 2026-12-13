@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ArrowDown, ArrowUp, ImageOff, Plus, Sparkles, Trash2, X } from "lucide-react";
 import { adminField } from "@/components/admin/kit";
-import { Upload } from "@/components/admin/upload";
+import { SizeBadge, Upload } from "@/components/admin/upload";
 import { cn } from "@/lib/utils";
 
 /**
@@ -205,7 +205,8 @@ export function BranchesField({ name, label, initial = "", library = [] }: { nam
               <div className="mt-4 space-y-3 rounded-2xl border border-line bg-brand-50/70 p-3">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <p className="text-xs font-semibold text-brand-950">Pick from your media library, or upload a new photo</p>
-                  <Upload onDone={(url) => { setExtra((x) => [{ url, alt: "Uploaded photo" }, ...x]); patch(r.id, { img: url }); setOpen(null); }} />
+                  <SizeBadge size="1200 × 900 px" />
+                  <Upload size="1200 × 900 px" onDone={(url) => { setExtra((x) => [{ url, alt: "Uploaded photo" }, ...x]); patch(r.id, { img: url }); setOpen(null); }} />
                 </div>
                 {photos.length === 0 ? (
                   <p className="text-xs text-muted">No photos in the media library yet. Upload one above.</p>

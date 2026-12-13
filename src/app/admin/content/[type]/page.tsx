@@ -35,7 +35,7 @@ export default async function Page({ params }: { params: Promise<{ type: string 
           <p className="text-muted">
             An ad shows on the home page when it is Published, its project is Published, and today is inside its Show from / Show until dates.
             Each card below says if it is showing, or why not. The home page refreshes about a minute after you save.
-            Ads sit in the right column on computers and under the banner on phones and tablets. Appeals marked “Show in the homepage sidebar” join the same slot.
+            Ads sit in the right column on computers and under the banner on phones and tablets, 3 at a time, and the next 3 appear every 10 seconds. Upload each ad picture at 445 × 1049 px (portrait). Appeals marked “Show in the homepage sidebar” join the same slot.
           </p>
         </div>
       )}

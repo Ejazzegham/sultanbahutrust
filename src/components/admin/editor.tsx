@@ -48,8 +48,8 @@ export function Editor({ fields, initial, isNew, action, library = [] }: {
 
   const render = (x: FieldDef) => {
     const common = { name: x.name, required: x.required, defaultValue: values[x.name] };
-    if (x.kind === "image" || x.kind === "pdf") return <MediaField key={x.name} name={x.name} label={x.label} initial={values[x.name]} pdf={x.kind === "pdf"} hint={x.hint} />;
-    if (x.kind === "gallery") return <GalleryField key={x.name} name={x.name} label={x.label} initial={values[x.name]} />;
+    if (x.kind === "image" || x.kind === "pdf") return <MediaField key={x.name} name={x.name} label={x.label} initial={values[x.name]} pdf={x.kind === "pdf"} hint={x.hint} size={x.size} />;
+    if (x.kind === "gallery") return <GalleryField key={x.name} name={x.name} label={x.label} initial={values[x.name]} size={x.size} />;
     if (x.kind === "branches") return <BranchesField key={x.name} name={x.name} label={x.label} initial={values[x.name]} library={library} />;
     const long = ["textarea", "lines", "milestones", "updates", "blocks"].includes(x.kind);
     return (

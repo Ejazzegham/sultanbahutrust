@@ -1,3 +1,28 @@
+# Update: exact picture sizes, full media library with Used / Unused, clean-up of unused files
+
+## Exact size beside every upload
+Every picture upload in the admin now shows the exact size to upload, for example **Upload size: 445 x 1049 px**, with the file types and limit.
+After you choose a file, the admin tells you the size of your picture and whether it matches. A different size is still accepted.
+Sidebar ads 445 x 1049 · project, cause and gallery pictures 1200 x 900 · appeals 1600 x 900 · news and report covers 1600 x 1000 ·
+hero 1200 x 1600 · founder 1000 x 1250 · testimonial photo 400 x 400 · branch photos 1200 x 900.
+The sizes live in `src/lib/admin/schema.ts` (`size:`) and the Media library page lists all of them under "Exact picture sizes to upload".
+
+## Media library (Admin > Media)
+- Shows **all** uploaded files (it used to stop at the newest 60), 24 per page, with tabs **All / Used / Unused** and counts.
+- Every file has a **Used** or **Unused** label. Used files list where they are used (for example "Sidebar ads: United College").
+  A file counts as used when an item that is still on the website points to it (published or not). Items you removed no longer count.
+- A file that is **Used cannot be deleted** (checked again on the server). Remove it from the item first.
+- **Delete file** on an unused file removes it from the library **and from Cloudflare storage**.
+- **Delete all unused** removes every unused file from the library and Cloudflare storage in one go. Files uploaded in the last hour are kept,
+  in case a form is still being filled in. Used files are never touched.
+- A file that is already missing from Cloudflare no longer blocks deleting it from the library.
+
+Files: `src/lib/admin/schema.ts`, `src/components/admin/upload.tsx`, `src/components/admin/editor.tsx`, `src/components/admin/branches-field.tsx`,
+`src/components/admin/media-card.tsx` (new), `src/app/admin/media/page.tsx`, `src/lib/media/usage.ts` (new), `src/lib/media/usage-scan.ts` (new),
+`src/lib/media/r2.ts`, `src/app/admin/content/[type]/page.tsx`, `tests/media-usage.test.mjs` (new), `package.json` (test script).
+
+---
+
 # Update: home page sidebar ads, 3 at a time
 
 - The "Current Projects" ad rail on the home page shows **3 ads at a time**, and the 3 ads share the **whole height of the rail** between them

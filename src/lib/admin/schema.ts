@@ -1,23 +1,24 @@
 import { allowedImage } from "../media/rules.ts";
 export type Kind = "text" | "textarea" | "lines" | "number" | "select" | "check" | "date" | "milestones" | "updates" | "branches" | "blocks" | "url" | "image" | "pdf" | "gallery";
-export interface FieldDef { name: string; label: string; kind: Kind; required?: boolean; options?: string[]; hint?: string }
+/** `size` is the exact picture size to upload, "width × height px". It is shown beside the upload button. */
+export interface FieldDef { name: string; label: string; kind: Kind; required?: boolean; options?: string[]; hint?: string; size?: string }
 
 const f = (name: string, label: string, kind: Kind = "text", extra: Partial<FieldDef> = {}): FieldDef => ({ name, label, kind, ...extra });
 const categories = ["education", "healthcare", "food", "water", "emergency", "community"];
-const cover = f("imageUrl", "Cover image", "image");
+const cover = (size: string, hint?: string) => f("imageUrl", "Cover image", "image", { size, hint });
 const alt = f("imageAlt", "Image description");
-const gallery = f("gallery", "Gallery", "gallery");
+const gallery = f("gallery", "Gallery", "gallery", { size: "1200 × 900 px" });
 const title = f("title", "Title", "text", { required: true });
 const publish = f("published", "Published (visible on the website)", "check");
 
 export const types: Record<string, { label: string; collection: string; docId?: string; fields: FieldDef[] }> = {
   projects: {
     label: "Projects", collection: "projects",
-    fields: [title, cover, alt,
+    fields: [title, cover("1200 × 900 px"), alt,
       f("pageHero.eyebrow", "Small line above the heading", "text", { hint: "Blank shows the project category." }),
       f("pageHero.title", "Heading", "text", { hint: "Blank uses the project name." }),
       f("pageHero.description", "Lines under the heading", "textarea", { hint: "Two or three short lines. Blank uses the short description." }),
-      f("pageHero.imageUrl", "Image on the right", "image", { hint: "A PNG or WebP with a transparent background looks best, about 1200 x 900. Blank uses the standard Projects picture." }),
+      f("pageHero.imageUrl", "Image on the right", "image", { size: "1200 × 900 px", hint: "A PNG or WebP with a transparent background looks best. Blank uses the standard Projects picture." }),
       gallery, f("location", "Location"), f("description", "Short description", "textarea"),
       f("category", "Category", "select", { options: categories }),
       f("status", "Status", "select", { options: ["upcoming", "in-progress", "completed", "on-hold"] }),
@@ -31,27 +32,27 @@ export const types: Record<string, { label: string; collection: string; docId?: 
   },
   causes: {
     label: "Causes", collection: "causes",
-    fields: [title, cover, alt, gallery, f("summary", "Summary", "textarea"), f("category", "Category", "select", { options: categories }),
+    fields: [title, cover("1200 × 900 px", "Shown 4:3 on the causes page and cropped to portrait on the home page, so keep the main subject in the centre."), alt, gallery, f("summary", "Summary", "textarea"), f("category", "Category", "select", { options: categories }),
       f("status", "Status", "select", { options: ["active", "completed"] }), f("goal", "Funding goal", "number"),
       f("description", "Description", "lines", { hint: "One paragraph per line" }), f("objectives", "Objectives", "lines", { hint: "One per line" }),
       f("beneficiaries", "Beneficiaries", "textarea"), f("featured", "Featured", "check"), publish],
   },
   ads: {
     label: "Sidebar ads", collection: "sidebarAds",
-    fields: [f("projectSlug", "Project", "select", { required: true }), f("imageUrl", "Ad image (blank uses the project image)", "image"), f("title", "Ad title", "text", { hint: "Blank uses the project title" }),
+    fields: [f("projectSlug", "Project", "select", { required: true }), f("imageUrl", "Ad image (blank uses the project image)", "image", { size: "445 × 1049 px", hint: "Portrait sidebar banner. The whole picture is always shown, so keep text away from the edges." }), f("title", "Ad title", "text", { hint: "Blank uses the project title" }),
       f("description", "Ad description", "textarea", { hint: "Blank uses the project description" }), f("order", "Display order", "number"),
       f("startAt", "Show from", "date"), f("endAt", "Show until", "date"), publish],
   },
   appeals: {
     label: "Appeals", collection: "appeals",
-    fields: [title, cover, alt, f("summary", "Short line", "textarea"),
+    fields: [title, cover("1600 × 900 px", "Shown 16:9 on the appeal page. When “Show in the homepage sidebar” is on, the same picture is used as a sidebar banner (445 × 1049 px), shown whole on a soft blurred background."), alt, f("summary", "Short line", "textarea"),
       f("body", "Page content", "blocks", { hint: "One paragraph per line. Start a heading with ##" }),
       f("options", "Donation items", "lines", { hint: "One per line" }), f("phone", "Donation hotline"),
       f("showInSidebar", "Show in the homepage sidebar", "check"), f("order", "Display order", "number"), publish],
   },
   news: {
     label: "News and articles", collection: "news",
-    fields: [title, cover, alt, f("excerpt", "Summary", "textarea"), f("category", "Category", "select", { options: ["news", "announcement", "story", "article"] }),
+    fields: [title, cover("1600 × 1000 px"), alt, f("excerpt", "Summary", "textarea"), f("category", "Category", "select", { options: ["news", "announcement", "story", "article"] }),
       f("author", "Author"), f("publishedAt", "Publish date", "date", { hint: "A future date schedules it. Blank means today." }),
       f("body", "Content", "blocks", { hint: "One paragraph per line. Start a heading with ## and a quote with >" }), f("featured", "Featured", "check"), publish],
   },
@@ -59,11 +60,11 @@ export const types: Record<string, { label: string; collection: string; docId?: 
     label: "Financial & annual reports (admin only)", collection: "annualReports",
     fields: [title, f("year", "Reporting year", "number", { required: true }),
       f("category", "Category", "select", { options: ["annual", "financial", "impact", "project", "transparency"] }),
-      f("description", "Description", "textarea"), f("pdfUrl", "PDF file", "pdf", { required: true }), f("coverUrl", "Cover image", "image"), publish],
+      f("description", "Description", "textarea"), f("pdfUrl", "PDF file", "pdf", { required: true }), f("coverUrl", "Cover image", "image", { size: "1600 × 1000 px" }), publish],
   },
   testimonials: {
     label: "Testimonials", collection: "testimonials",
-    fields: [f("name", "Name", "text", { required: true }), f("role", "Role"), f("imageUrl", "Photograph", "image"), f("quote", "Quote", "textarea", { required: true }),
+    fields: [f("name", "Name", "text", { required: true }), f("role", "Role"), f("imageUrl", "Photograph", "image", { size: "400 × 400 px", hint: "Square. Shown as a small round photo." }), f("quote", "Quote", "textarea", { required: true }),
       f("published", "Approved and visible on the website", "check")],
   },
   privacy: { label: "Privacy policy", collection: "siteSettings", docId: "privacy", fields: [f("body", "Text", "blocks", { hint: "Start each section title with ##" })] },
@@ -73,8 +74,8 @@ export const types: Record<string, { label: string; collection: string; docId?: 
     fields: [f("sidebarEnabled", "Show the project sidebar", "check"),
       f("stats.people", "People helped", "number"), f("stats.beneficiaries", "Annual beneficiaries", "number"),
       f("stats.projects", "Projects completed", "number"), f("stats.communities", "Communities reached", "number"),
-      f("hero.imageUrl", "Hero image", "image"), f("hero.heading", "Hero heading"), f("hero.description", "Hero description", "textarea"),
-      f("founder.photoUrl", "Founder photograph", "image"), f("founder.bio", "Founder biography", "textarea"),
+      f("hero.imageUrl", "Hero image", "image", { size: "1200 × 1600 px", hint: "Portrait (3:4), shown inside an arch on the home page." }), f("hero.heading", "Hero heading"), f("hero.description", "Hero description", "textarea"),
+      f("founder.photoUrl", "Founder photograph", "image", { size: "1000 × 1250 px", hint: "Portrait (4:5). Keep the face in the upper half." }), f("founder.bio", "Founder biography", "textarea"),
       f("mission.heading", "Mission heading"), f("mission.text", "Mission text", "textarea"),
       f("contact.email", "Contact email"), f("contact.phone", "Contact phone"), f("contact.address", "Address", "textarea"),
       ...["facebook", "x", "youtube", "linkedin", "instagram"].map((n) => f(`social.${n}`, `${n} link`, "url"))],
