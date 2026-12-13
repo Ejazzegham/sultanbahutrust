@@ -4,7 +4,7 @@
   (the column is as tall as the tallest ad, so nothing moves when the ad changes). Side by side on tablets, stacked on phones and desktop.
 - **Timing + effect:** a new ad appears every **10 seconds** (was 15) and jumps up from the bottom edge, bounces and settles.
   Still pauses on hover, has the pause button and dots, and uses a simple fade if the visitor has "reduce motion" on.
-- **Home page:** the green animated card now fills the whole column (it was limited by screen height, leaving blank space).
+- **Home page:** the green animated card and the ads share one width, 480px max (`max-w-[30rem]` in `src/components/home/kalam-e-bahu.tsx`), centred in the column.
   The old "Become a volunteer" box under it is replaced by the same Urdu + English ads with the same jump effect.
   The Urdu / Both / English switch above also controls which ad versions show. The home ads are the volunteer and clean-water ads
   (`homeVolunteerAds` in `src/config/volunteer-ads.ts`); "Apply" links go to `/volunteer#apply`.
