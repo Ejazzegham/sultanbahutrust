@@ -6,6 +6,8 @@ import { Container } from "@/components/common/container";
 import { PageHero } from "@/components/common/page-hero";
 import { VolunteerForm } from "@/components/forms/volunteer-form";
 import { adminReady } from "@/lib/firebase/admin";
+import { VolunteerAds } from "@/components/volunteer/volunteer-ads";
+import { volunteerAds } from "@/config/volunteer-ads";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -77,7 +79,7 @@ export default function VolunteerPage() {
             <p className="mt-2 text-sm text-muted">Fields marked * are required.</p>
             <div className="mt-6"><VolunteerForm connected={adminReady} /></div>
           </section>
-          <aside aria-labelledby="faq-title" className="space-y-3 lg:sticky lg:top-24 lg:self-start">
+          <aside aria-labelledby="faq-title" className="space-y-3 lg:self-start lg:[@media(min-height:58rem)]:sticky lg:[@media(min-height:58rem)]:top-24">
             <h2 id="faq-title" className="text-2xl font-semibold">Common questions</h2>
             {faqs.map((f) => (
               <details key={f.q} className={`${card} p-5 open:border-gold-500/60`}>
@@ -85,6 +87,7 @@ export default function VolunteerPage() {
                 <p className="mt-3 text-sm text-muted">{f.a}</p>
               </details>
             ))}
+            <div className="pt-3"><VolunteerAds ads={volunteerAds} /></div>
           </aside>
         </div>
       </Container>
