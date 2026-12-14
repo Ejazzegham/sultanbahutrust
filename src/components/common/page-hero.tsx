@@ -86,7 +86,7 @@ export function PageHero({ title, eyebrow, description, crumbs, children, art, o
               {eyebrow}
             </p>
           )}
-          <h1 {...textDirection(title)} className="read-hero-title hero-rise mt-3 line-clamp-3 max-w-3xl text-3xl font-semibold leading-[1.1] sm:text-4xl xl:text-5xl" style={rise(170)}>
+          <h1 {...textDirection(title)} className="read-hero-title hero-rise mt-3 line-clamp-3 pb-1.5 max-w-3xl text-3xl font-semibold leading-[1.1] sm:text-4xl xl:text-5xl" style={rise(170)}>
             <RichText text={title} />
           </h1>
           {description && (

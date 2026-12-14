@@ -3,7 +3,7 @@
 import { DonateBox } from "@/components/common/donate-box";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   CalendarDays,
@@ -27,13 +27,14 @@ import {
   UserRound,
   Users,
   Wheat,
+  X,
   type LucideIcon,
 } from "lucide-react";
+import * as Dialog from "@radix-ui/react-dialog";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { Logo } from "@/components/common/logo";
 import { Container } from "@/components/common/container";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { SearchDialog } from "@/components/layout/search-dialog";
 import { mainNav, siteConfig, type NavItem } from "@/config/site";
 import { cn } from "@/lib/utils";
@@ -44,14 +45,14 @@ function isActive(pathname: string, item: NavItem) {
 }
 
 const linkBase =
-  "inline-flex h-10 items-center gap-1 rounded-full px-3 text-sm 2xl:px-4 font-semibold transition-colors";
+  "relative inline-flex h-[4.5rem] items-center gap-1 px-2.5 text-sm font-medium tracking-[0.01em] transition-colors 2xl:px-4 2xl:text-[0.95rem] after:absolute after:inset-x-2.5 after:bottom-0 after:h-0.5 after:origin-center after:rounded-t-full after:bg-gold-500 after:transition-transform after:duration-300 2xl:after:inset-x-4";
 
 function DesktopNav({ pathname }: { pathname: string }) {
   return (
-    <nav aria-label="Main" className="hidden items-center gap-0.5 rounded-full border border-white/15 bg-gradient-to-b from-white/[0.14] to-white/[0.05] p-1 shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_10px_28px_-14px_rgb(0_0_0/0.7)] backdrop-blur-md xl:flex">
+    <nav aria-label="Main" className="hidden items-center xl:flex">
       {mainNav.map((item) => {
         const active = isActive(pathname, item);
-        const cls = cn(linkBase, active ? "relative bg-white/[0.12] text-gold-400 shadow-[inset_0_0_0_1px_rgb(224_200_131/0.45)] after:absolute after:-bottom-0.5 after:left-1/2 after:size-1.5 after:-translate-x-1/2 after:rotate-45 after:bg-gold-400" : "text-white hover:bg-white/10 hover:text-gold-400");
+        const cls = cn(linkBase, active ? "text-gold-400 after:scale-x-100" : "text-white/80 after:scale-x-0 hover:text-white hover:after:scale-x-100");
         if (!item.children) {
           return (
             <Link key={item.href} href={item.href} className={cls} aria-current={active ? "page" : undefined}>
@@ -61,15 +62,15 @@ function DesktopNav({ pathname }: { pathname: string }) {
         }
         return (
           <DropdownMenu.Root key={item.href}>
-            <DropdownMenu.Trigger className={cn(cls, "data-[state=open]:bg-white/10 data-[state=open]:text-gold-400")}>
+            <DropdownMenu.Trigger className={cn(cls, "cursor-pointer data-[state=open]:text-white data-[state=open]:after:scale-x-100")}>
               {item.label}
               <ChevronDown className="size-3.5 opacity-70" aria-hidden />
             </DropdownMenu.Trigger>
             <DropdownMenu.Portal>
               <DropdownMenu.Content
                 align="start"
-                sideOffset={22}
-                className="z-50 min-w-72 rounded-2xl border border-line border-t-2 border-t-gold-500 bg-white p-2 shadow-lift"
+                sideOffset={1}
+                className="z-50 min-w-72 rounded-b-2xl border border-t-2 border-line border-t-gold-500 bg-white p-2 shadow-lift"
               >
                 {item.children.map((c) => (
                   <DropdownMenu.Item key={c.href} asChild>
@@ -117,11 +118,34 @@ const childIcons: Record<string, LucideIcon> = {
   Upcoming: CalendarDays,
 };
 
-/** Premium phone menu: a slim emerald drawer (page stays visible behind it), icons, staggered entrance, animated sub-menus. */
+/**
+ * The part of the screen the visitor can really see. Phone browsers can report a page that is larger than the
+ * screen (bottom toolbars, a wide element somewhere on the page, pinch zoom), which pushed the menu's buttons
+ * out of view. The menu is sized to this box instead.
+ */
+function useVisibleScreen(open: boolean) {
+  const [box, setBox] = useState<CSSProperties>({ top: 0, left: 0, width: "100%", height: "100dvh" });
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!open || !vv) return;
+    const sync = () => setBox({ top: vv.offsetTop, left: vv.offsetLeft, width: vv.width, height: vv.height });
+    sync();
+    vv.addEventListener("resize", sync);
+    vv.addEventListener("scroll", sync);
+    return () => {
+      vv.removeEventListener("resize", sync);
+      vv.removeEventListener("scroll", sync);
+    };
+  }, [open]);
+  return box;
+}
+
+/** Phone menu: a solid emerald drawer with a clean list. Donate, Login and the credit line are always pinned in view. */
 function MobileNav({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
   const reduce = useReducedMotion();
+  const screen = useVisibleScreen(open);
 
   // Each time the menu opens, expand the section that holds the current page.
   const onOpenChange = (next: boolean) => {
@@ -129,135 +153,129 @@ function MobileNav({ pathname }: { pathname: string }) {
     setOpen(next);
   };
 
-  const enter = (i: number) =>
-    reduce ? {} : { initial: { opacity: 0, x: 18 }, animate: { opacity: 1, x: 0 }, transition: { duration: 0.45, delay: 0.08 + i * 0.045, ease: drawerEase } };
+  const rowBase = "flex min-h-[2.75rem] w-full items-center gap-3.5 rounded-lg px-3 text-left text-[0.95rem] font-medium transition-colors";
+  const rowTone = (on: boolean) => (on ? "bg-white/[0.08] text-gold-400" : "text-white/90 hover:bg-white/[0.05]");
 
   return (
-    <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label="Open menu" className="border border-gold-500/50 text-white hover:bg-white/10 xl:hidden">
+    <Dialog.Root open={open} onOpenChange={onOpenChange}>
+      <Dialog.Trigger asChild>
+        <Button variant="ghost" size="icon" aria-label="Open menu" className="border border-white/15 text-white hover:bg-white/10 xl:hidden">
           <Menu className="size-5" />
         </Button>
-      </SheetTrigger>
-      <SheetContent
-        overlayClassName="bg-brand-950/45 backdrop-blur-sm"
-        closeClassName="right-3 top-4 size-10 border border-gold-500/60 text-gold-400 hover:bg-white/10"
-        className="isolate bottom-auto h-dvh w-[72vw] max-w-[17rem] overflow-hidden border-l border-gold-500/50 bg-brand-950/80 text-white backdrop-blur-xl backdrop-saturate-150 shadow-[-24px_0_60px_-20px_rgb(0_0_0/0.8)]"
-      >
-        <SheetTitle className="sr-only">Menu</SheetTitle>
-        <SheetDescription className="sr-only">Site navigation</SheetDescription>
+      </Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/60" />
+        <Dialog.Content
+          className="fixed z-50 flex justify-end overflow-hidden focus:outline-none"
+          style={screen}
+          onClick={(e) => e.target === e.currentTarget && setOpen(false)}
+        >
+          <Dialog.Title className="sr-only">Menu</Dialog.Title>
+          <Dialog.Description className="sr-only">Site navigation</Dialog.Description>
 
-        {/* atmosphere */}
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(22rem_16rem_at_100%_0%,rgb(19_139_80/0.38),transparent_65%),radial-gradient(18rem_14rem_at_0%_100%,rgb(200_166_75/0.16),transparent_65%)]" />
-        <div aria-hidden className="bg-lattice absolute inset-0 -z-10 opacity-15" />
+          <motion.div
+            initial={reduce ? false : { x: "100%" }}
+            animate={{ x: 0 }}
+            transition={{ duration: 0.35, ease: drawerEase }}
+            className="flex h-full w-[86%] max-w-[20rem] flex-col bg-gradient-to-b from-[#06402a] to-brand-950 text-white shadow-[-20px_0_50px_-20px_rgb(0_0_0/0.7)]"
+          >
+            <div className="flex shrink-0 items-center justify-between gap-3 border-b border-gold-500/30 px-4 py-3">
+              <div className="grid h-12 w-28 place-items-center rounded-xl bg-[#fbf7ea] [&_img]:h-10">
+                <Logo />
+              </div>
+              <Dialog.Close aria-label="Close" className="grid size-10 shrink-0 place-items-center rounded-full border border-white/15 text-white transition-colors hover:bg-white/10">
+                <X className="size-5" aria-hidden />
+              </Dialog.Close>
+            </div>
 
-        <div className="px-4 pb-2 pr-14 pt-3">
-          <div className="grid h-14 w-32 place-items-center rounded-b-md rounded-t-[1.75rem] bg-[#fbf7ea] ring-1 ring-gold-500">
-            <Logo />
-          </div>
-        </div>
-        <div aria-hidden className="mihrab-edge h-[22px] shrink-0" />
+            <nav aria-label="Mobile" className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2.5 py-2">
+              <ul>
+                {mainNav.map((item) => {
+                  const active = isActive(pathname, item);
+                  const Icon = navIcons[item.label] ?? ChevronRight;
+                  const icon = <Icon aria-hidden className={cn("size-[1.15rem] shrink-0", active ? "text-gold-400" : "text-gold-500/80")} />;
+                  if (!item.children) {
+                    return (
+                      <li key={item.href}>
+                        <Dialog.Close asChild>
+                          <Link href={item.href} aria-current={active ? "page" : undefined} className={cn(rowBase, rowTone(active))}>
+                            {icon}
+                            {item.label}
+                          </Link>
+                        </Dialog.Close>
+                      </li>
+                    );
+                  }
+                  const isOpen = expanded === item.href;
+                  const panelId = `m-${item.label.toLowerCase()}`;
+                  return (
+                    <li key={item.href}>
+                      <button type="button" aria-expanded={isOpen} aria-controls={panelId} onClick={() => setExpanded(isOpen ? null : item.href)} className={cn(rowBase, rowTone(active || isOpen))}>
+                        {icon}
+                        <span className="flex-1">{item.label}</span>
+                        <ChevronDown className={cn("size-4 shrink-0 text-white/50 transition-transform duration-300", isOpen && "rotate-180")} aria-hidden />
+                      </button>
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.ul
+                            id={panelId}
+                            key="panel"
+                            initial={reduce ? false : { height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                            transition={{ duration: 0.3, ease: drawerEase }}
+                            className="ml-[1.35rem] overflow-hidden border-l border-gold-500/35"
+                          >
+                            {item.children.map((c) => {
+                              const ChildIcon = childIcons[c.label] ?? ChevronRight;
+                              return (
+                                <li key={c.href}>
+                                  <Dialog.Close asChild>
+                                    <Link href={c.href} className="flex items-center gap-2.5 rounded-lg py-2.5 pl-4 pr-2 text-[0.85rem] leading-snug text-white/70 transition-colors hover:bg-white/[0.05] hover:text-gold-400">
+                                      <ChildIcon className="size-3.5 shrink-0 text-gold-500/80" aria-hidden />
+                                      {c.label}
+                                    </Link>
+                                  </Dialog.Close>
+                                </li>
+                              );
+                            })}
+                          </motion.ul>
+                        )}
+                      </AnimatePresence>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
 
-        <nav aria-label="Mobile" className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-2 pt-1">
-          <ul>
-            {mainNav.map((item, i) => {
-              const active = isActive(pathname, item);
-              const Icon = navIcons[item.label] ?? ChevronRight;
-              const rowBase = "relative flex min-h-[2.65rem] w-full items-center gap-3 rounded-xl px-2.5 text-left text-[1rem] font-semibold transition-colors";
-              const marker = active ? <span aria-hidden className="absolute inset-y-2.5 left-0 w-[3px] rounded-full bg-gold-500" /> : null;
-              const iconBox = (
-                <span aria-hidden className={cn("inline-flex size-8 shrink-0 items-center justify-center rounded-lg ring-1 transition-colors", active ? "bg-gold-500 text-brand-950 ring-gold-400" : "bg-white/[0.07] text-gold-400 ring-white/10")}>
-                  <Icon className="size-4" />
-                </span>
-              );
-              if (!item.children) {
-                return (
-                  <motion.li key={item.href} {...enter(i)}>
-                    <SheetClose asChild>
-                      <Link href={item.href} aria-current={active ? "page" : undefined} className={cn(rowBase, active ? "bg-white/[0.07] text-gold-400" : "text-white/90 hover:bg-white/[0.06] hover:text-gold-400")}>
-                        {marker}
-                        {iconBox}
-                        {item.label}
-                      </Link>
-                    </SheetClose>
-                  </motion.li>
-                );
-              }
-              const isOpen = expanded === item.href;
-              const panelId = `m-${item.label.toLowerCase()}`;
-              return (
-                <motion.li key={item.href} {...enter(i)}>
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => setExpanded(isOpen ? null : item.href)}
-                    className={cn(rowBase, active || isOpen ? "bg-white/[0.07] text-gold-400" : "text-white/90 hover:bg-white/[0.06] hover:text-gold-400")}
-                  >
-                    {marker}
-                    {iconBox}
-                    <span className="flex-1">{item.label}</span>
-                    <ChevronDown className={cn("size-4 shrink-0 text-gold-400/80 transition-transform duration-300", isOpen && "rotate-180")} aria-hidden />
-                  </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.ul
-                        id={panelId}
-                        key="panel"
-                        initial={reduce ? false : { height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: drawerEase }}
-                        className="ml-6 overflow-hidden border-l border-gold-500/40"
-                      >
-                        {item.children.map((c) => {
-                          const ChildIcon = childIcons[c.label] ?? ChevronRight;
-                          return (
-                            <li key={c.href}>
-                              <SheetClose asChild>
-                                <Link href={c.href} className="flex items-center gap-2.5 rounded-lg py-2.5 pl-3 pr-2 text-[0.9rem] leading-snug text-white/75 transition-colors hover:bg-white/[0.06] hover:text-gold-400">
-                                  <ChildIcon className="size-3.5 shrink-0 text-gold-400/80" aria-hidden />
-                                  {c.label}
-                                </Link>
-                              </SheetClose>
-                            </li>
-                          );
-                        })}
-                      </motion.ul>
-                    )}
-                  </AnimatePresence>
-                </motion.li>
-              );
-            })}
-          </ul>
-        </nav>
-
-        <div className="shrink-0 border-t border-gold-500/30 bg-brand-950/80 px-3 pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-2.5 backdrop-blur">
-          <div className="grid grid-cols-2 gap-2">
-            <SheetClose asChild>
-              <Button asChild size="md" variant="gold" className="w-full gap-1.5 px-2">
-                <Link href="/donate">
-                  <DonateBox /> Donate
-                </Link>
-              </Button>
-            </SheetClose>
-            <SheetClose asChild>
-              <Button asChild size="md" variant="glass" className="w-full gap-1.5 px-2">
-                <Link href="/login">
-                  <UserRound /> Login
-                </Link>
-              </Button>
-            </SheetClose>
-          </div>
-          <p className="mt-2 text-center text-[0.7rem] text-white/55">
-            Powered by{" "}
-            <a href={siteConfig.techPartner.url} target="_blank" rel="noopener noreferrer" className="font-medium text-gold-400 underline-offset-4 hover:underline">
-              {siteConfig.techPartner.name}
-            </a>
-          </p>
-        </div>
-      </SheetContent>
-    </Sheet>
+            <div className="shrink-0 border-t border-gold-500/30 bg-black/20 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3">
+              <div className="grid grid-cols-2 gap-2.5">
+                <Dialog.Close asChild>
+                  <Button asChild size="md" variant="gold" className="w-full gap-1.5 px-2 shadow-none">
+                    <Link href="/donate">
+                      <DonateBox /> Donate
+                    </Link>
+                  </Button>
+                </Dialog.Close>
+                <Dialog.Close asChild>
+                  <Button asChild size="md" variant="ghost" className="w-full gap-1.5 border border-white/25 px-2 text-white hover:bg-white/10">
+                    <Link href="/login">
+                      <UserRound /> Login
+                    </Link>
+                  </Button>
+                </Dialog.Close>
+              </div>
+              <p className="mt-2.5 text-center text-xs text-white/60">
+                Powered by{" "}
+                <a href={siteConfig.techPartner.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-gold-400 underline-offset-4 hover:underline">
+                  {siteConfig.techPartner.name}
+                </a>
+              </p>
+            </div>
+          </motion.div>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }
 
@@ -273,21 +291,20 @@ export function Header() {
   }, []);
 
   return (
-    <header className={cn("sticky top-0 z-40 w-full border-b border-white/10 bg-gradient-to-b from-brand-900 to-brand-950 backdrop-blur-xl backdrop-saturate-150 transition-all duration-300", scrolled && "from-brand-900/75 to-brand-950/70 shadow-[0_14px_30px_-18px_rgb(0_0_0/0.7)]")}>
-      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/45 to-transparent" />
+    <header className={cn("sticky top-0 z-40 w-full border-b border-gold-500/35 bg-gradient-to-b from-[#06402a] to-[#04331f] transition-shadow duration-300", scrolled && "shadow-[0_12px_32px_-16px_rgb(0_0_0/0.65)]")}>
       <Container className="flex h-[4.5rem] items-center justify-between gap-3">
-        <div className="grid h-14 w-32 shrink-0 place-items-center rounded-b-md rounded-t-[1.75rem] bg-[#fbf7ea] ring-1 ring-gold-500">
+        <div className="grid h-[3.25rem] w-[7.5rem] shrink-0 place-items-center rounded-xl bg-[#fbf7ea] [&_img]:h-11">
           <Logo priority />
         </div>
         <DesktopNav pathname={pathname} />
         <div className="flex items-center gap-2">
           <SearchDialog />
-          <Button asChild variant="ghost" className="hidden h-12 w-[7.25rem] gap-2.5 rounded-b-md rounded-t-[1.5rem] bg-[#fbf7ea] px-0 text-[0.95rem] leading-none text-brand-950 ring-1 ring-gold-500 hover:bg-gold-100 sm:inline-flex">
+          <Button asChild variant="gold" className="hidden gap-2 px-5 shadow-none sm:inline-flex">
             <Link href="/donate">
               <DonateBox /> Donate
             </Link>
           </Button>
-          <Button asChild variant="ghost" size="icon" className="hidden border border-gold-500/50 text-white hover:bg-white/10 xl:inline-flex">
+          <Button asChild variant="ghost" size="icon" className="hidden border border-white/15 text-white hover:bg-white/10 xl:inline-flex">
             <Link href="/login" aria-label="Donor login">
               <UserRound className="size-[1.1rem]" />
             </Link>
@@ -295,8 +312,6 @@ export function Header() {
           <MobileNav pathname={pathname} />
         </div>
       </Container>
-      {/* Mihrab gate edge: a row of pointed arches hanging under the bar */}
-      <div aria-hidden className="mihrab-edge pointer-events-none absolute inset-x-0 top-full h-[22px]" />
     </header>
   );
 }

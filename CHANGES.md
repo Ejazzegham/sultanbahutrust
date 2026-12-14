@@ -1,3 +1,12 @@
+# Update: phone menu fix, new header, new Library page
+
+- **Phone menu:** sizes itself to the visible screen, so Close, Donate, Login and "Powered by" stay in view. Pages can no longer be made wider than the phone.
+- **Header:** solid emerald bar with a gold line (replaces the frosted pill and the scalloped edge under the header). Gold Donate button.
+- **Library:** a colour for each section (set in `src/config/library.ts`), shelf of section volumes, new cards, empty sections grouped under "Being prepared".
+- Fixed clipped letters in the "Library" banner title and the home headline.
+
+---
+
 # Update: exact picture sizes, full media library with Used / Unused, clean-up of unused files
 
 ## Exact size beside every upload

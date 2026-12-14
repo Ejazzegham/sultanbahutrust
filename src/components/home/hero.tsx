@@ -45,7 +45,7 @@ export function Hero({ eyebrow, heading, description, imageUrl }: HeroProps) {
             <motion.span variants={group} className="block">
               {words.map((w, i) => (
                 <span key={`${w}-${i}`} className="mr-[0.24em] inline-block overflow-hidden pb-[0.14em] align-bottom">
-                  <motion.span variants={word} className={i === words.length - 1 ? "text-gold-shine inline-block" : "inline-block"}>
+                  <motion.span variants={word} className={i === words.length - 1 ? "text-gold-shine -mb-[0.12em] inline-block pb-[0.12em]" : "inline-block"}>
                     {w}
                   </motion.span>
                 </span>

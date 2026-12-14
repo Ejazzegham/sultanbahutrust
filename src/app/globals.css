@@ -67,6 +67,8 @@
 
 @layer base {
   html {
+    /* nothing may widen the page on phones: a wider page pushes fixed menus off screen */
+    overflow-x: clip;
     scroll-behavior: smooth;
     scroll-padding-top: 6.5rem;
   }
