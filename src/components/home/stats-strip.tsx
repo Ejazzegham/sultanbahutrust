@@ -7,10 +7,13 @@ import type { Stat } from "@/types/content";
 
 const icons: Record<string, LucideIcon> = { people: HeartHandshake, beneficiaries: Users, projects: Landmark, communities: Home };
 
+type Theme = { bg: string; glow: string; bar: string; icon: string };
+
 /** One colour story per figure: deep base for contrast with white text, brighter glow and accent bar for life. */
-const themes: Record<string, { bg: string; glow: string; bar: string; icon: string }> = {
+const emerald: Theme = { bg: "from-[#03281a] via-[#0b6a3e] to-[#16a35e]", glow: "bg-[#5de0a0]/45", bar: "from-[#9af2c6] to-[#3fd18a]", icon: "text-[#c9f7df]" };
+const themes: Record<string, Theme> = {
   people: { bg: "from-[#5c0f2a] via-[#8c1b45] to-[#c2395c]", glow: "bg-[#ff8fa8]/50", bar: "from-[#ffb3c4] to-[#ff7a9c]", icon: "text-[#ffd3dc]" },
-  beneficiaries: { bg: "from-[#03281a] via-[#0b6a3e] to-[#16a35e]", glow: "bg-[#5de0a0]/45", bar: "from-[#9af2c6] to-[#3fd18a]", icon: "text-[#c9f7df]" },
+  beneficiaries: emerald,
   projects: { bg: "from-[#4a3608] via-[#85620f] to-[#c08a1c]", glow: "bg-[#ffd86b]/50", bar: "from-[#ffe9a8] to-[#f0bd3c]", icon: "text-[#fff0c4]" },
   communities: { bg: "from-[#06304a] via-[#0b6384] to-[#1394b8]", glow: "bg-[#6fdcff]/45", bar: "from-[#a8ecff] to-[#4cc9ee]", icon: "text-[#d2f4ff]" },
 };
@@ -22,7 +25,7 @@ export function StatsStrip({ stats }: { stats: Stat[] }) {
       <Stagger className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5" gap={0.1}>
         {stats.map((s, i) => {
           const Icon = icons[s.key] ?? Users;
-          const t = themes[s.key] ?? themes.beneficiaries;
+          const t = themes[s.key] ?? emerald;
           return (
             <StaggerItem key={s.key} className="h-full">
               <dl

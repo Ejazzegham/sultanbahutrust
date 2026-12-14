@@ -26,8 +26,9 @@ export function CausesGrid({ causes }: { causes: CauseCard[] }) {
         {causes.map((c, i) => {
           const Icon = icons[c.category] ?? HandHeart;
           // Long appeal titles read "Main title: Supporting line". Show the main title on its own and the rest as a quieter line.
-          const [main, ...rest] = c.title.split(/:\s+/);
-          const sub = rest.join(": ");
+          const parts = c.title.split(/:\s+/);
+          const main = parts[0] ?? c.title;
+          const sub = parts.slice(1).join(": ");
           return (
             <li key={c.slug}>
               <Reveal delay={i * 0.08} className="h-full">
