@@ -18,6 +18,7 @@ import {
   Home,
   Info,
   LayoutGrid,
+  Library,
   LifeBuoy,
   Menu,
   Newspaper,
@@ -43,14 +44,14 @@ function isActive(pathname: string, item: NavItem) {
 }
 
 const linkBase =
-  "inline-flex h-10 items-center gap-1 rounded-full px-4 text-sm font-semibold transition-colors";
+  "inline-flex h-10 items-center gap-1 rounded-full px-3 text-sm 2xl:px-4 font-semibold transition-colors";
 
 function DesktopNav({ pathname }: { pathname: string }) {
   return (
-    <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex">
+    <nav aria-label="Main" className="hidden items-center gap-0.5 rounded-full border border-white/15 bg-gradient-to-b from-white/[0.14] to-white/[0.05] p-1 shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_10px_28px_-14px_rgb(0_0_0/0.7)] backdrop-blur-md xl:flex">
       {mainNav.map((item) => {
         const active = isActive(pathname, item);
-        const cls = cn(linkBase, active ? "relative text-gold-400 after:absolute after:-bottom-0.5 after:left-1/2 after:size-1.5 after:-translate-x-1/2 after:rotate-45 after:bg-gold-400" : "text-white hover:bg-white/10 hover:text-gold-400");
+        const cls = cn(linkBase, active ? "relative bg-white/[0.12] text-gold-400 shadow-[inset_0_0_0_1px_rgb(224_200_131/0.45)] after:absolute after:-bottom-0.5 after:left-1/2 after:size-1.5 after:-translate-x-1/2 after:rotate-45 after:bg-gold-400" : "text-white hover:bg-white/10 hover:text-gold-400");
         if (!item.children) {
           return (
             <Link key={item.href} href={item.href} className={cls} aria-current={active ? "page" : undefined}>
@@ -100,6 +101,7 @@ const navIcons: Record<string, LucideIcon> = {
   Projects: FolderKanban,
   Volunteer: Users,
   News: Newspaper,
+  Library,
   Contact: Phone,
 };
 const childIcons: Record<string, LucideIcon> = {
@@ -138,9 +140,9 @@ function MobileNav({ pathname }: { pathname: string }) {
         </Button>
       </SheetTrigger>
       <SheetContent
-        overlayClassName="bg-brand-950/70 backdrop-blur-sm"
+        overlayClassName="bg-brand-950/45 backdrop-blur-sm"
         closeClassName="right-3 top-4 size-10 border border-gold-500/60 text-gold-400 hover:bg-white/10"
-        className="isolate w-[72vw] max-w-[17rem] overflow-hidden border-l border-gold-500/50 bg-brand-950 text-white shadow-[-24px_0_60px_-20px_rgb(0_0_0/0.8)]"
+        className="isolate w-[72vw] max-w-[17rem] overflow-hidden border-l border-gold-500/50 bg-brand-950/80 text-white backdrop-blur-xl backdrop-saturate-150 shadow-[-24px_0_60px_-20px_rgb(0_0_0/0.8)]"
       >
         <SheetTitle className="sr-only">Menu</SheetTitle>
         <SheetDescription className="sr-only">Site navigation</SheetDescription>
@@ -271,7 +273,8 @@ export function Header() {
   }, []);
 
   return (
-    <header className={cn("sticky top-0 z-40 w-full bg-brand-950 transition-shadow duration-200", scrolled && "shadow-[0_14px_30px_-18px_rgb(0_0_0/0.7)]")}>
+    <header className={cn("sticky top-0 z-40 w-full border-b border-white/10 bg-gradient-to-b from-brand-900 to-brand-950 backdrop-blur-xl backdrop-saturate-150 transition-all duration-300", scrolled && "from-brand-900/75 to-brand-950/70 shadow-[0_14px_30px_-18px_rgb(0_0_0/0.7)]")}>
+      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/45 to-transparent" />
       <Container className="flex h-[4.5rem] items-center justify-between gap-3">
         <div className="grid h-14 w-32 shrink-0 place-items-center rounded-b-md rounded-t-[1.75rem] bg-[#fbf7ea] ring-1 ring-gold-500">
           <Logo priority />

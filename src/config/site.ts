@@ -43,7 +43,16 @@ export type NavItem = { label: string; href: string; children?: NavChild[] };
 
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
+  {
+    label: "Projects",
+    href: "/projects",
+    children: [
+      { label: "All Projects", href: "/projects" },
+      { label: "Ongoing", href: "/projects?status=in-progress" },
+      { label: "Completed", href: "/projects?status=completed" },
+      { label: "Upcoming", href: "/projects?status=upcoming" },
+    ],
+  },
   {
     label: "Causes",
     href: "/causes",
@@ -56,30 +65,21 @@ export const mainNav: NavItem[] = [
       { label: "Emergency Relief", href: "/causes?category=emergency" },
     ],
   },
-  {
-    label: "Projects",
-    href: "/projects",
-    children: [
-      { label: "All Projects", href: "/projects" },
-      { label: "Ongoing", href: "/projects?status=in-progress" },
-      { label: "Completed", href: "/projects?status=completed" },
-      { label: "Upcoming", href: "/projects?status=upcoming" },
-    ],
-  },
   { label: "Volunteer", href: "/volunteer" },
   { label: "Library", href: "/library" },
   { label: "News", href: "/news" },
+  { label: "About Us", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
 export const footerNav = {
   quickLinks: [
     { label: "Home", href: "/" },
-    { label: "About Us", href: "/about" },
-    { label: "Causes", href: "/causes" },
     { label: "Projects", href: "/projects" },
-    { label: "News & Articles", href: "/news" },
+    { label: "Causes", href: "/causes" },
     { label: "Library", href: "/library" },
+    { label: "News & Articles", href: "/news" },
+    { label: "About Us", href: "/about" },
   ],
   causes: [
     { label: "Education & Empowerment", href: "/causes?category=education" },
