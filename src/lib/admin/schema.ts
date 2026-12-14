@@ -85,6 +85,7 @@ export const types: Record<string, { label: string; collection: string; docId?: 
       f("stats.projects", "Projects completed", "number"), f("stats.communities", "Communities reached", "number"),
       f("hero.imageUrl", "Hero image", "image", { size: "1200 × 1600 px", hint: "Portrait (3:4), shown inside an arch on the home page." }), f("hero.heading", "Hero heading"), f("hero.description", "Hero description", "textarea"),
       f("founder.photoUrl", "Founder photograph", "image", { size: "1000 × 1250 px", hint: "Portrait (4:5). Keep the face in the upper half." }), f("founder.bio", "Founder biography", "textarea"),
+      f("video.url", "YouTube video link", "url", { hint: "Shown on the home page under the volunteer ads. Paste a video link, e.g. https://youtu.be/…" }), f("video.title", "Video title"),
       f("mission.heading", "Mission heading"), f("mission.text", "Mission text", "textarea"),
       f("contact.email", "Contact email"), f("contact.phone", "Contact phone"), f("contact.address", "Address", "textarea"),
       ...["facebook", "x", "youtube", "linkedin", "instagram"].map((n) => f(`social.${n}`, `${n} link`, "url"))],

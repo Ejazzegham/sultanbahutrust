@@ -12,7 +12,7 @@ import type { FormState } from "@/app/admin/content/actions";
 import { cn } from "@/lib/utils";
 
 const groupNames: Record<string, string> = {
-  stats: "Impact numbers", hero: "Homepage hero", pageHero: "Project page banner (hero)", founder: "Founder", mission: "Mission", contact: "Contact details", social: "Social links",
+  stats: "Impact numbers", hero: "Homepage hero", pageHero: "Project page banner (hero)", founder: "Founder", mission: "Mission", video: "Home page video", contact: "Contact details", social: "Social links",
 };
 const sentence = (s: string) => groupNames[s] ?? s.charAt(0).toUpperCase() + s.slice(1);
 

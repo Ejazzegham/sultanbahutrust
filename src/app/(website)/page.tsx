@@ -14,7 +14,7 @@ import { getHome } from "@/services/home";
 import { cn } from "@/lib/utils";
 
 export default async function HomePage() {
-  const { ads, causes, projects, stats, testimonials, hero } = await getHome();
+  const { ads, causes, projects, stats, testimonials, hero, video } = await getHome();
   const hasSidebar = ads.length > 0;
 
   return (
@@ -45,7 +45,7 @@ export default async function HomePage() {
       </div>
 
       {/* 4 · Kalam-e-Bahu, full width */}
-      <KalamEBahu />
+      <KalamEBahu video={video} />
 
       {/* 5 · Newsletter, then the footer */}
       <Newsletter />

@@ -3,6 +3,7 @@ import { sampleAds, sampleCauses, sampleProjects, sampleStats, sampleTestimonial
 import { adminReady, db } from "@/lib/firebase/admin";
 import { adIssue } from "@/lib/ads";
 import { allowedImage } from "@/lib/media/rules";
+import { youtubeId } from "@/lib/youtube";
 import { millis, published } from "@/services/firestore";
 import { listAppeals } from "@/services/appeals";
 import { listCauses, listProjects } from "@/services/content";
@@ -21,7 +22,7 @@ async function appealAds(): Promise<SidebarAd[]> {
 }
 
 export async function getHome() {
-  if (!adminReady) return { ads: [...(await appealAds()), ...sampleAds], causes: sampleCauses, projects: sampleProjects, stats: sampleStats, testimonials: sampleTestimonials, founder: { photoUrl: undefined, bio: "" }, hero: { ...defaults.hero, imageUrl: undefined }, mission: defaults.mission };
+  if (!adminReady) return { ads: [...(await appealAds()), ...sampleAds], causes: sampleCauses, projects: sampleProjects, stats: sampleStats, testimonials: sampleTestimonials, founder: { photoUrl: undefined, bio: "" }, hero: { ...defaults.hero, imageUrl: undefined }, mission: defaults.mission, video: { id: undefined, title: "Watch our latest bayan" } };
 
   const [settings, adDocs, testimonialDocs, causes, allProjects] = await Promise.all([
     db().collection("siteSettings").doc("public").get(),
@@ -46,6 +47,7 @@ export async function getHome() {
 
   return {
     ads,
+    video: { id: youtubeId(s.video?.url), title: String(s.video?.title || "Watch our latest bayan") },
     founder: { photoUrl: allowedImage(s.founder?.photoUrl) ? s.founder.photoUrl : undefined, bio: String(s.founder?.bio ?? "") },
     hero: { imageUrl: allowedImage(s.hero?.imageUrl) ? s.hero.imageUrl : undefined, heading: s.hero?.heading || defaults.hero.heading, description: s.hero?.description || defaults.hero.description },
     mission: { heading: s.mission?.heading || defaults.mission.heading, text: s.mission?.text || defaults.mission.text },

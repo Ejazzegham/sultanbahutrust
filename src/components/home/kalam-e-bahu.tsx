@@ -10,6 +10,7 @@ import { KalamAudio } from "./kalam-audio";
 import { KalamCard } from "./kalam-card";
 import { VolunteerAds } from "@/components/volunteer/volunteer-ads";
 import { homeVolunteerAds } from "@/config/volunteer-ads";
+import { VideoCard, type HomeVideo } from "./video-card";
 import s from "./kalam-card.module.css";
 
 const urdu = localFont({
@@ -25,7 +26,7 @@ const languages = [
   { id: "en", label: "English" },
 ] as const;
 
-export function KalamEBahu() {
+export function KalamEBahu({ video }: { video: HomeVideo }) {
   const [lang, setLang] = useState<(typeof languages)[number]["id"]>("both");
   const showUr = lang !== "en";
   const showEn = lang !== "ur";
@@ -92,6 +93,7 @@ export function KalamEBahu() {
             <div className="mx-auto flex w-full max-w-[28.75rem] flex-col gap-6">
               <KalamCard />
               <VolunteerAds ads={homeVolunteerAds} layout="column" basePath="/volunteer" showUrdu={showUr} showEnglish={showEn} />
+              <VideoCard video={video} />
             </div>
           </div>
         </div>
