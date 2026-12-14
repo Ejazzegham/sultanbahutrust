@@ -45,7 +45,7 @@ function isActive(pathname: string, item: NavItem) {
 }
 
 const linkBase =
-  "nav-label relative z-10 inline-flex h-11 items-center gap-1 rounded-full px-3 transition-colors duration-300 2xl:px-[1.15rem]";
+  "relative z-10 inline-flex h-11 items-center gap-1 whitespace-nowrap rounded-full px-2.5 text-sm font-medium tracking-[0.01em] transition-colors duration-300 2xl:px-4 2xl:text-[0.95rem]";
 
 /** Desktop links, with one gold pill that glides to the page you are on. */
 function DesktopNav({ pathname }: { pathname: string }) {
@@ -106,7 +106,7 @@ function DesktopNav({ pathname }: { pathname: string }) {
                       href={c.href}
                       className="block cursor-pointer rounded-2xl px-4 py-2.5 text-sm outline-none transition-all data-[highlighted]:bg-white/[0.08] data-[highlighted]:pl-5 data-[highlighted]:text-gold-300"
                     >
-                      <span className="font-medium">{c.label}</span>
+                      <span className="font-semibold">{c.label}</span>
                       {c.description && <span className="mt-0.5 block text-xs text-white/60">{c.description}</span>}
                     </Link>
                   </DropdownMenu.Item>

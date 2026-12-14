@@ -42,11 +42,11 @@ export function Hero({ eyebrow, heading, description, imageUrl }: HeroProps) {
             {eyebrow}
           </motion.p>
 
-          <h1 id="hero-title" className="mt-5 text-[3rem] font-medium leading-[1.02] sm:text-[4.5rem] lg:text-[5.5rem]">
+          <h1 id="hero-title" className="mt-5 text-[2.6rem] font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">
             <motion.span variants={group} className="block">
               {words.map((w, i) => (
                 <span key={`${w}-${i}`} className="mr-[0.24em] inline-block overflow-hidden pb-[0.14em] align-bottom">
-                  <motion.span variants={word} className={i === words.length - 1 ? "text-gold-shine -mb-[0.12em] inline-block pb-[0.12em] pr-[0.08em] italic" : "inline-block"}>
+                  <motion.span variants={word} className={i === words.length - 1 ? "text-gold-shine -mb-[0.12em] inline-block pb-[0.12em]" : "inline-block"}>
                     {w}
                   </motion.span>
                 </span>

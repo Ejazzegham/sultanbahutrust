@@ -345,12 +345,6 @@
 }
 
 /* ---------- Gilded Capsule style ---------- */
-/* Website pages only (not the admin panel): classic serif headings. Urdu keeps Jameel Noori Nastaleeq. */
-.site {
-  --font-serif: "Jameel Noori Nastaleeq", "Cormorant Garamond", Georgia, serif;
-  font-variant-numeric: lining-nums;
-}
-
 @layer components {
   .gold-foil { background-image: linear-gradient(120deg, #b8934a 0%, #f8ebbb 50%, #c9a45c 100%); }
 
@@ -362,12 +356,4 @@
       linear-gradient(105deg, #7a5c22, #f8ebbb 22%, #8c6a2a 48%, #f4e2a8 76%, #7a5c22) border-box;
   }
   .capsule-panel { box-shadow: 0 24px 60px rgb(0 0 0 / 0.45); }
-
-  .nav-label {
-    font-family: "Jameel Noori Nastaleeq", "Tenor Sans", var(--font-sans);
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
 }
