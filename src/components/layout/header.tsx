@@ -5,7 +5,29 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ChevronDown, Menu, UserRound } from "lucide-react";
+import {
+  CalendarDays,
+  CheckCircle2,
+  ChevronDown,
+  ChevronRight,
+  Construction,
+  Droplets,
+  FolderKanban,
+  GraduationCap,
+  HeartHandshake,
+  Home,
+  Info,
+  LayoutGrid,
+  LifeBuoy,
+  Menu,
+  Newspaper,
+  Phone,
+  Stethoscope,
+  UserRound,
+  Users,
+  Wheat,
+  type LucideIcon,
+} from "lucide-react";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { Logo } from "@/components/common/logo";
 import { Container } from "@/components/common/container";
@@ -70,7 +92,30 @@ function DesktopNav({ pathname }: { pathname: string }) {
 
 const drawerEase = [0.22, 1, 0.36, 1] as const;
 
-/** Premium phone menu: a narrow emerald drawer (page stays visible behind it), staggered entrance, animated sub-menus. */
+/** Icons for the phone menu, matched by link label. Anything unmatched falls back to a small arrow. */
+const navIcons: Record<string, LucideIcon> = {
+  Home,
+  "About Us": Info,
+  Causes: HeartHandshake,
+  Projects: FolderKanban,
+  Volunteer: Users,
+  News: Newspaper,
+  Contact: Phone,
+};
+const childIcons: Record<string, LucideIcon> = {
+  "All Causes": LayoutGrid,
+  "Education & Empowerment": GraduationCap,
+  "Healthcare Support": Stethoscope,
+  "Food & Nutrition": Wheat,
+  "Clean Water": Droplets,
+  "Emergency Relief": LifeBuoy,
+  "All Projects": LayoutGrid,
+  Ongoing: Construction,
+  Completed: CheckCircle2,
+  Upcoming: CalendarDays,
+};
+
+/** Premium phone menu: a slim emerald drawer (page stays visible behind it), icons, staggered entrance, animated sub-menus. */
 function MobileNav({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -94,8 +139,8 @@ function MobileNav({ pathname }: { pathname: string }) {
       </SheetTrigger>
       <SheetContent
         overlayClassName="bg-brand-950/70 backdrop-blur-sm"
-        closeClassName="right-4 top-4 size-10 border border-gold-500/60 text-gold-400 hover:bg-white/10"
-        className="isolate w-[84vw] max-w-[21rem] overflow-hidden border-l border-gold-500/50 bg-brand-950 text-white shadow-[-24px_0_60px_-20px_rgb(0_0_0/0.8)]"
+        closeClassName="right-3 top-4 size-10 border border-gold-500/60 text-gold-400 hover:bg-white/10"
+        className="isolate w-[72vw] max-w-[17rem] overflow-hidden border-l border-gold-500/50 bg-brand-950 text-white shadow-[-24px_0_60px_-20px_rgb(0_0_0/0.8)]"
       >
         <SheetTitle className="sr-only">Menu</SheetTitle>
         <SheetDescription className="sr-only">Site navigation</SheetDescription>
@@ -104,25 +149,32 @@ function MobileNav({ pathname }: { pathname: string }) {
         <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(22rem_16rem_at_100%_0%,rgb(19_139_80/0.38),transparent_65%),radial-gradient(18rem_14rem_at_0%_100%,rgb(200_166_75/0.16),transparent_65%)]" />
         <div aria-hidden className="bg-lattice absolute inset-0 -z-10 opacity-15" />
 
-        <div className="px-5 pb-4 pt-5 pr-16">
+        <div className="px-4 pb-4 pr-14 pt-5">
           <div className="grid h-14 w-32 place-items-center rounded-b-md rounded-t-[1.75rem] bg-[#fbf7ea] ring-1 ring-gold-500">
             <Logo />
           </div>
         </div>
         <div aria-hidden className="mihrab-edge h-[22px] shrink-0" />
 
-        <nav aria-label="Mobile" className="flex-1 overflow-y-auto overscroll-contain px-4 pb-4 pt-3">
+        <nav aria-label="Mobile" className="flex-1 overflow-y-auto overscroll-contain px-3 pb-4 pt-3">
           <ul className="space-y-0.5">
             {mainNav.map((item, i) => {
               const active = isActive(pathname, item);
-              const rowBase = "relative flex min-h-[3.1rem] w-full items-center justify-between gap-3 rounded-xl px-3.5 text-left text-[1.08rem] font-semibold transition-colors";
+              const Icon = navIcons[item.label] ?? ChevronRight;
+              const rowBase = "relative flex min-h-[3rem] w-full items-center gap-3 rounded-xl px-2.5 text-left text-[1rem] font-semibold transition-colors";
               const marker = active ? <span aria-hidden className="absolute inset-y-2.5 left-0 w-[3px] rounded-full bg-gold-500" /> : null;
+              const iconBox = (
+                <span aria-hidden className={cn("inline-flex size-8 shrink-0 items-center justify-center rounded-lg ring-1 transition-colors", active ? "bg-gold-500 text-brand-950 ring-gold-400" : "bg-white/[0.07] text-gold-400 ring-white/10")}>
+                  <Icon className="size-4" />
+                </span>
+              );
               if (!item.children) {
                 return (
                   <motion.li key={item.href} {...enter(i)}>
                     <SheetClose asChild>
                       <Link href={item.href} aria-current={active ? "page" : undefined} className={cn(rowBase, active ? "bg-white/[0.07] text-gold-400" : "text-white/90 hover:bg-white/[0.06] hover:text-gold-400")}>
                         {marker}
+                        {iconBox}
                         {item.label}
                       </Link>
                     </SheetClose>
@@ -141,7 +193,8 @@ function MobileNav({ pathname }: { pathname: string }) {
                     className={cn(rowBase, active || isOpen ? "bg-white/[0.07] text-gold-400" : "text-white/90 hover:bg-white/[0.06] hover:text-gold-400")}
                   >
                     {marker}
-                    {item.label}
+                    {iconBox}
+                    <span className="flex-1">{item.label}</span>
                     <ChevronDown className={cn("size-4 shrink-0 text-gold-400/80 transition-transform duration-300", isOpen && "rotate-180")} aria-hidden />
                   </button>
                   <AnimatePresence initial={false}>
@@ -153,17 +206,21 @@ function MobileNav({ pathname }: { pathname: string }) {
                         animate={{ height: "auto", opacity: 1 }}
                         exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
                         transition={{ duration: 0.3, ease: drawerEase }}
-                        className="ml-5 overflow-hidden border-l border-gold-500/40"
+                        className="ml-6 overflow-hidden border-l border-gold-500/40"
                       >
-                        {item.children.map((c) => (
-                          <li key={c.href}>
-                            <SheetClose asChild>
-                              <Link href={c.href} className="block rounded-lg py-2.5 pl-4 pr-3 text-[0.95rem] text-white/75 transition-colors hover:bg-white/[0.06] hover:text-gold-400">
-                                {c.label}
-                              </Link>
-                            </SheetClose>
-                          </li>
-                        ))}
+                        {item.children.map((c) => {
+                          const ChildIcon = childIcons[c.label] ?? ChevronRight;
+                          return (
+                            <li key={c.href}>
+                              <SheetClose asChild>
+                                <Link href={c.href} className="flex items-center gap-2.5 rounded-lg py-2.5 pl-3 pr-2 text-[0.9rem] leading-snug text-white/75 transition-colors hover:bg-white/[0.06] hover:text-gold-400">
+                                  <ChildIcon className="size-3.5 shrink-0 text-gold-400/80" aria-hidden />
+                                  {c.label}
+                                </Link>
+                              </SheetClose>
+                            </li>
+                          );
+                        })}
                       </motion.ul>
                     )}
                   </AnimatePresence>
@@ -173,7 +230,7 @@ function MobileNav({ pathname }: { pathname: string }) {
           </ul>
         </nav>
 
-        <div className="shrink-0 border-t border-gold-500/30 bg-brand-950/80 px-4 pb-5 pt-4 backdrop-blur">
+        <div className="shrink-0 border-t border-gold-500/30 bg-brand-950/80 px-3.5 pb-4 pt-4 backdrop-blur">
           <div className="grid gap-2.5">
             <SheetClose asChild>
               <Button asChild size="lg" variant="gold" className="w-full">
@@ -190,7 +247,12 @@ function MobileNav({ pathname }: { pathname: string }) {
               </Button>
             </SheetClose>
           </div>
-          <p className="mt-4 text-center text-xs text-white/50">{siteConfig.tagline}</p>
+          <p className="mt-4 text-center text-xs text-white/55">
+            Powered by{" "}
+            <a href={siteConfig.techPartner.url} target="_blank" rel="noopener noreferrer" className="font-medium text-gold-400 underline-offset-4 hover:underline">
+              {siteConfig.techPartner.name}
+            </a>
+          </p>
         </div>
       </SheetContent>
     </Sheet>

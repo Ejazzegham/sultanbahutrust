@@ -1,6 +1,27 @@
 import { DonateBox } from "@/components/common/donate-box";
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import {
+  ChevronRight,
+  Compass,
+  Droplets,
+  FileText,
+  GraduationCap,
+  HandHeart,
+  HeartHandshake,
+  Home,
+  Info,
+  Landmark,
+  Mail,
+  MapPin,
+  Newspaper,
+  Phone,
+  ShieldCheck,
+  Stethoscope,
+  UserRound,
+  Users,
+  Wheat,
+  type LucideIcon,
+} from "lucide-react";
 import { Container } from "@/components/common/container";
 import { Logo } from "@/components/common/logo";
 import { FacebookIcon, InstagramIcon, LinkedinIcon, XIcon, YoutubeIcon } from "@/components/common/social-icons";
@@ -16,18 +37,45 @@ const socials = [
   { key: "instagram", label: "Instagram", Icon: InstagramIcon },
 ] as const;
 
-function LinkColumn({ title, links }: { title: string; links: { label: string; href: string }[] }) {
+/** Icons beside each footer link, matched by label. Anything unmatched falls back to a small arrow. */
+const linkIcons: Record<string, LucideIcon> = {
+  Home,
+  "About Us": Info,
+  Causes: HeartHandshake,
+  Projects: Landmark,
+  "News & Articles": Newspaper,
+  "Education & Empowerment": GraduationCap,
+  "Healthcare Support": Stethoscope,
+  "Clean Water": Droplets,
+  "Food & Nutrition": Wheat,
+  Donate: HandHeart,
+  Volunteer: Users,
+  "Donor Login": UserRound,
+  "Privacy Policy": ShieldCheck,
+  "Terms & Conditions": FileText,
+  Contact: Mail,
+};
+
+function LinkColumn({ title, TitleIcon, links }: { title: string; TitleIcon: LucideIcon; links: { label: string; href: string }[] }) {
   return (
     <nav aria-label={title}>
-      <h3 className="font-serif text-base font-semibold text-gold-400 after:mt-2 after:block after:h-0.5 after:w-8 after:bg-gold-500 md:text-lg">{title}</h3>
+      <h3 className="flex items-center gap-2 font-serif text-base font-semibold text-gold-400 md:text-lg">
+        <TitleIcon className="size-4 shrink-0 md:size-[1.15rem]" aria-hidden />
+        {title}
+      </h3>
+      <span aria-hidden className="mt-2 block h-0.5 w-8 bg-gold-500" />
       <ul className="mt-3 space-y-0.5 md:mt-4 md:space-y-3">
-        {links.map((l) => (
-          <li key={l.href + l.label}>
-            <Link href={l.href} className="inline-block py-1.5 text-[0.84rem] leading-snug text-white/75 transition-all hover:translate-x-1 hover:text-gold-400 md:py-0 md:text-sm">
-              {l.label}
-            </Link>
-          </li>
-        ))}
+        {links.map((l) => {
+          const Icon = linkIcons[l.label] ?? ChevronRight;
+          return (
+            <li key={l.href + l.label}>
+              <Link href={l.href} className="group inline-flex items-start gap-2 py-1.5 text-[0.84rem] leading-snug text-white/75 transition-all hover:translate-x-1 hover:text-gold-400 md:py-0 md:text-sm">
+                <Icon className="mt-0.5 size-3.5 shrink-0 text-gold-500/80 transition-colors group-hover:text-gold-400 md:mt-[0.2rem]" aria-hidden />
+                {l.label}
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );
@@ -98,10 +146,10 @@ export async function Footer() {
           )}
         </div>
 
-        <LinkColumn title="Quick Links" links={footerNav.quickLinks} />
-        <LinkColumn title="Our Causes" links={footerNav.causes} />
-        <LinkColumn title="Support" links={footerNav.support} />
-        <LinkColumn title="Legal" links={footerNav.legal} />
+        <LinkColumn title="Quick Links" TitleIcon={Compass} links={footerNav.quickLinks} />
+        <LinkColumn title="Our Causes" TitleIcon={HeartHandshake} links={footerNav.causes} />
+        <LinkColumn title="Support" TitleIcon={HandHeart} links={footerNav.support} />
+        <LinkColumn title="Legal" TitleIcon={ShieldCheck} links={footerNav.legal} />
       </Container>
 
       <div className="border-t border-white/10">
