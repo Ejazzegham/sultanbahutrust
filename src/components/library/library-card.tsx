@@ -1,4 +1,5 @@
 import { BookOpen, Download, ExternalLink, Link2, Monitor, Play, Smartphone } from "lucide-react";
+import { AuthorName } from "@/components/common/author-name";
 import { RichText } from "@/components/common/rich-text";
 import type { LibraryItem } from "@/services/library";
 import { textDirection } from "@/lib/script";
@@ -30,7 +31,7 @@ export function LibraryCard({ item, action }: { item: LibraryItem; action: strin
       {(item.author || item.language) && (
         <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
           {item.language && <span className="rounded-full bg-(--tint) px-2.5 py-0.5 text-xs font-semibold text-(--tone)">{item.language}</span>}
-          {item.author && <span className="text-sm text-muted">{item.author}</span>}
+          {item.author && <span className="text-sm text-muted"><AuthorName name={item.author} url={item.authorUrl} className="font-semibold text-(--tone)" /></span>}
         </div>
       )}
       {item.description && <p {...textDirection(item.description)} className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted"><RichText text={item.description} /></p>}

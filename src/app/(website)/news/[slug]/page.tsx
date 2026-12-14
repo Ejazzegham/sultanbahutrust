@@ -1,4 +1,5 @@
 import { textDirection } from "@/lib/script";
+import { AuthorName } from "@/components/common/author-name";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -51,7 +52,7 @@ export default async function ArticlePage({ params }: Props) {
       <PageHero teaser art="/images/hero/news.webp" title={article.title} description={article.excerpt || undefined} crumbs={[{ label: "News & Articles", href: "/news" }, { label: article.title }]}>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-white/90">
           <Badge tone="upcoming">{labelFor(articleCategories, article.category)}</Badge>
-          <span className="inline-flex items-center gap-1"><UserRound className="size-4" aria-hidden /> {article.author}</span>
+          <span className="inline-flex items-center gap-1"><UserRound className="size-4" aria-hidden /> <AuthorName name={article.author} /></span>
           <span className="inline-flex items-center gap-1"><Clock className="size-4" aria-hidden /> {readingMinutes(article)} min read</span>
           <time dateTime={article.publishedAt} className="inline-flex items-center gap-1"><CalendarDays className="size-4" aria-hidden /> {formatDate(article.publishedAt)}</time>
         </div>
@@ -72,7 +73,7 @@ export default async function ArticlePage({ params }: Props) {
             <div className="flex items-center gap-3">
               <span aria-hidden className="inline-flex size-11 items-center justify-center rounded-full bg-brand-800 font-serif text-lg font-semibold text-gold-400 gold-text">{article.author.charAt(0)}</span>
               <div>
-                <p className="text-sm font-semibold">{article.author}</p>
+                <p className="text-sm font-semibold"><AuthorName name={article.author} /></p>
                 <p className="text-xs text-muted">Published {formatDate(article.publishedAt)}</p>
               </div>
             </div>

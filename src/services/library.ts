@@ -5,7 +5,7 @@ import { published } from "@/services/firestore";
 
 export interface LibraryItem {
   id: string; title: string; section: LibrarySection; author: string; language: string; description: string;
-  coverUrl?: string; pdfUrl?: string; linkUrl?: string; playUrl?: string; appStoreUrl?: string; order: number;
+  authorUrl?: string; coverUrl?: string; pdfUrl?: string; linkUrl?: string; playUrl?: string; appStoreUrl?: string; order: number;
 }
 
 const text = (v: unknown) => String(v ?? "").trim();
@@ -18,7 +18,7 @@ export async function listLibrary(q?: string): Promise<LibraryItem[]> {
   return (await published("library"))
     .map((d): LibraryItem => ({
       id: d.id, title: d.title, section: d.category, author: text(d.author), language: text(d.language), description: text(d.description),
-      coverUrl: d.coverUrl, pdfUrl: link(d.pdfUrl), linkUrl: link(d.linkUrl), playUrl: link(d.playUrl), appStoreUrl: link(d.appStoreUrl), order: Number(d.order) || 0,
+      authorUrl: link(d.authorUrl), coverUrl: d.coverUrl, pdfUrl: link(d.pdfUrl), linkUrl: link(d.linkUrl), playUrl: link(d.playUrl), appStoreUrl: link(d.appStoreUrl), order: Number(d.order) || 0,
     }))
     .filter((i) => librarySections.some((s) => s.key === i.section))
     .filter((i) => !term || `${i.title} ${i.author} ${i.language} ${i.description}`.toLowerCase().includes(term))
