@@ -142,7 +142,7 @@ function MobileNav({ pathname }: { pathname: string }) {
       <SheetContent
         overlayClassName="bg-brand-950/45 backdrop-blur-sm"
         closeClassName="right-3 top-4 size-10 border border-gold-500/60 text-gold-400 hover:bg-white/10"
-        className="isolate w-[72vw] max-w-[17rem] overflow-hidden border-l border-gold-500/50 bg-brand-950/80 text-white backdrop-blur-xl backdrop-saturate-150 shadow-[-24px_0_60px_-20px_rgb(0_0_0/0.8)]"
+        className="isolate bottom-auto h-dvh w-[72vw] max-w-[17rem] overflow-hidden border-l border-gold-500/50 bg-brand-950/80 text-white backdrop-blur-xl backdrop-saturate-150 shadow-[-24px_0_60px_-20px_rgb(0_0_0/0.8)]"
       >
         <SheetTitle className="sr-only">Menu</SheetTitle>
         <SheetDescription className="sr-only">Site navigation</SheetDescription>
@@ -151,19 +151,19 @@ function MobileNav({ pathname }: { pathname: string }) {
         <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(22rem_16rem_at_100%_0%,rgb(19_139_80/0.38),transparent_65%),radial-gradient(18rem_14rem_at_0%_100%,rgb(200_166_75/0.16),transparent_65%)]" />
         <div aria-hidden className="bg-lattice absolute inset-0 -z-10 opacity-15" />
 
-        <div className="px-4 pb-4 pr-14 pt-5">
+        <div className="px-4 pb-2 pr-14 pt-3">
           <div className="grid h-14 w-32 place-items-center rounded-b-md rounded-t-[1.75rem] bg-[#fbf7ea] ring-1 ring-gold-500">
             <Logo />
           </div>
         </div>
         <div aria-hidden className="mihrab-edge h-[22px] shrink-0" />
 
-        <nav aria-label="Mobile" className="flex-1 overflow-y-auto overscroll-contain px-3 pb-4 pt-3">
-          <ul className="space-y-0.5">
+        <nav aria-label="Mobile" className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-2 pt-1">
+          <ul>
             {mainNav.map((item, i) => {
               const active = isActive(pathname, item);
               const Icon = navIcons[item.label] ?? ChevronRight;
-              const rowBase = "relative flex min-h-[3rem] w-full items-center gap-3 rounded-xl px-2.5 text-left text-[1rem] font-semibold transition-colors";
+              const rowBase = "relative flex min-h-[2.65rem] w-full items-center gap-3 rounded-xl px-2.5 text-left text-[1rem] font-semibold transition-colors";
               const marker = active ? <span aria-hidden className="absolute inset-y-2.5 left-0 w-[3px] rounded-full bg-gold-500" /> : null;
               const iconBox = (
                 <span aria-hidden className={cn("inline-flex size-8 shrink-0 items-center justify-center rounded-lg ring-1 transition-colors", active ? "bg-gold-500 text-brand-950 ring-gold-400" : "bg-white/[0.07] text-gold-400 ring-white/10")}>
@@ -232,24 +232,24 @@ function MobileNav({ pathname }: { pathname: string }) {
           </ul>
         </nav>
 
-        <div className="shrink-0 border-t border-gold-500/30 bg-brand-950/80 px-3.5 pb-4 pt-4 backdrop-blur">
-          <div className="grid gap-2.5">
+        <div className="shrink-0 border-t border-gold-500/30 bg-brand-950/80 px-3 pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-2.5 backdrop-blur">
+          <div className="grid grid-cols-2 gap-2">
             <SheetClose asChild>
-              <Button asChild size="lg" variant="gold" className="w-full">
+              <Button asChild size="md" variant="gold" className="w-full gap-1.5 px-2">
                 <Link href="/donate">
                   <DonateBox /> Donate
                 </Link>
               </Button>
             </SheetClose>
             <SheetClose asChild>
-              <Button asChild size="lg" variant="glass" className="w-full">
+              <Button asChild size="md" variant="glass" className="w-full gap-1.5 px-2">
                 <Link href="/login">
-                  <UserRound /> Donor Login
+                  <UserRound /> Login
                 </Link>
               </Button>
             </SheetClose>
           </div>
-          <p className="mt-4 text-center text-xs text-white/55">
+          <p className="mt-2 text-center text-[0.7rem] text-white/55">
             Powered by{" "}
             <a href={siteConfig.techPartner.url} target="_blank" rel="noopener noreferrer" className="font-medium text-gold-400 underline-offset-4 hover:underline">
               {siteConfig.techPartner.name}
