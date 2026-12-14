@@ -48,7 +48,7 @@ export default async function ArticlePage({ params }: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <ReadingProgress />
-      <PageHero art="/images/hero/news.webp" title={article.title} description={article.excerpt || undefined} crumbs={[{ label: "News & Articles", href: "/news" }, { label: article.title }]}>
+      <PageHero teaser art="/images/hero/news.webp" title={article.title} description={article.excerpt || undefined} crumbs={[{ label: "News & Articles", href: "/news" }, { label: article.title }]}>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-white/90">
           <Badge tone="upcoming">{labelFor(articleCategories, article.category)}</Badge>
           <span className="inline-flex items-center gap-1"><UserRound className="size-4" aria-hidden /> {article.author}</span>

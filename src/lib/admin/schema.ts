@@ -1,7 +1,8 @@
 import { allowedImage } from "../media/rules.ts";
+import { librarySections } from "../../config/library.ts";
 export type Kind = "text" | "textarea" | "lines" | "number" | "select" | "check" | "date" | "milestones" | "updates" | "branches" | "blocks" | "url" | "image" | "pdf" | "gallery";
 /** `size` is the exact picture size to upload, "width × height px". It is shown beside the upload button. */
-export interface FieldDef { name: string; label: string; kind: Kind; required?: boolean; options?: string[]; hint?: string; size?: string }
+export interface FieldDef { name: string; label: string; kind: Kind; required?: boolean; options?: string[]; optionLabels?: Record<string, string>; hint?: string; size?: string }
 
 const f = (name: string, label: string, kind: Kind = "text", extra: Partial<FieldDef> = {}): FieldDef => ({ name, label, kind, ...extra });
 const categories = ["education", "healthcare", "food", "water", "emergency", "community"];
@@ -64,7 +65,7 @@ export const types: Record<string, { label: string; collection: string; docId?: 
   },
   library: {
     label: "Library", collection: "library",
-    fields: [title, f("category", "Section", "select", { options: ["quran", "tarjuma", "tafseer", "books", "mobile-apps", "desktop-software", "other-links"] }),
+    fields: [title, f("category", "Section", "select", { options: librarySections.map((s) => s.key), optionLabels: Object.fromEntries(librarySections.map((s) => [s.key, s.label])) }),
       f("coverUrl", "Cover or app icon", "image", { size: "600 × 800 px", hint: "Books: 600 × 800 portrait. Apps and software: a square icon." }),
       f("author", "Author / translator / developer"), f("language", "Language"), f("description", "Short description", "textarea"),
       f("pdfUrl", "PDF file", "pdf", { hint: "Upload up to 20 MB, or paste a https:// link for bigger files." }),

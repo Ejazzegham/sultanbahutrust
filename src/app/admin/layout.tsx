@@ -13,7 +13,7 @@ const known = new Set(["projects", "causes", "appeals", "news", "library", "ads"
 
 const groups: NavGroup[] = [
   { items: [{ href: "/admin", label: "Overview", icon: "overview" }] },
-  { label: "Website content", items: present(["projects", "causes", "appeals", "news", "ads", "testimonials"]) },
+  { label: "Website content", items: present(["projects", "causes", "appeals", "news", "library", "ads", "testimonials"]) },
   {
     label: "Supporters",
     items: [

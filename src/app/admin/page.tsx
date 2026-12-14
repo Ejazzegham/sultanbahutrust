@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { AggregateField } from "firebase-admin/firestore";
-import { Activity, ArrowUpRight, BadgeCheck, Clock, FolderKanban, HandCoins, HandHeart, HeartHandshake, Inbox, Mail, Newspaper, Plus, Users, type LucideIcon } from "lucide-react";
+import { Activity, ArrowUpRight, BadgeCheck, Clock, FolderKanban, HandCoins, HandHeart, HeartHandshake, Inbox, Library, Mail, Newspaper, Plus, Users, type LucideIcon } from "lucide-react";
 import { Avatar, EmptyPanel, IconTile, Panel, StatusBadge, tones, type Tone } from "@/components/admin/kit";
 import { requireAdmin } from "@/lib/auth/session";
 import { db } from "@/lib/firebase/admin";
@@ -47,6 +47,7 @@ export default async function Page() {
             <div className="mt-6 flex flex-wrap gap-2.5">
               <Link href="/admin/content/projects/new" className="inline-flex h-11 items-center gap-2 rounded-full bg-gold-500 px-5 text-sm font-semibold text-brand-950 shadow-[0_8px_24px_-8px_rgb(200_166_75/0.7)] transition-colors hover:bg-gold-400"><Plus className="size-4" aria-hidden /> New project</Link>
               <Link href="/admin/content/news/new" className="inline-flex h-11 items-center gap-2 rounded-full border border-white/30 bg-white/8 px-5 text-sm font-semibold text-white backdrop-blur transition-colors hover:bg-white/16"><Newspaper className="size-4" aria-hidden /> Write news</Link>
+              <Link href="/admin/content/library/new" className="inline-flex h-11 items-center gap-2 rounded-full border border-white/30 bg-white/8 px-5 text-sm font-semibold text-white backdrop-blur transition-colors hover:bg-white/16"><Library className="size-4" aria-hidden /> Add to library</Link>
               <Link href="/admin/donations?status=pending" className="inline-flex h-11 items-center gap-2 rounded-full border border-white/30 bg-white/8 px-5 text-sm font-semibold text-white backdrop-blur transition-colors hover:bg-white/16"><HandCoins className="size-4" aria-hidden /> Review donations</Link>
             </div>
           </div>

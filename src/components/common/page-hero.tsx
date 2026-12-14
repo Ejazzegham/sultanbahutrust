@@ -17,6 +17,8 @@ interface Props {
   art?: string;
   /** Backdrop ornament. "rosette" (default) is the slowly drawing star; "nur" is a soft moonlit halo with twinkling stars. */
   ornament?: "rosette" | "nur";
+  /** Urdu banners only: two lines of the description on larger screens, none on phones (the full text follows on the page). */
+  teaser?: boolean;
 }
 
 /** Small golden specks that drift in the backdrop (position in %, size in px). */
@@ -63,20 +65,22 @@ function HeroBackdrop({ ornament }: { ornament: "rosette" | "nur" }) {
  * `art` is the page's illustration: it slides in and then floats (see HeroArt). Without it the banner
  * shows the backdrop only.
  */
-export function PageHero({ title, eyebrow, description, crumbs, children, art, ornament = "rosette" }: Props) {
+export function PageHero({ title, eyebrow, description, crumbs, children, art, ornament = "rosette", teaser = false }: Props) {
+  // Urdu headings are long and Nastaleeq is tall, so they get a wider column and closer lines (same font sizes).
+  const urdu = textDirection(title).dir === "rtl";
   const rise = (ms: number) => ({ "--d": ms }) as React.CSSProperties;
   return (
-    <section className="relative isolate flex min-h-[25rem] flex-col overflow-hidden bg-brand-950 text-white sm:min-h-[clamp(22.5rem,29vw,32rem)]">
+    <section className={cn("relative isolate flex min-h-[25rem] flex-col overflow-hidden bg-brand-950 text-white sm:min-h-[clamp(22.5rem,29vw,32rem)]", urdu && "hero-urdu")}>
       <HeroBackdrop ornament={ornament} />
       {art && (
         <>
-          <HeroArt src={art} />
+          <HeroArt src={art} className={urdu ? "lg:w-[40%]" : undefined} />
           {/* keeps the text readable where it sits over the faint artwork on smaller screens */}
           <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-brand-950/85 via-brand-950/45 to-transparent lg:hidden" />
         </>
       )}
-      <Container className="relative flex flex-1 flex-col justify-center py-9 sm:py-10">
-        <div className={cn(art && "lg:max-w-[46%]")}>
+      <Container className={cn("relative flex flex-1 flex-col justify-center", urdu ? "py-6" : "py-9 sm:py-10")}>
+        <div className={cn(art && (urdu ? "lg:max-w-[62%]" : "lg:max-w-[46%]"))}>
           <div className="hero-rise" style={rise(0)}>
             <Breadcrumbs items={crumbs} />
           </div>
@@ -86,16 +90,16 @@ export function PageHero({ title, eyebrow, description, crumbs, children, art, o
               {eyebrow}
             </p>
           )}
-          <h1 {...textDirection(title)} className="read-hero-title hero-rise mt-3 line-clamp-3 pb-1.5 max-w-3xl text-3xl font-semibold leading-[1.1] sm:text-4xl xl:text-5xl" style={rise(170)}>
+          <h1 {...textDirection(title)} className={cn("read-hero-title hero-rise pb-1.5 text-3xl font-semibold leading-[1.1] sm:text-4xl xl:text-5xl", urdu ? "mt-2 line-clamp-5 sm:line-clamp-3" : "mt-3 line-clamp-3 max-w-3xl")} style={rise(170)}>
             <RichText text={title} />
           </h1>
           {description && (
-            <p {...textDirection(description)} className="read-hero-desc hero-rise mt-4 max-w-2xl whitespace-pre-line text-base leading-relaxed text-white/75 sm:text-lg" style={rise(250)}>
+            <p {...textDirection(description)} className={cn("read-hero-desc hero-rise whitespace-pre-line text-base leading-relaxed text-white/75 sm:text-lg", urdu ? "mt-1" : "mt-4 max-w-2xl", urdu && teaser && "line-clamp-2 max-sm:hidden")} style={rise(250)}>
               <RichText text={description} />
             </p>
           )}
           {children && (
-            <div className="hero-rise mt-6" style={rise(330)}>
+            <div className={cn("hero-rise", urdu ? "mt-3" : "mt-6")} style={rise(330)}>
               {children}
             </div>
           )}

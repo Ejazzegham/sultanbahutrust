@@ -2,16 +2,17 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
+import { cn } from "@/lib/utils";
 
 /**
  * Illustration for the right side of an inner-page hero.
  * It glides in when the banner appears, then keeps floating gently with a soft golden glow behind it.
  * Layout: below `lg` it sits faintly behind the text; from `lg` up it is shown in full beside the text.
  */
-export function HeroArt({ src }: { src: string }) {
+export function HeroArt({ src, className }: { src: string; className?: string }) {
   const reduce = useReducedMotion();
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-[72%] py-5 opacity-30 sm:w-[60%] sm:opacity-40 lg:w-[54%] lg:py-6 lg:opacity-100">
+    <div aria-hidden className={cn("pointer-events-none absolute inset-y-0 right-0 w-[72%] py-5 opacity-30 sm:w-[60%] sm:opacity-40 lg:w-[54%] lg:py-6 lg:opacity-100", className)}>
       <motion.div
         className="relative size-full"
         initial={reduce ? false : { opacity: 0, x: 90, scale: 0.86 }}

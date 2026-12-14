@@ -43,7 +43,8 @@ export default async function Page({ params }: { params: Promise<{ type: string 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((d: Record<string, any>) => {
           const image = d.imageUrl || d.coverUrl;
-          const meta = [d.category, d.status, d.year].filter(Boolean).join(" · ");
+          const section = types[type]!.fields.find((x) => x.name === "category")?.optionLabels?.[d.category];
+          const meta = [section ?? d.category, d.status, d.year].filter(Boolean).join(" · ");
           return (
             <Link key={d.id} href={`/admin/content/${type}/${d.id}`} className="group flex flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-card transition-shadow hover:shadow-lift">
               <div className="relative aspect-[16/9] overflow-hidden bg-gradient-to-br from-brand-100 to-gold-100">

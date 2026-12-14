@@ -57,7 +57,7 @@ export function Editor({ fields, initial, isNew, action, library = [] }: {
         <span>{x.label.charAt(0).toUpperCase() + x.label.slice(1)}{x.required && <span className="text-rose-600" aria-hidden> *</span>}</span>
         <span className="mt-1.5 block">
           {x.kind === "select" ? (
-            <select {...common} className={adminField}>{x.options?.map((o) => <option key={o}>{o}</option>)}</select>
+            <select {...common} className={adminField}>{x.options?.map((o) => <option key={o} value={o}>{x.optionLabels?.[o] ?? o}</option>)}</select>
           ) : long ? (
             <textarea {...common} rows={x.kind === "textarea" ? 4 : 6} className={adminArea} />
           ) : (

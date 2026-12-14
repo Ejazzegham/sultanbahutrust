@@ -312,6 +312,10 @@
   word-spacing: 0.05em;
 }
 
+/* Urdu page banners: closer lines than body text so a long heading does not fill the whole screen. Sizes are unchanged. */
+.hero-urdu .read-hero-title, .hero-urdu .read-hero-title * { line-height: 1.75 !important; }
+.hero-urdu .read-hero-desc, .hero-urdu .read-hero-desc * { line-height: 1.95 !important; }
+
 /* Arabic passages: Quran font first, Urdu font as the fallback for any glyph it lacks. Unlayered so it wins over font-serif/headings. */
 :lang(ar) {
   font-family: "PDMS Saleem QuranFont", "Jameel Noori Nastaleeq", ui-serif, serif;

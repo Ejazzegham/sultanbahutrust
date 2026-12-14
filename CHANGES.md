@@ -1,3 +1,10 @@
+# Update: Library in the admin, shorter Urdu banners
+
+- **Admin:** "Library" is now in the menu (it was left out), with an "Add to library" button on Overview. Sections show their real names.
+- **Urdu page banners:** wider text column and closer line spacing, same font sizes. Article banners show two lines of the summary on computers and none on phones (it follows below the picture). The breadcrumb stays on one line. English pages keep their layout.
+
+---
+
 # Update: phone menu fix, new header, new Library page
 
 - **Phone menu:** sizes itself to the visible screen, so Close, Donate, Login and "Powered by" stay in view. Pages can no longer be made wider than the phone.
