@@ -67,6 +67,7 @@ export const mainNav: NavItem[] = [
     ],
   },
   { label: "Volunteer", href: "/volunteer" },
+  { label: "Library", href: "/library" },
   { label: "News", href: "/news" },
   { label: "Contact", href: "/contact" },
 ];
@@ -78,6 +79,7 @@ export const footerNav = {
     { label: "Causes", href: "/causes" },
     { label: "Projects", href: "/projects" },
     { label: "News & Articles", href: "/news" },
+    { label: "Library", href: "/library" },
   ],
   causes: [
     { label: "Education & Empowerment", href: "/causes?category=education" },

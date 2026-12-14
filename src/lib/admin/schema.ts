@@ -62,6 +62,15 @@ export const types: Record<string, { label: string; collection: string; docId?: 
       f("category", "Category", "select", { options: ["annual", "financial", "impact", "project", "transparency"] }),
       f("description", "Description", "textarea"), f("pdfUrl", "PDF file", "pdf", { required: true }), f("coverUrl", "Cover image", "image", { size: "1600 × 1000 px" }), publish],
   },
+  library: {
+    label: "Library", collection: "library",
+    fields: [title, f("category", "Section", "select", { options: ["quran", "tarjuma", "tafseer", "books", "mobile-apps", "desktop-software", "other-links"] }),
+      f("coverUrl", "Cover or app icon", "image", { size: "600 × 800 px", hint: "Books: 600 × 800 portrait. Apps and software: a square icon." }),
+      f("author", "Author / translator / developer"), f("language", "Language"), f("description", "Short description", "textarea"),
+      f("pdfUrl", "PDF file", "pdf", { hint: "Upload up to 20 MB, or paste a https:// link for bigger files." }),
+      f("linkUrl", "Read, download or website link", "url"), f("playUrl", "Google Play link", "url"), f("appStoreUrl", "App Store link", "url"),
+      f("order", "Display order", "number", { hint: "Smaller numbers come first." }), publish],
+  },
   testimonials: {
     label: "Testimonials", collection: "testimonials",
     fields: [f("name", "Name", "text", { required: true }), f("role", "Role"), f("imageUrl", "Photograph", "image", { size: "400 × 400 px", hint: "Square. Shown as a small round photo." }), f("quote", "Quote", "textarea", { required: true }),

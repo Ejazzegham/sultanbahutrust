@@ -37,6 +37,11 @@ export const pageHeroes = {
     description:
       "Updates from our projects, stories from the communities we serve and announcements from the Trust. Search by keyword or browse by category.",
   },
+  library: {
+    eyebrow: "Read and learn",
+    title: "Library",
+    description: "Quran Pak, tarjuma, tafseer and books, together with our mobile apps, desktop software and useful links.",
+  },
   contact: {
     eyebrow: "We would love to hear from you",
     title: "Get in Touch",

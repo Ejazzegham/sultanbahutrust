@@ -9,7 +9,7 @@ const href = (k: string) => (types[k]!.docId ? `/admin/content/${k}/${types[k]!.
 const item = (k: string) => ({ href: href(k), label: types[k]!.label.replace(/\s*\(.*\)\s*$/, ""), icon: k });
 const present = (keys: string[]) => keys.filter((k) => Object.hasOwn(types, k)).map(item);
 
-const known = new Set(["projects", "causes", "appeals", "news", "ads", "testimonials", "reports", "privacy", "terms", "settings"]);
+const known = new Set(["projects", "causes", "appeals", "news", "library", "ads", "testimonials", "reports", "privacy", "terms", "settings"]);
 
 const groups: NavGroup[] = [
   { items: [{ href: "/admin", label: "Overview", icon: "overview" }] },
