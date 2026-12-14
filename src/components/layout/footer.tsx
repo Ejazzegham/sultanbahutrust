@@ -19,11 +19,11 @@ const socials = [
 function LinkColumn({ title, links }: { title: string; links: { label: string; href: string }[] }) {
   return (
     <nav aria-label={title}>
-      <h3 className="font-serif text-lg font-semibold text-gold-400 after:mt-2 after:block after:h-0.5 after:w-8 after:bg-gold-500">{title}</h3>
-      <ul className="mt-4 space-y-3">
+      <h3 className="font-serif text-base font-semibold text-gold-400 after:mt-2 after:block after:h-0.5 after:w-8 after:bg-gold-500 md:text-lg">{title}</h3>
+      <ul className="mt-3 space-y-0.5 md:mt-4 md:space-y-3">
         {links.map((l) => (
           <li key={l.href + l.label}>
-            <Link href={l.href} className="inline-block text-sm text-white/75 transition-all hover:translate-x-1 hover:text-gold-400">
+            <Link href={l.href} className="inline-block py-1.5 text-[0.84rem] leading-snug text-white/75 transition-all hover:translate-x-1 hover:text-gold-400 md:py-0 md:text-sm">
               {l.label}
             </Link>
           </li>
@@ -44,43 +44,43 @@ export async function Footer() {
 
   return (
     <footer className="relative isolate overflow-hidden bg-brand-950 text-white">
-      <div aria-hidden className="bg-lattice absolute inset-0 -z-10 opacity-40" />
+      <div aria-hidden className="bg-lattice absolute inset-0 -z-10 opacity-20 md:opacity-40" />
       <div aria-hidden className="mihrab-edge h-[22px] border-t-2 border-gold-500" />
       <Container className="pt-10">
-        <div className="admin-hero flex flex-col items-start justify-between gap-5 rounded-3xl border border-gold-500/50 p-7 sm:p-9 md:flex-row md:items-center">
+        <div className="admin-hero flex flex-col items-start justify-between gap-5 rounded-3xl border border-gold-500/50 p-5 sm:p-9 md:flex-row md:items-center">
           <div>
-            <h2 className="font-serif text-2xl font-semibold sm:text-3xl">{siteConfig.tagline}</h2>
-            <p className="mt-2 text-sm text-white/75">Support a cause or give your time to the community.</p>
+            <h2 className="font-serif text-[1.65rem] font-semibold leading-tight sm:text-3xl">{siteConfig.tagline}</h2>
+            <p className="mt-1.5 text-sm text-white/75">Support a cause or give your time to the community.</p>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <Button asChild variant="gold" size="lg" className="w-40"><Link href="/donate"><DonateBox /> Donate</Link></Button>
-            <Button asChild variant="glass" size="lg" className="w-40"><Link href="/volunteer">Volunteer</Link></Button>
+          <div className="grid w-full grid-cols-2 gap-3 md:flex md:w-auto md:flex-wrap">
+            <Button asChild variant="gold" size="lg" className="w-full px-4 md:w-40"><Link href="/donate"><DonateBox /> Donate</Link></Button>
+            <Button asChild variant="glass" size="lg" className="w-full px-4 md:w-40"><Link href="/volunteer">Volunteer</Link></Button>
           </div>
         </div>
         {details.length > 0 && (
-          <address className="mt-5 grid gap-4 not-italic md:grid-cols-3">
+          <address className="mt-4 grid gap-2.5 not-italic md:mt-5 md:grid-cols-3 md:gap-4">
             {details.map(({ label, value, href, Icon }) => {
               const body = (
                 <>
-                  <span className="grid size-11 shrink-0 place-items-center rounded-b-md rounded-t-3xl bg-gradient-to-br from-gold-400 to-gold-600 text-brand-950"><Icon className="size-5" aria-hidden /></span>
+                  <span className="grid size-10 shrink-0 place-items-center md:size-11 rounded-b-md rounded-t-3xl bg-gradient-to-br from-gold-400 to-gold-600 text-brand-950"><Icon className="size-5" aria-hidden /></span>
                   <span className="min-w-0">
                     <span className="block text-xs text-gold-400">{label}</span>
                     <span className="block break-words text-sm text-white/90">{value}</span>
                   </span>
                 </>
               );
-              const cls = "flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-4";
+              const cls = "flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/5 p-3 md:gap-4 md:p-4";
               return href ? <a key={label} href={href} className={`${cls} transition-colors hover:border-gold-500`}>{body}</a> : <p key={label} className={cls}>{body}</p>;
             })}
           </address>
         )}
       </Container>
-      <Container className="grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
-        <div className="md:col-span-2 lg:col-span-1">
-          <span className="grid h-20 w-40 place-items-center rounded-b-lg rounded-t-[2.5rem] bg-[#fbf7ea] ring-1 ring-gold-500"><Logo /></span>
-          <p className="mt-4 max-w-xs text-sm text-white/70">{siteConfig.description}</p>
+      <Container className="grid grid-cols-2 gap-x-6 gap-y-8 py-9 md:gap-10 md:py-12 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
+        <div className="col-span-2 lg:col-span-1">
+          <span className="grid h-16 w-32 place-items-center md:h-20 md:w-40 rounded-b-lg rounded-t-[2.5rem] bg-[#fbf7ea] ring-1 ring-gold-500"><Logo /></span>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/70 md:max-w-xs">{siteConfig.description}</p>
           {activeSocials.length > 0 && (
-            <ul className="mt-5 flex gap-2">
+            <ul className="mt-4 flex gap-2 md:mt-5">
               {activeSocials.map(({ key, label, Icon }) => (
                 <li key={key}>
                   <a
@@ -105,7 +105,7 @@ export async function Footer() {
       </Container>
 
       <div className="border-t border-white/10">
-        <Container className="flex flex-col gap-3 py-5 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
+        <Container className="flex flex-col gap-1.5 py-4 text-center text-xs leading-relaxed text-white/60 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:py-5 sm:text-left sm:text-sm">
           <p>
             © {new Date().getFullYear()} {siteConfig.name}. All rights reserved. Registered Charity Number: {siteConfig.charityNumber}
           </p>

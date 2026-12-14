@@ -15,11 +15,13 @@ export function SheetContent({
   className,
   children,
   side = "right",
+  closeClassName,
+  overlayClassName,
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Content> & { side?: "right" | "top" }) {
+}: React.ComponentProps<typeof DialogPrimitive.Content> & { side?: "right" | "top"; closeClassName?: string; overlayClassName?: string }) {
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-ink/50 backdrop-blur-[2px] data-[state=closed]:opacity-0 transition-opacity" />
+      <DialogPrimitive.Overlay className={cn("fixed inset-0 z-50 bg-ink/50 backdrop-blur-[2px] data-[state=closed]:opacity-0 transition-opacity", overlayClassName)} />
       <DialogPrimitive.Content
         className={cn(
           "fixed z-50 bg-white shadow-lift transition-transform duration-300 focus:outline-none",
@@ -33,7 +35,7 @@ export function SheetContent({
         {children}
         <DialogPrimitive.Close
           aria-label="Close"
-          className="absolute right-3 top-3 inline-flex size-10 items-center justify-center rounded-full text-ink hover:bg-brand-50"
+          className={cn("absolute right-3 top-3 inline-flex size-10 items-center justify-center rounded-full text-ink hover:bg-brand-50", closeClassName)}
         >
           <X className="size-5" />
         </DialogPrimitive.Close>

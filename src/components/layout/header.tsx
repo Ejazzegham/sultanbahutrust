@@ -4,6 +4,7 @@ import { DonateBox } from "@/components/common/donate-box";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronDown, Menu, UserRound } from "lucide-react";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { Logo } from "@/components/common/logo";
@@ -11,7 +12,7 @@ import { Container } from "@/components/common/container";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { SearchDialog } from "@/components/layout/search-dialog";
-import { mainNav, type NavItem } from "@/config/site";
+import { mainNav, siteConfig, type NavItem } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 function isActive(pathname: string, item: NavItem) {
@@ -67,73 +68,129 @@ function DesktopNav({ pathname }: { pathname: string }) {
   );
 }
 
+const drawerEase = [0.22, 1, 0.36, 1] as const;
+
+/** Premium phone menu: a narrow emerald drawer (page stays visible behind it), staggered entrance, animated sub-menus. */
 function MobileNav({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState<string | null>(null);
+  const reduce = useReducedMotion();
+
+  // Each time the menu opens, expand the section that holds the current page.
+  const onOpenChange = (next: boolean) => {
+    if (next) setExpanded(mainNav.find((n) => n.children && isActive(pathname, n))?.href ?? null);
+    setOpen(next);
+  };
+
+  const enter = (i: number) =>
+    reduce ? {} : { initial: { opacity: 0, x: 18 }, animate: { opacity: 1, x: 0 }, transition: { duration: 0.45, delay: 0.08 + i * 0.045, ease: drawerEase } };
 
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
+    <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetTrigger asChild>
         <Button variant="ghost" size="icon" aria-label="Open menu" className="border border-gold-500/50 text-white hover:bg-white/10 xl:hidden">
           <Menu className="size-5" />
         </Button>
       </SheetTrigger>
-      <SheetContent>
+      <SheetContent
+        overlayClassName="bg-brand-950/70 backdrop-blur-sm"
+        closeClassName="right-4 top-4 size-10 border border-gold-500/60 text-gold-400 hover:bg-white/10"
+        className="isolate w-[84vw] max-w-[21rem] overflow-hidden border-l border-gold-500/50 bg-brand-950 text-white shadow-[-24px_0_60px_-20px_rgb(0_0_0/0.8)]"
+      >
         <SheetTitle className="sr-only">Menu</SheetTitle>
         <SheetDescription className="sr-only">Site navigation</SheetDescription>
-        <div className="border-b-2 border-gold-500 bg-[#fbf7ea] px-5 py-4">
-          <Logo />
+
+        {/* atmosphere */}
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(22rem_16rem_at_100%_0%,rgb(19_139_80/0.38),transparent_65%),radial-gradient(18rem_14rem_at_0%_100%,rgb(200_166_75/0.16),transparent_65%)]" />
+        <div aria-hidden className="bg-lattice absolute inset-0 -z-10 opacity-15" />
+
+        <div className="px-5 pb-4 pt-5 pr-16">
+          <div className="grid h-14 w-32 place-items-center rounded-b-md rounded-t-[1.75rem] bg-[#fbf7ea] ring-1 ring-gold-500">
+            <Logo />
+          </div>
         </div>
-        <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-3 py-3">
-          {mainNav.map((item) =>
-            item.children ? (
-              <details key={item.href} className="group" open={isActive(pathname, item)}>
-                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between rounded-xl px-3 font-semibold hover:bg-brand-50 [&::-webkit-details-marker]:hidden">
-                  {item.label}
-                  <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden />
-                </summary>
-                <ul className="mb-1 ml-3 border-l border-line pl-2">
-                  {item.children.map((c) => (
-                    <li key={c.href}>
-                      <SheetClose asChild>
-                        <Link href={c.href} className="block rounded-lg px-3 py-2.5 text-sm text-ink/90 hover:bg-brand-50">
-                          {c.label}
-                        </Link>
-                      </SheetClose>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            ) : (
-              <SheetClose asChild key={item.href}>
-                <Link
-                  href={item.href}
-                  aria-current={isActive(pathname, item) ? "page" : undefined}
-                  className={cn(
-                    "flex min-h-12 items-center rounded-xl px-3 font-semibold hover:bg-brand-50",
-                    isActive(pathname, item) && "bg-brand-50 text-brand-800",
-                  )}
-                >
-                  {item.label}
-                </Link>
-              </SheetClose>
-            ),
-          )}
+        <div aria-hidden className="mihrab-edge h-[22px] shrink-0" />
+
+        <nav aria-label="Mobile" className="flex-1 overflow-y-auto overscroll-contain px-4 pb-4 pt-3">
+          <ul className="space-y-0.5">
+            {mainNav.map((item, i) => {
+              const active = isActive(pathname, item);
+              const rowBase = "relative flex min-h-[3.1rem] w-full items-center justify-between gap-3 rounded-xl px-3.5 text-left text-[1.08rem] font-semibold transition-colors";
+              const marker = active ? <span aria-hidden className="absolute inset-y-2.5 left-0 w-[3px] rounded-full bg-gold-500" /> : null;
+              if (!item.children) {
+                return (
+                  <motion.li key={item.href} {...enter(i)}>
+                    <SheetClose asChild>
+                      <Link href={item.href} aria-current={active ? "page" : undefined} className={cn(rowBase, active ? "bg-white/[0.07] text-gold-400" : "text-white/90 hover:bg-white/[0.06] hover:text-gold-400")}>
+                        {marker}
+                        {item.label}
+                      </Link>
+                    </SheetClose>
+                  </motion.li>
+                );
+              }
+              const isOpen = expanded === item.href;
+              const panelId = `m-${item.label.toLowerCase()}`;
+              return (
+                <motion.li key={item.href} {...enter(i)}>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => setExpanded(isOpen ? null : item.href)}
+                    className={cn(rowBase, active || isOpen ? "bg-white/[0.07] text-gold-400" : "text-white/90 hover:bg-white/[0.06] hover:text-gold-400")}
+                  >
+                    {marker}
+                    {item.label}
+                    <ChevronDown className={cn("size-4 shrink-0 text-gold-400/80 transition-transform duration-300", isOpen && "rotate-180")} aria-hidden />
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.ul
+                        id={panelId}
+                        key="panel"
+                        initial={reduce ? false : { height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                        transition={{ duration: 0.3, ease: drawerEase }}
+                        className="ml-5 overflow-hidden border-l border-gold-500/40"
+                      >
+                        {item.children.map((c) => (
+                          <li key={c.href}>
+                            <SheetClose asChild>
+                              <Link href={c.href} className="block rounded-lg py-2.5 pl-4 pr-3 text-[0.95rem] text-white/75 transition-colors hover:bg-white/[0.06] hover:text-gold-400">
+                                {c.label}
+                              </Link>
+                            </SheetClose>
+                          </li>
+                        ))}
+                      </motion.ul>
+                    )}
+                  </AnimatePresence>
+                </motion.li>
+              );
+            })}
+          </ul>
         </nav>
-        <div className="grid gap-2 border-t border-line p-4">
-          <SheetClose asChild>
-            <Button asChild size="lg" className="w-full">
-              <Link href="/donate">
-                <DonateBox /> Donate
-              </Link>
-            </Button>
-          </SheetClose>
-          <SheetClose asChild>
-            <Button asChild size="lg" variant="outline" className="w-full">
-              <Link href="/login">
-                <UserRound /> Login
-              </Link>
-            </Button>
-          </SheetClose>
+
+        <div className="shrink-0 border-t border-gold-500/30 bg-brand-950/80 px-4 pb-5 pt-4 backdrop-blur">
+          <div className="grid gap-2.5">
+            <SheetClose asChild>
+              <Button asChild size="lg" variant="gold" className="w-full">
+                <Link href="/donate">
+                  <DonateBox /> Donate
+                </Link>
+              </Button>
+            </SheetClose>
+            <SheetClose asChild>
+              <Button asChild size="lg" variant="glass" className="w-full">
+                <Link href="/login">
+                  <UserRound /> Donor Login
+                </Link>
+              </Button>
+            </SheetClose>
+          </div>
+          <p className="mt-4 text-center text-xs text-white/50">{siteConfig.tagline}</p>
         </div>
       </SheetContent>
     </Sheet>

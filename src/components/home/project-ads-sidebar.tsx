@@ -3,6 +3,7 @@ import { HandHeart } from "lucide-react";
 import { DonateBox } from "@/components/common/donate-box";
 import { Rosette } from "@/components/common/rosette";
 import { Button } from "@/components/ui/button";
+import { AdCarousel } from "@/components/home/ad-carousel";
 import { AdPanel } from "@/components/home/ad-panel";
 import { siteConfig } from "@/config/site";
 import type { SidebarAd } from "@/types/content";
@@ -39,13 +40,13 @@ export function ProjectAdsSidebar({ ads }: { ads: SidebarAd[] }) {
   );
 }
 
-/** Mobile/tablet (<lg): the same live ads directly under the hero. */
+/** Mobile/tablet (<lg): the same live ads directly under the hero, as a swipeable carousel. */
 export function ProjectAdsCarousel({ ads }: { ads: SidebarAd[] }) {
   if (ads.length === 0) return null;
   return (
-    <section aria-label="Current projects" className="bg-brand-50 py-8 lg:hidden">
-      <div className="mx-auto max-w-sm px-4">
-        <AdPanel ads={ads} />
+    <section aria-label="Current projects" className="bg-brand-50 py-6 lg:hidden">
+      <div className="mx-auto max-w-2xl px-4">
+        <AdCarousel ads={ads} />
       </div>
     </section>
   );

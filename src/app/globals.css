@@ -327,3 +327,20 @@
 .read-card-excerpt:lang(ur) { font-size: 1.3rem; }
 .read-feature-title:lang(ur) { font-size: clamp(2.1rem, 1.7rem + 1.6vw, 2.75rem); }
 .read-feature-excerpt:lang(ur) { font-size: 1.45rem; }
+
+/* ---------- Home stats cards ---------- */
+@keyframes stat-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes stat-sheen { 0% { transform: translateX(-130%) skewX(-18deg); } 45%, 100% { transform: translateX(380%) skewX(-18deg); } }
+@keyframes stat-bar { 0%, 100% { transform: scaleX(.55); opacity: .7; } 50% { transform: scaleX(1); opacity: 1; } }
+.stat-bob { animation: stat-bob 3.6s ease-in-out infinite; animation-delay: var(--stat-delay, 0s); }
+.stat-ping { animation: ping-soft 3.4s ease-out infinite; animation-delay: var(--stat-delay, 0s); }
+.stat-bar { transform-origin: center; animation: stat-bar 3.4s ease-in-out infinite; animation-delay: var(--stat-delay, 0s); }
+.stat-card::after {
+  content: ""; position: absolute; inset: 0 auto 0 0; z-index: 0; width: 28%; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / .16), transparent);
+  transform: translateX(-130%) skewX(-18deg);
+  animation: stat-sheen 7s ease-in-out infinite; animation-delay: var(--stat-delay, 0s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .stat-bob, .stat-ping, .stat-bar, .stat-card::after { animation: none !important; }
+}
