@@ -156,12 +156,12 @@ export function BranchFinder({ branches, projectTitle, defaultView = "grid" }: {
                   className="relative block aspect-[4/3] w-full overflow-hidden bg-brand-50"
                 >
                   <BranchPhoto branch={br} index={i} sizes="(min-width:1280px) 22vw, (min-width:1024px) 30vw, (min-width:640px) 45vw, 100vw" />
-                  <span className="absolute left-3 top-3 rounded-full bg-brand-950/85 px-3 py-1 text-xs font-semibold text-gold-400">{br.city}</span>
+                  <span className="absolute left-3 top-3 rounded-full bg-brand-950/85 px-3 py-1 text-xs font-semibold text-gold-400 gold-text">{br.city}</span>
                   <span aria-hidden className="absolute bottom-3 right-3 grid size-7 place-items-center rounded-full bg-gold-500 text-xs font-bold text-brand-950 shadow-card">{i + 1}</span>
                 </button>
                 <div className="flex flex-1 flex-col gap-2 p-4">
                   <h3 className="text-lg font-semibold leading-snug">{br.name}</h3>
-                  {br.details && <p className="text-xs font-medium text-gold-600">{br.details}</p>}
+                  {br.details && <p className="text-xs font-medium text-gold-600 gold-text-deep">{br.details}</p>}
                   <p className="flex gap-2 text-sm text-muted"><MapPin className="mt-0.5 size-4 shrink-0 text-brand-700" aria-hidden />{br.address}, {br.city}</p>
                   {br.phone && <p className="flex gap-2 text-sm"><Phone className="mt-0.5 size-4 shrink-0 text-brand-700" aria-hidden /><a href={phoneHref(br.phone)} className="font-medium hover:underline">{br.phone}</a></p>}
                   <div className="mt-auto flex items-center justify-between gap-3 pt-3">
@@ -274,7 +274,7 @@ export function BranchFinder({ branches, projectTitle, defaultView = "grid" }: {
               ) : (
                 <>
                   <BranchPhoto branch={b} index={current.i} sizes="(min-width:1024px) 40vw, 100vw" priority />
-                  <span className="absolute left-4 top-4 rounded-full bg-brand-950/85 px-3 py-1 text-xs font-semibold text-gold-400">{b.city}</span>
+                  <span className="absolute left-4 top-4 rounded-full bg-brand-950/85 px-3 py-1 text-xs font-semibold text-gold-400 gold-text">{b.city}</span>
                 </>
               )}
               <div className="absolute bottom-4 left-4 flex gap-1 rounded-full bg-white/95 p-1 shadow-card backdrop-blur" role="group" aria-label="Show photo or map">
@@ -295,7 +295,7 @@ export function BranchFinder({ branches, projectTitle, defaultView = "grid" }: {
 
             <div className="flex flex-col gap-5 p-6 sm:p-8">
               <div>
-                <p className="text-sm font-semibold text-gold-600">Branch {pos + 1} of {shown.length}</p>
+                <p className="text-sm font-semibold text-gold-600 gold-text-deep">Branch {pos + 1} of {shown.length}</p>
                 <h3 className="mt-1 text-2xl font-semibold leading-tight sm:text-3xl">{b.name}</h3>
                 {b.details && <p className="mt-1 text-muted">{b.details}</p>}
               </div>

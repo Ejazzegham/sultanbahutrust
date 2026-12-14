@@ -43,7 +43,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
       <PageHero art="/images/hero/library.webp" {...pageHeroes.library} crumbs={[{ label: "Library" }]}>
         <form action="/library" method="get" role="search" className="flex max-w-xl items-center gap-2 rounded-full border border-white/25 bg-white/10 p-1.5 backdrop-blur focus-within:border-gold-400">
           <label htmlFor="library-q" className="sr-only">Search the library</label>
-          <Search aria-hidden className="ml-3 size-4 shrink-0 text-gold-400" />
+          <Search aria-hidden className="ml-3 size-4 shrink-0 text-gold-400 gold-text" />
           <input id="library-q" name="q" defaultValue={q} maxLength={100} placeholder="Search books, tafseer, apps…" className="h-10 min-w-0 flex-1 bg-transparent px-2 text-sm text-white placeholder:text-white/60 focus:outline-none" />
           <button type="submit" className="h-10 shrink-0 rounded-full bg-gold-500 px-5 text-sm font-semibold text-brand-950 hover:bg-gold-400">Search</button>
         </form>
@@ -67,7 +67,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
                     {/* gilt bands on the spine */}
                     <span aria-hidden className="absolute inset-x-0 top-3 hidden h-1 border-y border-gold-400/80 lg:block" />
                     <span aria-hidden className="absolute inset-x-0 bottom-3 hidden h-1 border-y border-gold-400/80 lg:block" />
-                    <span className="grid size-10 shrink-0 place-items-center rounded-full border border-gold-400/70 bg-white/10 text-gold-400 lg:size-12">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full border border-gold-400/70 bg-white/10 text-gold-400 gold-text lg:size-12">
                       <Icon className="size-5" aria-hidden />
                     </span>
                     <span className="min-w-0 lg:contents">
@@ -79,7 +79,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
               );
             })}
           </ul>
-          <div aria-hidden className="hidden h-3 rounded-sm bg-gradient-to-b from-gold-400 to-gold-600 shadow-[0_12px_18px_-10px_rgb(3_40_26/0.5)] lg:block" />
+          <div aria-hidden className="hidden h-3 rounded-sm gold-foil shadow-[0_12px_18px_-10px_rgb(3_40_26/0.5)] lg:block" />
         </nav>
 
         {(q || section) && <p className="mt-6 text-sm"><Link href="/library" className="font-semibold text-brand-700 hover:underline">Show the whole library</Link></p>}
@@ -91,7 +91,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
           return (
             <section key={s.key} aria-labelledby={`lib-${s.key}`} style={colours(s)} className="mt-8 overflow-hidden rounded-3xl bg-(--tint) sm:mt-10">
               <div className="flex items-center gap-4 bg-gradient-to-r from-(--deep) to-(--tone) px-4 py-4 text-white sm:px-7 sm:py-5">
-                <span className="grid size-11 shrink-0 place-items-center rounded-full border border-gold-400/70 bg-white/10 text-gold-400 sm:size-12">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full border border-gold-400/70 bg-white/10 text-gold-400 gold-text sm:size-12">
                   <Icon className="size-5" aria-hidden />
                 </span>
                 <div className="min-w-0 flex-1">

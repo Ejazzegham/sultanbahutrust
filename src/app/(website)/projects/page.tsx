@@ -57,7 +57,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: SP 
           {summary.map((s) => (
             <div key={s.label} className="flex flex-col-reverse items-center p-5 text-center">
               <dt className="text-sm text-white/75">{s.label}</dt>
-              <dd className="font-serif text-3xl font-semibold text-gold-400">{s.value}</dd>
+              <dd className="font-serif text-3xl font-semibold text-gold-400 gold-text">{s.value}</dd>
             </div>
           ))}
         </dl>

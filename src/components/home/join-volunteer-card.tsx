@@ -18,7 +18,7 @@ export function JoinVolunteerCard({ urdu, english }: { urdu: boolean; english: b
           <Users className="relative size-5" />
         </span>
         <div>
-          {urdu && <p lang="ur" dir="rtl" className={cn(s.urdu, "text-2xl text-gold-400")}>رضاکار بنیں</p>}
+          {urdu && <p lang="ur" dir="rtl" className={cn(s.urdu, "text-2xl text-gold-400 gold-text")}>رضاکار بنیں</p>}
           {english && <h3 className="text-lg font-semibold leading-snug text-white">Become a volunteer</h3>}
         </div>
       </div>

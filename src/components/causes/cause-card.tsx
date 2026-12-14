@@ -18,18 +18,18 @@ export function CauseCard({ cause }: { cause: Cause }) {
       <div className="relative aspect-[4/3] overflow-hidden">
         <MediaImage src={cause.imageUrl} alt={cause.imageAlt ?? cause.title} sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 92vw" className="transition-transform duration-700 group-hover:scale-105" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-brand-950/60 to-transparent" />
-        <div aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 bg-gradient-to-r from-gold-600 via-gold-400 to-gold-600" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 gold-foil" />
         <div className="absolute left-3 top-3 flex gap-2">
           {cause.featured && <Badge tone="upcoming">Featured</Badge>}
           {done && <Badge tone="completed">Completed</Badge>}
         </div>
       </div>
       <div className="relative flex flex-1 flex-col gap-3 px-5 pb-5 pt-8">
-        <span className="absolute -top-6 left-5 inline-flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 text-brand-950 shadow-lift ring-4 ring-white">
+        <span className="absolute -top-6 left-5 inline-flex size-12 items-center justify-center rounded-2xl gold-foil text-brand-950 shadow-lift ring-4 ring-white">
           <CategoryIcon category={cause.category} className="size-5" />
         </span>
         <div>
-          <p className="text-xs font-semibold text-gold-600">{labelFor(causeCategories, cause.category)}</p>
+          <p className="text-xs font-semibold text-gold-600 gold-text-deep">{labelFor(causeCategories, cause.category)}</p>
           <h3 dir="auto" className="mt-1 text-xl font-semibold leading-snug">
             <Link href={`/causes/${cause.slug}`} className="hover:text-brand-700"><RichText text={cause.title} /></Link>
           </h3>

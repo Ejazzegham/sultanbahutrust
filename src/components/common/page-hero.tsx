@@ -78,7 +78,7 @@ export function PageHero({ title, eyebrow, description, crumbs, children, art, o
             <Breadcrumbs items={crumbs} />
           </div>
           {eyebrow && (
-            <p className="hero-rise mt-5 inline-flex items-center gap-3 text-sm font-semibold tracking-wide text-gold-400" style={rise(90)}>
+            <p className="hero-rise mt-5 inline-flex items-center gap-3 text-sm font-semibold tracking-wide text-gold-400 gold-text" style={rise(90)}>
               <span aria-hidden className="h-px w-10 bg-gold-500" />
               {eyebrow}
             </p>

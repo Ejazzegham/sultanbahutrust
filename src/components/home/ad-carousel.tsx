@@ -77,9 +77,9 @@ export function AdCarousel({ ads }: { ads: SidebarAd[] }) {
       <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-32 bg-[radial-gradient(16rem_6rem_at_50%_0%,rgb(200_166_75/0.25),transparent_70%)]" />
 
       <div className="flex items-center gap-2 pb-3">
-        <Megaphone className="size-4 text-gold-400" aria-hidden />
+        <Megaphone className="size-4 text-gold-400 gold-text" aria-hidden />
         <h2 className="font-serif text-base font-semibold uppercase tracking-wide">Current Projects</h2>
-        <span className="ml-auto inline-flex items-center gap-1.5 text-[0.62rem] font-semibold uppercase tracking-wider text-gold-400">
+        <span className="ml-auto inline-flex items-center gap-1.5 text-[0.62rem] font-semibold uppercase tracking-wider text-gold-400 gold-text">
           <span aria-hidden className="relative flex size-1.5">
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-gold-400 opacity-75" />
             <span className="relative inline-flex size-1.5 rounded-full bg-gold-400" />

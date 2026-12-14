@@ -80,7 +80,7 @@ function DesktopNav({ pathname }: { pathname: string }) {
       {mainNav.map((item) => {
         const active = isActive(pathname, item);
         // until the pill is measured, the active link paints its own gold background
-        const cls = cn(linkBase, active ? cn("text-brand-950", !pill && "gold-foil") : "text-white/85 hover:bg-white/[0.07] hover:text-gold-300");
+        const cls = cn(linkBase, active ? cn("text-brand-950", !pill && "gold-foil") : "text-white/85 hover:bg-white/[0.07] hover:text-gold-300 hover:gold-text");
         if (!item.children) {
           return (
             <Link key={item.href} href={item.href} className={cls} data-active={active || undefined} aria-current={active ? "page" : undefined}>
@@ -90,7 +90,7 @@ function DesktopNav({ pathname }: { pathname: string }) {
         }
         return (
           <DropdownMenu.Root key={item.href} modal={false}>
-            <DropdownMenu.Trigger data-active={active || undefined} className={cn(cls, "cursor-pointer", !active && "data-[state=open]:bg-white/[0.07] data-[state=open]:text-gold-300")}>
+            <DropdownMenu.Trigger data-active={active || undefined} className={cn(cls, "cursor-pointer", !active && "data-[state=open]:bg-white/[0.07] data-[state=open]:text-gold-300 data-[state=open]:gold-text")}>
               {item.label}
               <ChevronDown className="size-3.5 opacity-70" aria-hidden />
             </DropdownMenu.Trigger>
@@ -104,7 +104,7 @@ function DesktopNav({ pathname }: { pathname: string }) {
                   <DropdownMenu.Item key={c.href} asChild>
                     <Link
                       href={c.href}
-                      className="block cursor-pointer rounded-2xl px-4 py-2.5 text-sm outline-none transition-all data-[highlighted]:bg-white/[0.08] data-[highlighted]:pl-5 data-[highlighted]:text-gold-300"
+                      className="block cursor-pointer rounded-2xl px-4 py-2.5 text-sm outline-none transition-all data-[highlighted]:bg-white/[0.08] data-[highlighted]:pl-5 data-[highlighted]:text-gold-300 data-[highlighted]:gold-text"
                     >
                       <span className="font-semibold">{c.label}</span>
                       {c.description && <span className="mt-0.5 block text-xs text-white/60">{c.description}</span>}
@@ -182,12 +182,12 @@ function MobileNav({ pathname }: { pathname: string }) {
   };
 
   const rowBase = "flex min-h-[2.75rem] w-full items-center gap-3.5 rounded-full px-4 text-left text-[0.95rem] font-medium transition-colors";
-  const rowTone = (on: boolean) => (on ? "bg-white/[0.08] text-gold-300" : "text-white/90 hover:bg-white/[0.05]");
+  const rowTone = (on: boolean) => (on ? "bg-white/[0.08] text-gold-300 gold-text" : "text-white/90 hover:bg-white/[0.05]");
 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Trigger asChild>
-        <Button variant="ghost" size="icon" aria-label="Open menu" className="size-11 border border-gold-500/70 text-gold-300 hover:bg-white/10 xl:hidden">
+        <Button variant="ghost" size="icon" aria-label="Open menu" className="size-11 border border-gold-500/70 text-gold-300 gold-text hover:bg-white/10 xl:hidden">
           <Menu className="size-5" />
         </Button>
       </Dialog.Trigger>
@@ -221,7 +221,7 @@ function MobileNav({ pathname }: { pathname: string }) {
                 {mainNav.map((item) => {
                   const active = isActive(pathname, item);
                   const Icon = navIcons[item.label] ?? ChevronRight;
-                  const icon = <Icon aria-hidden className={cn("size-[1.15rem] shrink-0", active ? "text-gold-400" : "text-gold-500/80")} />;
+                  const icon = <Icon aria-hidden className={cn("size-[1.15rem] shrink-0", active ? "text-gold-400 gold-text" : "text-gold-500/80")} />;
                   if (!item.children) {
                     return (
                       <li key={item.href}>
@@ -259,7 +259,7 @@ function MobileNav({ pathname }: { pathname: string }) {
                               return (
                                 <li key={c.href}>
                                   <Dialog.Close asChild>
-                                    <Link href={c.href} className="flex items-center gap-2.5 rounded-lg py-2.5 pl-4 pr-2 text-[0.85rem] leading-snug text-white/70 transition-colors hover:bg-white/[0.05] hover:text-gold-400">
+                                    <Link href={c.href} className="flex items-center gap-2.5 rounded-lg py-2.5 pl-4 pr-2 text-[0.85rem] leading-snug text-white/70 transition-colors hover:bg-white/[0.05] hover:text-gold-400 hover:gold-text">
                                       <ChildIcon className="size-3.5 shrink-0 text-gold-500/80" aria-hidden />
                                       {c.label}
                                     </Link>
@@ -295,7 +295,7 @@ function MobileNav({ pathname }: { pathname: string }) {
               </div>
               <p className="mt-2.5 text-center text-xs text-white/60">
                 Powered by{" "}
-                <a href={siteConfig.techPartner.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-gold-400 underline-offset-4 hover:underline">
+                <a href={siteConfig.techPartner.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-gold-400 gold-text underline-offset-4 hover:underline">
                   {siteConfig.techPartner.name}
                 </a>
               </p>
@@ -333,7 +333,7 @@ export function Header() {
                 <DonateBox /> Donate
               </Link>
             </Button>
-            <Button asChild variant="ghost" size="icon" className="hidden size-11 border border-gold-500/70 text-gold-300 hover:bg-white/10 xl:inline-flex">
+            <Button asChild variant="ghost" size="icon" className="hidden size-11 border border-gold-500/70 text-gold-300 gold-text hover:bg-white/10 xl:inline-flex">
               <Link href="/login" aria-label="Donor login">
                 <UserRound className="size-[1.1rem]" />
               </Link>

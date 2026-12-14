@@ -160,7 +160,7 @@ export function BranchesField({ name, label, initial = "", library = [] }: { nam
                   ) : (
                     <span className="absolute inset-0 grid place-items-center text-brand-700/50"><ImageOff className="size-7" aria-hidden /><span className="sr-only">No photo yet</span></span>
                   )}
-                  <span className="absolute left-2 top-2 grid size-6 place-items-center rounded-full bg-brand-950/85 text-xs font-bold text-gold-400">{i + 1}</span>
+                  <span className="absolute left-2 top-2 grid size-6 place-items-center rounded-full bg-brand-950/85 text-xs font-bold text-gold-400 gold-text">{i + 1}</span>
                 </div>
                 <div className="mt-2 flex flex-wrap gap-2">
                   <button type="button" aria-expanded={open === r.id} onClick={() => setOpen(open === r.id ? null : r.id)} className="h-9 rounded-lg bg-brand-800 px-3 text-xs font-semibold text-white hover:bg-brand-700">

@@ -70,7 +70,7 @@ export default async function ArticlePage({ params }: Props) {
           <div className="mt-8"><ContentBlocks blocks={article.body} /></div>
           <div className="mt-12 flex flex-col gap-5 rounded-3xl border border-line bg-brand-50/60 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
             <div className="flex items-center gap-3">
-              <span aria-hidden className="inline-flex size-11 items-center justify-center rounded-full bg-brand-800 font-serif text-lg font-semibold text-gold-400">{article.author.charAt(0)}</span>
+              <span aria-hidden className="inline-flex size-11 items-center justify-center rounded-full bg-brand-800 font-serif text-lg font-semibold text-gold-400 gold-text">{article.author.charAt(0)}</span>
               <div>
                 <p className="text-sm font-semibold">{article.author}</p>
                 <p className="text-xs text-muted">Published {formatDate(article.publishedAt)}</p>

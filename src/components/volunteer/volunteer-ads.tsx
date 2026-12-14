@@ -15,7 +15,7 @@ const theme: Record<VolunteerAdTheme, { card: string; shape: string; eyebrow: st
   emerald: {
     card: "bg-gradient-to-b from-brand-800 to-brand-950",
     shape: "border-gold-400/30",
-    eyebrow: "text-gold-400",
+    eyebrow: "text-gold-400 gold-text",
     arabic: "text-[#f1dc9c]",
     text: "text-white/80",
     heading: "text-white",
@@ -37,7 +37,7 @@ const theme: Record<VolunteerAdTheme, { card: string; shape: string; eyebrow: st
   night: {
     card: "bg-[radial-gradient(circle_at_50%_24%,rgb(224_200_131/0.24),transparent_55%),linear-gradient(180deg,#0b3b2a,#02140d)]",
     shape: "border-gold-400/30",
-    eyebrow: "text-gold-400",
+    eyebrow: "text-gold-400 gold-text",
     arabic: "text-[#f1dc9c]",
     text: "text-white/80",
     heading: "text-white",

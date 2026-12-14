@@ -59,7 +59,7 @@ export function LibraryCard({ item, action }: { item: LibraryItem; action: strin
           {item.coverUrl ? (
             <img src={item.coverUrl} alt="" loading="lazy" className="size-full object-cover" />
           ) : (
-            <span aria-hidden className="absolute inset-3 grid place-items-center rounded border-2 border-double border-gold-500 p-2 text-center text-sm font-semibold leading-relaxed text-gold-400">{item.title}</span>
+            <span aria-hidden className="absolute inset-3 grid place-items-center rounded border-2 border-double border-gold-500 p-2 text-center text-sm font-semibold leading-relaxed text-gold-400 gold-text">{item.title}</span>
           )}
           <span aria-hidden className="absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-black/35 via-white/25 to-transparent" />
         </div>

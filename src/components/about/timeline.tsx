@@ -22,7 +22,7 @@ export function Timeline({ items }: { items: Item[] }) {
       <motion.span
         aria-hidden
         style={{ scaleY: reduce ? 1 : fill }}
-        className="absolute bottom-3 left-[0.6875rem] top-3 w-0.5 origin-top -translate-x-px bg-gradient-to-b from-gold-400 via-gold-500 to-gold-600 lg:left-1/2"
+        className="absolute bottom-3 left-[0.6875rem] top-3 w-0.5 origin-top -translate-x-px gold-foil lg:left-1/2"
       />
       {items.map((m, i) => {
         const last = i === items.length - 1;
@@ -46,7 +46,7 @@ export function Timeline({ items }: { items: Item[] }) {
                   last ? "border-transparent bg-gradient-to-br from-brand-900 to-brand-950 text-white shadow-lift" : "border-line bg-white",
                 )}
               >
-                <span className={cn("inline-flex rounded-full px-3.5 py-1 text-sm font-semibold", last ? "bg-gold-500 text-brand-950" : "bg-gold-100 text-gold-600")}>{m.year}</span>
+                <span className={cn("inline-flex rounded-full px-3.5 py-1 text-sm font-semibold", last ? "bg-gold-500 text-brand-950" : "bg-gold-100 text-gold-600 gold-text-deep")}>{m.year}</span>
                 <h3 className={cn("mt-3 text-xl font-semibold sm:text-2xl", last ? "text-white" : "text-brand-900")}>{m.title}</h3>
                 <p className={cn("mt-2 text-base leading-relaxed sm:text-lg", last ? "text-white/75" : "text-ink/75")}>{m.text}</p>
               </div>

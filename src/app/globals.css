@@ -207,8 +207,6 @@
   select option::checkmark { order: 1; margin-inline-start: auto; }
 }
 
-.mihrab-edge { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='22'%3E%3Cpath d='M0 0q0 13 24 20Q48 13 48 0' fill='%23031a12' stroke='%23c8a64b' stroke-width='2.5'/%3E%3C/svg%3E") repeat-x top center; }
-
 /* ---------- Inner-page hero: one shared premium backdrop ---------- */
 .hero-bg {
   /* starts flat at the top so the banner and the navbar read as one surface */
@@ -357,3 +355,70 @@
   }
   .capsule-panel { box-shadow: 0 24px 60px rgb(0 0 0 / 0.45); }
 }
+
+/* ---------- Footer donation bar: one-line headline that jumps in every 4.5 s (3 s fully visible), each in its own colour ---------- */
+.dbar-slot { container-type: inline-size; position: relative; display: flex; align-items: center; width: 100%; height: 2.5rem; padding-bottom: .3rem; }
+.dbar-line {
+  display: flex; align-items: baseline; white-space: nowrap; max-width: 100%;
+  font-weight: 650; line-height: 1.2; letter-spacing: -0.015em; color: var(--c);
+  /* sized from the bar's own width so every sentence stays on ONE line at any screen size */
+  font-size: clamp(.85rem, calc(100cqw / var(--n) * 1.6), 1.875rem);
+  text-shadow: 0 0 26px color-mix(in srgb, var(--c) 45%, transparent);
+  transform-origin: 0 100%;
+  animation: dbar-out .3s ease-in 4.2s both;
+}
+.dbar-w { display: inline-block; margin-inline-end: .26em; transform-origin: 50% 100%; animation: dbar-jump .9s cubic-bezier(.3, .8, .4, 1) both; animation-delay: calc(var(--w) * 60ms); }
+.dbar-w:last-child { margin-inline-end: 0; }
+.dbar-bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 3rem; border-radius: 2px; background: var(--c); transform-origin: 0 50%; animation: dbar-prog 3s linear 1.2s both; }
+@keyframes dbar-jump {
+  0%   { opacity: 0; transform: translateY(-1.15em) scale(.92, 1.14); }
+  34%  { opacity: 1; transform: translateY(0) scale(1.09, .86); }
+  54%  { transform: translateY(-.34em) scale(.97, 1.06); }
+  72%  { transform: translateY(0) scale(1.03, .96); }
+  86%  { transform: translateY(-.1em) scale(1); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes dbar-out  { to { opacity: 0; transform: translateY(-.45em) scale(.97); filter: blur(2px); } }
+@keyframes dbar-prog { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .dbar-line, .dbar-w, .dbar-bar { animation: none; } }
+
+/* ---------- Gold, one look everywhere: the metallic gradient of the navbar Donate button ----------
+   Flat gold fills become the gradient, gold text/icons shimmer in it. Thin outlines (borders, rings) and
+   see-through gold tints stay soft on purpose. `gold-text` / `gold-text-deep` are added next to text-gold-* in the markup;
+   `-deep` is the darker version for gold text that sits on white or cream. */
+:root {
+  --gold-grad: linear-gradient(120deg, #b8934a 0%, #f8ebbb 50%, #c9a45c 100%);
+  --gold-grad-text: linear-gradient(90deg, #b8934a, #f8ebbb 25%, #c9a45c 50%, #f8ebbb 75%, #b8934a);
+  --gold-grad-text-deep: linear-gradient(90deg, #7a5c22, #b08a35 25%, #8c6a2a 50%, #b08a35 75%, #7a5c22);
+}
+@utility gold-text {
+  background-image: var(--gold-grad-text), none;
+  background-size: 11rem 100%, auto;
+  background-repeat: repeat-x, no-repeat;
+  -webkit-background-clip: text, border-box;
+  background-clip: text, border-box;
+  -webkit-text-fill-color: transparent;
+}
+@utility gold-text-deep {
+  background-image: var(--gold-grad-text-deep), none;
+  background-size: 11rem 100%, auto;
+  background-repeat: repeat-x, no-repeat;
+  -webkit-background-clip: text, border-box;
+  background-clip: text, border-box;
+  -webkit-text-fill-color: transparent;
+}
+/* text of another colour inside gold text keeps its own colour */
+[class*="gold-text"] :is([class*="text-white"], [class*="text-brand"], [class*="text-ink"], [class*="text-muted"]) { -webkit-text-fill-color: currentColor; }
+
+/* flat gold fills -> gradient */
+.bg-gold-400, .bg-gold-500,
+.hover\:bg-gold-400:hover, .hover\:bg-gold-500:hover,
+.group:hover .group-hover\:bg-gold-500 { background-image: var(--gold-grad); }
+
+/* gold line icons -> gradient stroke (gradients are defined once in <GoldDefs /> in the root layout) */
+:is(.text-gold-300, .text-gold-400, .text-gold-500) svg[stroke="currentColor"]:not([class*="text-"]),
+svg[stroke="currentColor"]:is(.text-gold-300, .text-gold-400, .text-gold-500),
+:is(.hover\:text-gold-300, .hover\:text-gold-400):hover svg[stroke="currentColor"]:not([class*="text-"]),
+.group:hover svg[stroke="currentColor"].group-hover\:text-gold-400 { stroke: url(#gold-stroke); }
+.text-gold-600 svg[stroke="currentColor"]:not([class*="text-"]),
+svg[stroke="currentColor"].text-gold-600 { stroke: url(#gold-stroke-deep); }

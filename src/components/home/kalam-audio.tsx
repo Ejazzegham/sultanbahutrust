@@ -71,7 +71,7 @@ export function KalamAudio({ sectionId }: { sectionId: string }) {
         onTouchEnd={(e) => e.stopPropagation()}
         onKeyDown={(e) => e.stopPropagation()}
         onClick={toggle}
-        className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-brand-900 px-6 py-2.5 text-sm font-semibold text-gold-400 shadow-card transition-colors hover:bg-brand-800"
+        className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-brand-900 px-6 py-2.5 text-sm font-semibold text-gold-400 gold-text shadow-card transition-colors hover:bg-brand-800"
       >
         {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
         {playing ? "Pause kalam" : "Listen to the kalam"}

@@ -52,7 +52,7 @@ export default function VolunteerPage() {
           <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {ways.map(({ Icon, title, text }) => (
               <li key={title} className={`${card} p-6 text-left hover:-translate-y-1.5 hover:border-gold-500/60 hover:shadow-lift`}>
-                <span className="grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 text-brand-950"><Icon className="size-6" aria-hidden /></span>
+                <span className="grid size-14 place-items-center rounded-2xl gold-foil text-brand-950"><Icon className="size-6" aria-hidden /></span>
                 <h3 className="mt-5 text-lg font-semibold">{title}</h3>
                 <p className="mt-2 text-sm text-muted">{text}</p>
               </li>
@@ -66,7 +66,7 @@ export default function VolunteerPage() {
           <ol className="mt-8 grid gap-8 md:grid-cols-3">
             {steps.map(({ Icon, title, text }, i) => (
               <li key={title} className="border-t border-gold-500/50 pt-5">
-                <p className="flex items-center gap-3 text-lg font-semibold text-gold-400"><Icon className="size-6" aria-hidden /> {i + 1}. {title}</p>
+                <p className="flex items-center gap-3 text-lg font-semibold text-gold-400 gold-text"><Icon className="size-6" aria-hidden /> {i + 1}. {title}</p>
                 <p className="mt-2 text-sm text-white/80">{text}</p>
               </li>
             ))}

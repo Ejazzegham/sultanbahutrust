@@ -28,7 +28,7 @@ export function ContactFaq({ items }: { items: Faq[] }) {
           >
             <span
               aria-hidden
-              className={cn("absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-gold-400 to-gold-600 transition-opacity duration-300", isOpen ? "opacity-100" : "opacity-0")}
+              className={cn("absolute inset-y-0 left-0 w-1 gold-foil transition-opacity duration-300", isOpen ? "opacity-100" : "opacity-0")}
             />
             <h3 className="font-sans text-base tracking-normal">
               <button

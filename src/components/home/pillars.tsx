@@ -27,7 +27,7 @@ export function Pillars() {
           {pillars.map(({ Icon, title, text }) => (
             <li key={title}>
               <Link href="/causes" className="group flex h-full flex-col items-center bg-brand-950 px-6 py-8 text-center transition-colors hover:bg-brand-900">
-                <span className="inline-flex size-14 items-center justify-center rounded-full border border-gold-500/60 text-gold-400 transition-colors group-hover:bg-gold-500 group-hover:text-brand-950">
+                <span className="inline-flex size-14 items-center justify-center rounded-full border border-gold-500/60 text-gold-400 gold-text transition-colors group-hover:bg-gold-500 group-hover:text-brand-950">
                   <Icon className="size-6" strokeWidth={1.5} aria-hidden />
                 </span>
                 <h3 className="mt-4 text-lg font-semibold">{title}</h3>

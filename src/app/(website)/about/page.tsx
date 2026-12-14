@@ -96,7 +96,7 @@ export default function AboutPage() {
               <figcaption className="relative z-10 mx-auto -mt-8 w-[calc(100%-2.5rem)] rounded-2xl border border-gold-500/40 bg-white px-5 pb-4 pt-5 text-center shadow-lift">
                 <span aria-hidden className="absolute -top-2.5 left-1/2 inline-flex size-5 -translate-x-1/2 rotate-45 items-center justify-center border border-gold-500 bg-white"><Diamond className="size-1.5" /></span>
                 <span className="block text-base font-semibold leading-snug text-brand-900 sm:text-lg">{siteConfig.founder}</span>
-                <span className="mt-1.5 block text-xs font-semibold uppercase tracking-[0.24em] text-gold-600">Co-founder</span>
+                <span className="mt-1.5 block text-xs font-semibold uppercase tracking-[0.24em] text-gold-600 gold-text-deep">Co-founder</span>
               </figcaption>
             </figure>
           </Reveal>
@@ -108,7 +108,7 @@ export default function AboutPage() {
               <Divider className="mt-5 justify-start" />
 
               <blockquote className="relative mt-8 rounded-3xl border border-gold-500/30 bg-gradient-to-br from-brand-50 to-white p-6 pl-8 sm:p-8 sm:pl-10">
-                <span aria-hidden className="absolute inset-y-6 left-0 w-1 rounded-r-full bg-gradient-to-b from-gold-400 to-gold-600" />
+                <span aria-hidden className="absolute inset-y-6 left-0 w-1 rounded-r-full gold-foil" />
                 <Quote aria-hidden className="size-8 text-gold-500/70" />
                 <p className="mt-3 text-xl font-medium leading-snug text-brand-800 sm:text-2xl">
                   At the heart of this venture was preserving and understanding the message of God as conveyed by the beloved Prophet Muhammad.
@@ -155,8 +155,8 @@ export default function AboutPage() {
               <Reveal key={label} delay={i * 0.07} className="h-full">
                 <div className="group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.07] to-white/[0.02] p-6 text-center backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-gold-500/40">
                   <div aria-hidden className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-gold-400 to-transparent" />
-                  <span className="mx-auto inline-flex size-12 items-center justify-center rounded-full border border-gold-500/40 bg-gold-500/10 text-gold-400"><Icon className="size-5" aria-hidden /></span>
-                  <dd className="mt-4 text-3xl font-semibold leading-none text-gold-400 sm:text-4xl">{value}</dd>
+                  <span className="mx-auto inline-flex size-12 items-center justify-center rounded-full border border-gold-500/40 bg-gold-500/10 text-gold-400 gold-text"><Icon className="size-5" aria-hidden /></span>
+                  <dd className="mt-4 text-3xl font-semibold leading-none text-gold-400 gold-text sm:text-4xl">{value}</dd>
                   <dt className="mt-3 text-sm text-white/70">{label}</dt>
                 </div>
               </Reveal>
@@ -192,9 +192,9 @@ export default function AboutPage() {
                     <div className="relative">
                       <span className="relative inline-flex size-16 items-center justify-center">
                         <span aria-hidden className={foundation ? "absolute inset-1 rotate-45 rounded-2xl border border-gold-500/70 bg-gold-500/10" : "absolute inset-1 rotate-45 rounded-2xl bg-brand-900"} />
-                        <Icon className={foundation ? "relative size-7 text-gold-400" : "relative size-7 text-gold-400"} aria-hidden />
+                        <Icon className={foundation ? "relative size-7 text-gold-400 gold-text" : "relative size-7 text-gold-400 gold-text"} aria-hidden />
                       </span>
-                      <p className={foundation ? "mt-6 text-xs font-semibold uppercase tracking-[0.22em] text-gold-400" : "mt-6 text-xs font-semibold uppercase tracking-[0.22em] text-gold-600"}>
+                      <p className={foundation ? "mt-6 text-xs font-semibold uppercase tracking-[0.22em] text-gold-400 gold-text" : "mt-6 text-xs font-semibold uppercase tracking-[0.22em] text-gold-600 gold-text-deep"}>
                         {foundation ? "Foundation" : "Wider ministry"}
                       </p>
                       <h3 className={foundation ? "mt-2 text-2xl font-semibold" : "mt-2 text-2xl font-semibold text-brand-900"}>{title}</h3>
@@ -236,7 +236,7 @@ export default function AboutPage() {
             </div>
           </Reveal>
           <Reveal delay={0.1} className="max-w-2xl">
-            <p className="inline-flex items-center gap-2 rounded-full border border-gold-500/40 bg-gold-500/10 px-3.5 py-1.5 text-sm font-semibold text-gold-400"><MapPin className="size-4" aria-hidden /> Balsall Heath, Birmingham</p>
+            <p className="inline-flex items-center gap-2 rounded-full border border-gold-500/40 bg-gold-500/10 px-3.5 py-1.5 text-sm font-semibold text-gold-400 gold-text"><MapPin className="size-4" aria-hidden /> Balsall Heath, Birmingham</p>
             <h2 id="home-title" className="mt-5 text-4xl font-semibold leading-tight sm:text-5xl">Rooted in the heart of Birmingham</h2>
             <Divider className="mt-6 justify-start" />
             <div className="mt-6 space-y-4 text-lg leading-relaxed text-white/75">
@@ -264,7 +264,7 @@ export default function AboutPage() {
               <li key={title}>
                 <Reveal delay={i * 0.08} className="h-full">
                   <div className="h-full rounded-[1.75rem] border border-line bg-white p-8 shadow-card sm:p-10">
-                    <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-brand-900 text-gold-400"><Icon className="size-7" aria-hidden /></span>
+                    <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-brand-900 text-gold-400 gold-text"><Icon className="size-7" aria-hidden /></span>
                     <h3 className="mt-5 text-2xl font-semibold text-brand-900">{title}</h3>
                     <p className="mt-2 max-w-md text-lg leading-relaxed text-muted">{text}</p>
                   </div>
@@ -298,7 +298,7 @@ export default function AboutPage() {
             </Button>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="text-sm font-semibold text-gold-400">What he shares</p>
+            <p className="text-sm font-semibold text-gold-400 gold-text">What he shares</p>
             <ul className="mt-4 divide-y divide-white/10 rounded-3xl border border-white/10 bg-white/[0.04]">
               {leaderWork.map((item) => (
                 <li key={item} className="flex items-start gap-4 px-6 py-4 text-lg text-white/85">
@@ -343,7 +343,7 @@ export default function AboutPage() {
               <div className="relative isolate overflow-hidden rounded-[calc(2rem-1px)] bg-gradient-to-br from-white via-white to-gold-100/70 px-6 py-14 text-center sm:px-12 sm:py-16">
                 <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-brand-50/80 to-transparent" />
                 <div aria-hidden className="absolute -bottom-32 left-1/2 -z-10 h-64 w-[44rem] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(224_200_131/0.28),transparent_72%)]" />
-                <span className="mx-auto inline-flex size-16 items-center justify-center rounded-full border border-gold-500/50 bg-white text-gold-600 shadow-card"><HeartHandshake aria-hidden className="size-8" /></span>
+                <span className="mx-auto inline-flex size-16 items-center justify-center rounded-full border border-gold-500/50 bg-white text-gold-600 gold-text-deep shadow-card"><HeartHandshake aria-hidden className="size-8" /></span>
                 <h2 id="cta-title" className="mt-5 text-3xl font-semibold text-brand-900 sm:text-5xl">Be part of the work</h2>
                 <Divider className="mt-5 justify-center" />
                 <p className="mx-auto mt-5 max-w-xl text-lg text-ink/75">Give, volunteer or get in touch. Every contribution helps.</p>

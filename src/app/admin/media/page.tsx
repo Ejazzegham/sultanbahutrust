@@ -120,7 +120,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
                 href={href(t.id)}
                 role="tab"
                 aria-selected={show === t.id}
-                className={cn("rounded-full px-4 py-1.5 text-sm font-semibold transition-colors", show === t.id ? "bg-brand-900 text-gold-400" : "text-muted hover:text-brand-900")}
+                className={cn("rounded-full px-4 py-1.5 text-sm font-semibold transition-colors", show === t.id ? "bg-brand-900 text-gold-400 gold-text" : "text-muted hover:text-brand-900")}
               >
                 {t.label} <span className="font-normal opacity-80">({counts[t.id]})</span>
               </Link>
@@ -145,7 +145,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
       )}
 
       <details className="rounded-3xl border border-line bg-white p-5 text-sm shadow-card">
-        <summary className="flex cursor-pointer items-center gap-2 font-semibold text-brand-950"><Ruler className="size-4 text-gold-600" aria-hidden /> Exact picture sizes to upload</summary>
+        <summary className="flex cursor-pointer items-center gap-2 font-semibold text-brand-950"><Ruler className="size-4 text-gold-600 gold-text-deep" aria-hidden /> Exact picture sizes to upload</summary>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[26rem] text-left">
             <thead className="text-xs uppercase tracking-wide text-muted"><tr><th className="py-2 pr-4 font-semibold">Where</th><th className="py-2 pr-4 font-semibold">Picture</th><th className="py-2 font-semibold">Size</th></tr></thead>

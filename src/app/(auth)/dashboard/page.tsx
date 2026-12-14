@@ -38,7 +38,7 @@ export default async function Page() {
       <header className="admin-hero relative isolate overflow-hidden rounded-3xl p-6 text-white shadow-lift sm:p-9">
         <div aria-hidden className="bg-lattice mask-fade-radial absolute inset-0 -z-10" />
         <div className="flex items-center gap-4">
-          <span aria-hidden className="grid size-16 shrink-0 place-items-center rounded-full bg-gradient-to-br from-gold-400 to-gold-600 font-serif text-2xl font-semibold text-brand-950 ring-4 ring-white/15">
+          <span aria-hidden className="grid size-16 shrink-0 place-items-center rounded-full gold-foil font-serif text-2xl font-semibold text-brand-950 ring-4 ring-white/15">
             {user.email.slice(0, 1).toUpperCase()}
           </span>
           <div className="min-w-0">
@@ -46,7 +46,7 @@ export default async function Page() {
             <p className="break-all text-white/80">{user.email}</p>
           </div>
         </div>
-        <p className="mt-4 flex items-start gap-2 text-sm text-gold-400">
+        <p className="mt-4 flex items-start gap-2 text-sm text-gold-400 gold-text">
           {user.verified ? <BadgeCheck className="size-5 shrink-0" aria-hidden /> : <MailWarning className="size-5 shrink-0" aria-hidden />}
           {user.verified ? "Email verified" : "Email not verified. Use the link we emailed you, then sign out and in again."}
         </p>
@@ -60,7 +60,7 @@ export default async function Page() {
       <dl className="grid gap-4 sm:grid-cols-3">
         {stats.map(({ label, value, Icon }) => (
           <div key={label} className={cn(card, "p-5")}>
-            <Icon className="size-6 text-gold-600" aria-hidden />
+            <Icon className="size-6 text-gold-600 gold-text-deep" aria-hidden />
             <dd className="mt-3 font-serif text-2xl font-semibold text-brand-900">{value}</dd>
             <dt className="text-sm text-muted">{label}</dt>
           </div>

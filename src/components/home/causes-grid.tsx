@@ -40,7 +40,7 @@ export function CausesGrid({ causes }: { causes: CauseCard[] }) {
                   <span className="relative block aspect-[5/4] overflow-hidden bg-brand-900 sm:aspect-[4/3]">
                     <MediaImage src={c.imageUrl} alt={c.title} sizes="(min-width:1280px) 18vw, 45vw" quiet className="from-brand-800 via-brand-900 to-brand-950 transition-transform duration-700 ease-out group-hover:scale-[1.06]" />
                     <span aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-brand-950/70 to-transparent" />
-                    <span aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 bg-gradient-to-r from-gold-600 via-gold-400 to-gold-600" />
+                    <span aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 gold-foil" />
                     <span aria-hidden className="absolute right-3 top-3 inline-flex size-9 items-center justify-center rounded-full border border-white/30 bg-brand-950/40 text-white opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100">
                       <ArrowUpRight className="size-4" />
                     </span>
@@ -53,9 +53,9 @@ export function CausesGrid({ causes }: { causes: CauseCard[] }) {
                       <Icon className="size-5" aria-hidden />
                     </span>
                     <h3 dir="auto" className="line-clamp-3 text-[0.95rem] font-semibold leading-snug sm:text-lg"><RichText text={main} /></h3>
-                    {sub && <span dir="auto" className="mt-1 hidden text-xs font-semibold leading-snug text-gold-400 sm:line-clamp-2"><RichText text={sub} /></span>}
+                    {sub && <span dir="auto" className="mt-1 hidden text-xs font-semibold leading-snug text-gold-400 gold-text sm:line-clamp-2"><RichText text={sub} /></span>}
                     <span dir="auto" className="mt-2 line-clamp-2 text-xs leading-relaxed text-white/65 sm:text-sm"><RichText text={c.description} /></span>
-                    <span className="mt-auto inline-flex items-center gap-1.5 pt-3 text-xs font-semibold text-gold-400 sm:text-sm">
+                    <span className="mt-auto inline-flex items-center gap-1.5 pt-3 text-xs font-semibold text-gold-400 gold-text sm:text-sm">
                       Learn more <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1 sm:size-4" aria-hidden />
                     </span>
                   </span>

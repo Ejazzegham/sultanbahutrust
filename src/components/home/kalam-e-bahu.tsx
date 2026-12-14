@@ -46,7 +46,7 @@ export function KalamEBahu({ video }: { video: HomeVideo }) {
                   type="button"
                   aria-pressed={lang === l.id}
                   onClick={() => setLang(l.id)}
-                  className={cn("cursor-pointer rounded-full px-5 py-1.5 text-sm font-semibold transition-colors", lang === l.id ? "bg-brand-900 text-gold-400" : "text-muted hover:text-brand-900")}
+                  className={cn("cursor-pointer rounded-full px-5 py-1.5 text-sm font-semibold transition-colors", lang === l.id ? "bg-brand-900 text-gold-400 gold-text" : "text-muted hover:text-brand-900")}
                 >
                   {l.label}
                 </button>
@@ -79,7 +79,7 @@ export function KalamEBahu({ video }: { video: HomeVideo }) {
                   {showUr && <blockquote lang="ur" dir="rtl" className={cn(s.urdu, "mt-2 text-balance text-xl leading-[2.2] text-ink/80")}>{t.ur}</blockquote>}
                   {showEn && <blockquote className="mx-auto mt-3 max-w-xl text-balance leading-relaxed text-ink/80">{t.en}</blockquote>}
                   {t.source && (
-                    <p className="mt-3 text-sm font-semibold text-gold-600">
+                    <p className="mt-3 text-sm font-semibold text-gold-600 gold-text-deep">
                       {t.href ? <a href={t.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{t.source}</a> : t.source}
                     </p>
                   )}

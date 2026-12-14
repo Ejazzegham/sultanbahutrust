@@ -30,7 +30,7 @@ export function SearchDialog() {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label="Search" className="size-11 border border-gold-500/70 text-gold-300 hover:bg-white/10">
+        <Button variant="ghost" size="icon" aria-label="Search" className="size-11 border border-gold-500/70 text-gold-300 gold-text hover:bg-white/10">
           <Search className="size-[1.1rem]" />
         </Button>
       </SheetTrigger>

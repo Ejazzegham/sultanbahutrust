@@ -37,7 +37,7 @@ export function JumpNav({ items }: { items: { href: string; label: string; urgen
         <a
           key={i.href}
           href={i.href}
-          className={cn("inline-flex h-11 items-center rounded-full border border-brand-900 px-5 text-sm font-bold transition-colors", i.urgent ? "bg-brand-900 text-gold-400 hover:bg-brand-800" : "bg-white text-brand-900 hover:bg-brand-50")}
+          className={cn("inline-flex h-11 items-center rounded-full border border-brand-900 px-5 text-sm font-bold transition-colors", i.urgent ? "bg-brand-900 text-gold-400 gold-text hover:bg-brand-800" : "bg-white text-brand-900 hover:bg-brand-50")}
         >
           {i.label}
         </a>
@@ -64,12 +64,12 @@ export function UrgentBanner({ cause }: { cause: Cause }) {
   return (
     <article className="grid overflow-hidden rounded-[1.75rem] bg-brand-950 text-white shadow-lift md:grid-cols-[1.1fr_1fr]">
       <div className="flex flex-col p-7 sm:p-10">
-        <p className="inline-flex items-center gap-2 text-sm font-bold text-gold-400">
+        <p className="inline-flex items-center gap-2 text-sm font-bold text-gold-400 gold-text">
           <CategoryIcon category={cause.category} className="size-4" />
           {labelFor(causeCategories, cause.category)}
         </p>
         <h3 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
-          <Link href={`/causes/${cause.slug}`} className="hover:text-gold-400">{cause.title}</Link>
+          <Link href={`/causes/${cause.slug}`} className="hover:text-gold-400 hover:gold-text">{cause.title}</Link>
         </h3>
         <p className="mt-3.5 max-w-md text-base leading-relaxed text-white/80">{cause.summary}</p>
         <div className="mt-8 md:mt-auto md:pt-8">

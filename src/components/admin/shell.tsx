@@ -30,7 +30,7 @@ function SidebarBody({ groups, pathname, onNavigate }: { groups: NavGroup[]; pat
         <Link href="/admin" onClick={onNavigate} aria-label="Admin home" className="block rounded-2xl bg-[#fbf8ee] p-2 shadow-[0_10px_30px_-12px_rgb(0_0_0/0.6)] ring-1 ring-gold-500/60">
           <Image src="/logo/logo-horizontal-480w.png" alt="Sultan Bahu Trust" width={480} height={222} className="mx-auto h-10 w-auto" priority />
         </Link>
-        <p className="mt-2.5 px-1 text-xs font-medium text-gold-400">Admin console</p>
+        <p className="mt-2.5 px-1 text-xs font-medium text-gold-400 gold-text">Admin console</p>
       </div>
       <nav aria-label="Admin" className="relative min-h-0 flex-1 space-y-3 overflow-y-auto px-3 pb-3 pt-0.5">
         {groups.map((g, i) => (
@@ -52,7 +52,7 @@ function SidebarBody({ groups, pathname, onNavigate }: { groups: NavGroup[]; pat
                       )}
                     >
                       {active && <span className="absolute -left-3 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r-full bg-gold-400" aria-hidden />}
-                      <span className={cn("grid size-6 shrink-0 place-items-center rounded-md transition-colors", active ? "bg-gold-500 text-brand-950" : "bg-white/8 text-gold-400 group-hover:bg-white/14")}>
+                      <span className={cn("grid size-6 shrink-0 place-items-center rounded-md transition-colors", active ? "bg-gold-500 text-brand-950" : "bg-white/8 text-gold-400 gold-text group-hover:bg-white/14")}>
                         <Icon className="size-3.5" aria-hidden />
                       </span>
                       <span className="truncate">{item.label}</span>
@@ -66,7 +66,7 @@ function SidebarBody({ groups, pathname, onNavigate }: { groups: NavGroup[]; pat
       </nav>
       <div className="relative border-t border-white/10 p-2.5">
         <Link href="/" target="_blank" onClick={onNavigate} className="flex items-center gap-3 rounded-xl bg-white/8 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/14">
-          <Globe className="size-4 text-gold-400" aria-hidden /> View website
+          <Globe className="size-4 text-gold-400 gold-text" aria-hidden /> View website
           <ChevronRight className="ml-auto size-4 text-white/50" aria-hidden />
         </Link>
       </div>
@@ -130,7 +130,7 @@ export function AdminShell({ groups, user, children }: { groups: NavGroup[]; use
           </nav>
           <div className="ml-auto flex items-center gap-3">
             <div className="flex items-center gap-2.5 rounded-full border border-line bg-white py-1 pl-1 pr-3.5">
-              <span className="grid size-8 place-items-center rounded-full bg-gradient-to-br from-gold-400 to-gold-600 text-xs font-bold text-brand-950" aria-hidden>{initials}</span>
+              <span className="grid size-8 place-items-center rounded-full gold-foil text-xs font-bold text-brand-950" aria-hidden>{initials}</span>
               <span className="hidden min-w-0 leading-tight sm:block">
                 <span className="block max-w-44 truncate text-sm font-semibold text-brand-950">{user.email}</span>
                 <span className="block text-xs capitalize text-muted">{user.role}</span>

@@ -48,7 +48,7 @@ export default async function NewsPage({ searchParams }: { searchParams: SP }) {
         <form action="/news" method="get" role="search" className="flex max-w-xl items-center gap-2 rounded-full border border-white/25 bg-white/10 p-1.5 backdrop-blur transition-colors focus-within:border-gold-400 focus-within:bg-white/15">
           {category && <input type="hidden" name="category" value={category} />}
           <label htmlFor="news-q" className="sr-only">Search articles</label>
-          <Search aria-hidden className="ml-3 size-4 shrink-0 text-gold-400" />
+          <Search aria-hidden className="ml-3 size-4 shrink-0 text-gold-400 gold-text" />
           <input id="news-q" name="q" defaultValue={q} placeholder="Search news and stories…" maxLength={100} className="h-10 min-w-0 flex-1 bg-transparent px-2 text-sm text-white placeholder:text-white/60 focus:outline-none" />
           <button type="submit" className="h-10 shrink-0 rounded-full bg-gold-500 px-5 text-sm font-semibold text-brand-950 transition-colors hover:bg-gold-400">Search</button>
         </form>

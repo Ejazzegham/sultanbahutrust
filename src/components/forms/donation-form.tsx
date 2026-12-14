@@ -18,7 +18,7 @@ const presets = [1000, 2500, 5000, 10000];
 function Step({ n, title, hint }: { n: number; title: string; hint?: string }) {
   return (
     <div className="mb-4 flex items-center gap-3">
-      <span aria-hidden className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-800 text-sm font-bold text-gold-400">{n}</span>
+      <span aria-hidden className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-800 text-sm font-bold text-gold-400 gold-text">{n}</span>
       <div>
         <h2 className="font-serif text-xl font-semibold leading-tight">{title}</h2>
         {hint && <p className="text-xs text-muted">{hint}</p>}
@@ -110,7 +110,7 @@ export function DonationForm({ targets, selected, ready, note, initialAmount }: 
               const on = amount === String(n);
               return (
                 <button key={n} type="button" aria-pressed={on} onClick={() => setAmount(String(n))} className={cn("relative rounded-2xl border px-3 py-4 text-center transition duration-200 hover:-translate-y-0.5", on ? "border-brand-800 bg-brand-800 text-white shadow-[0_12px_26px_-14px_rgb(7_91_53/0.9)]" : "border-line bg-brand-50/50 text-ink hover:border-brand-600/40 hover:bg-white")}>
-                  {on && <Check aria-hidden className="absolute right-2 top-2 size-4 text-gold-400" />}
+                  {on && <Check aria-hidden className="absolute right-2 top-2 size-4 text-gold-400 gold-text" />}
                   <span className="block font-serif text-lg font-semibold">{formatMoney(n)}</span>
                 </button>
               );
@@ -176,7 +176,7 @@ export function DonationForm({ targets, selected, ready, note, initialAmount }: 
         <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(22rem_16rem_at_0%_0%,rgb(19_139_80/0.4),transparent_65%)]" />
         <div aria-hidden className="bg-lattice mask-fade-radial absolute inset-0 -z-10 opacity-60" />
         <Rosette className="pointer-events-none absolute -bottom-20 -right-20 -z-10 size-64 text-gold-500/25" />
-        <p className="text-xs font-semibold uppercase tracking-wider text-gold-400">Your gift</p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-gold-400 gold-text">Your gift</p>
         <AnimatePresence mode="wait" initial={false}>
           <motion.p key={valid ? value : 0} initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} className="mt-1 font-serif text-5xl font-semibold tabular-nums">
             {formatMoney(valid ? value : 0)}
@@ -185,7 +185,7 @@ export function DonationForm({ targets, selected, ready, note, initialAmount }: 
         <p className="mt-2 text-sm text-white/70">For: <span className="font-semibold text-white">{targetLabel}</span></p>
 
         <div className="my-6 h-px bg-white/10" />
-        <h2 className="font-serif text-lg font-semibold text-gold-400">How it works</h2>
+        <h2 className="font-serif text-lg font-semibold text-gold-400 gold-text">How it works</h2>
         <ol className="mt-4 space-y-4">
           {[
             ["Pledge", "Fill in the form to get your unique reference."],

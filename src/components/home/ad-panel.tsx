@@ -181,9 +181,9 @@ export function AdPanel({ ads, className, fill = false, rest, visible: visibleCo
 
       {/* Header */}
       <div ref={header} className="flex items-center gap-2 border-b border-gold-500/25 px-1 pb-3 pt-1">
-        <Megaphone className="size-5 text-gold-400" aria-hidden />
+        <Megaphone className="size-5 text-gold-400 gold-text" aria-hidden />
         <h2 className="font-serif text-lg font-semibold uppercase tracking-wide">Current Projects</h2>
-        <span className="ml-auto inline-flex items-center gap-1.5 text-[0.65rem] font-semibold uppercase tracking-wider text-gold-400">
+        <span className="ml-auto inline-flex items-center gap-1.5 text-[0.65rem] font-semibold uppercase tracking-wider text-gold-400 gold-text">
           <span aria-hidden className="relative flex size-2">
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-gold-400 opacity-75" />
             <span className="relative inline-flex size-2 rounded-full bg-gold-400" />

@@ -29,7 +29,7 @@ export function Heritage() {
             {/* the name sits on its own plate, never across the face */}
             <figcaption className="border-x border-b-2 border-gold-500 bg-brand-950 px-4 py-5 text-center">
               <span className="block text-base font-semibold leading-snug text-white">{siteConfig.founder}</span>
-              <span className="mt-1.5 block text-sm text-gold-400">Co-founder, 1983</span>
+              <span className="mt-1.5 block text-sm text-gold-400 gold-text">Co-founder, 1983</span>
             </figcaption>
           </figure>
         </Reveal>
@@ -55,7 +55,7 @@ export function Heritage() {
         <ul className="mt-14 grid border-y border-gold-500/40 sm:grid-cols-3 sm:divide-x sm:divide-gold-500/30 max-sm:divide-y max-sm:divide-gold-500/30">
           {points.map(({ Icon, title, text }) => (
             <li key={title} className="px-5 py-7 text-center">
-              <Icon className="mx-auto size-7 text-gold-600" strokeWidth={1.5} aria-hidden />
+              <Icon className="mx-auto size-7 text-gold-600 gold-text-deep" strokeWidth={1.5} aria-hidden />
               <h3 className="mt-3 text-base font-semibold text-brand-900">{title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
             </li>

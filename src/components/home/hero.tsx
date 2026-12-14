@@ -37,7 +37,7 @@ export function Hero({ eyebrow, heading, description, imageUrl }: HeroProps) {
 
       <Container className="grid items-center gap-12 pb-36 pt-14 sm:pb-40 sm:pt-20 lg:min-h-[44rem] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-8 lg:pb-44">
         <motion.div variants={group} initial={state} animate="show" className="max-w-2xl">
-          <motion.p variants={rise} className="inline-flex items-center gap-2.5 rounded-full border border-gold-500/40 bg-gold-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-gold-400 backdrop-blur sm:text-[0.78rem]">
+          <motion.p variants={rise} className="inline-flex items-center gap-2.5 rounded-full border border-gold-500/40 bg-gold-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-gold-400 gold-text backdrop-blur sm:text-[0.78rem]">
             <span aria-hidden className="size-1.5 rotate-45 bg-gold-500" />
             {eyebrow}
           </motion.p>
@@ -68,7 +68,7 @@ export function Hero({ eyebrow, heading, description, imageUrl }: HeroProps) {
           </motion.div>
 
           <motion.p variants={rise} className="mt-8 inline-flex items-center gap-2 text-sm text-white/60">
-            <BadgeCheck className="size-4 text-gold-400" aria-hidden />
+            <BadgeCheck className="size-4 text-gold-400 gold-text" aria-hidden />
             Registered charity no. {siteConfig.charityNumber} · Serving Birmingham since 1983
           </motion.p>
         </motion.div>
@@ -97,11 +97,11 @@ export function Hero({ eyebrow, heading, description, imageUrl }: HeroProps) {
           {/* On phones the two cards sit under the arch so they never cover the face; from sm up they float over the frame edges. */}
           <div className="mt-5 flex items-stretch justify-center gap-3 sm:contents">
             <div className="animate-float min-w-0 flex-1 rounded-2xl border border-white/20 bg-white/10 px-3.5 py-3 shadow-2xl backdrop-blur-md sm:absolute sm:-left-10 sm:bottom-16 sm:flex-none sm:px-4">
-              <p className="font-serif text-2xl font-semibold text-gold-400 sm:text-3xl">1983</p>
+              <p className="font-serif text-2xl font-semibold text-gold-400 gold-text sm:text-3xl">1983</p>
               <p className="flex items-start gap-1 text-xs text-white/80"><MapPin className="mt-0.5 size-3.5 shrink-0" aria-hidden /> Balsall Heath, Birmingham</p>
             </div>
             <div className="animate-float-delay min-w-0 flex-1 rounded-2xl border border-white/20 bg-white/10 px-3.5 py-3 shadow-2xl backdrop-blur-md sm:absolute sm:-right-8 sm:top-24 sm:flex-none sm:px-4">
-              <p className="font-serif text-2xl font-semibold text-gold-400 sm:text-3xl">20+</p>
+              <p className="font-serif text-2xl font-semibold text-gold-400 gold-text sm:text-3xl">20+</p>
               <p className="flex items-start gap-1 text-xs text-white/80"><Network className="mt-0.5 size-3.5 shrink-0" aria-hidden /> Centres across the UK</p>
             </div>
           </div>
@@ -109,7 +109,7 @@ export function Hero({ eyebrow, heading, description, imageUrl }: HeroProps) {
       </Container>
 
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold-500/70 to-transparent" />
-      <a href="#heritage" className="absolute bottom-24 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-xs text-white/50 transition-colors hover:text-gold-400 lg:flex" aria-label="Scroll to content">
+      <a href="#heritage" className="absolute bottom-24 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-xs text-white/50 transition-colors hover:text-gold-400 hover:gold-text lg:flex" aria-label="Scroll to content">
         Scroll
         <ChevronDown className="size-4 animate-bounce" aria-hidden />
       </a>

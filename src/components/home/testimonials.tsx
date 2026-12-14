@@ -16,7 +16,7 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
           <h2 id="stories-title" className="text-3xl font-semibold text-brand-900 sm:text-4xl">Real Stories. Real Impact.</h2>
           <span aria-hidden className="mx-auto mt-4 block h-1 w-14 rounded-full bg-gold-500" />
           <figure className="relative mt-12">
-            <Quote className="mx-auto size-10 text-gold-500" aria-hidden />
+            <Quote className="mx-auto size-10 text-gold-500 gold-text" aria-hidden />
             <blockquote className="mt-5 font-serif text-2xl leading-relaxed text-ink sm:text-3xl"><RichText text={first.quote} /></blockquote>
             <figcaption className="mt-8 flex items-center justify-center gap-3 text-sm">
               {first.imageUrl && <Image src={first.imageUrl} alt={first.name} width={48} height={48} className="size-12 rounded-full object-cover ring-2 ring-gold-500" />}

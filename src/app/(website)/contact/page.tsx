@@ -47,7 +47,7 @@ export default async function ContactPage() {
           <div className="flex flex-wrap gap-3">
             {quick.map(({ Icon, label, href }) => (
               <a key={label} href={href} className="group inline-flex h-11 items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 text-sm font-semibold text-white backdrop-blur transition hover:-translate-y-0.5 hover:border-gold-400 hover:bg-white/20">
-                <Icon className="size-4 text-gold-400 transition-transform group-hover:scale-110" aria-hidden />
+                <Icon className="size-4 text-gold-400 gold-text transition-transform group-hover:scale-110" aria-hidden />
                 {label === "Phone" ? "Call us" : "Email us"}
               </a>
             ))}
@@ -63,7 +63,7 @@ export default async function ContactPage() {
               <div aria-hidden className="bg-lattice mask-fade-radial absolute inset-0 -z-10 opacity-70" />
               <Rosette className="pointer-events-none absolute -bottom-28 -right-28 -z-10 size-80 text-gold-500/25" />
 
-              <p className="inline-flex items-center gap-3 text-sm font-semibold tracking-wide text-gold-400">
+              <p className="inline-flex items-center gap-3 text-sm font-semibold tracking-wide text-gold-400 gold-text">
                 <span aria-hidden className="h-px w-8 bg-gold-500" />
                 Get in touch
               </p>
@@ -83,10 +83,10 @@ export default async function ContactPage() {
                           <Icon className="size-5" aria-hidden />
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block text-xs font-semibold uppercase tracking-wider text-gold-400">{label}</span>
+                          <span className="block text-xs font-semibold uppercase tracking-wider text-gold-400 gold-text">{label}</span>
                           <span className="mt-0.5 block break-words text-sm text-white/90">{value}</span>
                         </span>
-                        {href && <ArrowUpRight className="size-4 shrink-0 text-white/40 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold-400" aria-hidden />}
+                        {href && <ArrowUpRight className="size-4 shrink-0 text-white/40 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold-400 group-hover:gold-text" aria-hidden />}
                       </>
                     );
                     const card = "group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-gold-500/50 hover:bg-white/10";

@@ -182,7 +182,7 @@ export function AuthForm({ mode, code }: { mode: Mode; code?: string }) {
         <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(22rem_14rem_at_100%_0%,rgb(19_139_80/0.4),transparent_65%)]" />
         <div aria-hidden className="bg-lattice mask-fade-radial absolute inset-0 -z-10 opacity-70" />
         <Rosette className="pointer-events-none absolute -right-14 -top-14 -z-10 size-52 text-gold-500/30" />
-        <p className="inline-flex items-center gap-3 text-sm font-semibold tracking-wide text-gold-400">
+        <p className="inline-flex items-center gap-3 text-sm font-semibold tracking-wide text-gold-400 gold-text">
           <span aria-hidden className="h-px w-8 bg-gold-500" />
           {eyebrow}
         </p>

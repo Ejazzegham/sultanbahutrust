@@ -30,15 +30,15 @@ export function ArticleCard({ article, large }: { article: Article; large?: bool
         <div className="relative flex flex-col justify-center gap-4 p-7 sm:p-10">
           <div aria-hidden className="bg-lattice mask-fade-radial pointer-events-none absolute inset-0 -z-10 opacity-60" />
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-white/70">
-            <span className="rounded-full border border-gold-500/50 px-3 py-1 font-semibold text-gold-400">{category}</span>
+            <span className="rounded-full border border-gold-500/50 px-3 py-1 font-semibold text-gold-400 gold-text">{category}</span>
             <time dateTime={article.publishedAt} className="inline-flex items-center gap-1.5"><CalendarDays className="size-3.5" aria-hidden />{formatDate(article.publishedAt)}</time>
             <span className="inline-flex items-center gap-1.5"><Clock className="size-3.5" aria-hidden />{minutes} min read</span>
           </div>
           <h3 {...textDirection(article.title)} className="read-feature-title font-serif text-3xl font-semibold leading-tight sm:text-4xl">
-            <Link href={href} className="after:absolute after:inset-0 hover:text-gold-400"><RichText text={article.title} /></Link>
+            <Link href={href} className="after:absolute after:inset-0 hover:text-gold-400 hover:gold-text"><RichText text={article.title} /></Link>
           </h3>
           <p {...textDirection(article.excerpt)} className="read-feature-excerpt line-clamp-4 text-base leading-relaxed text-white/75"><RichText text={article.excerpt.replace(/\*\*/g, "")} /></p>
-          <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-gold-400">
+          <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-gold-400 gold-text">
             Read the story <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden />
           </span>
         </div>
@@ -65,7 +65,7 @@ export function ArticleCard({ article, large }: { article: Article; large?: bool
           Read more <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden />
         </span>
       </div>
-      <span aria-hidden className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-gold-500 to-gold-400 transition-transform duration-500 group-hover:scale-x-100" />
+      <span aria-hidden className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 gold-foil transition-transform duration-500 group-hover:scale-x-100" />
     </article>
   );
 }

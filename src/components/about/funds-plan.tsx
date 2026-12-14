@@ -66,7 +66,7 @@ export function FundsPlan({ slices }: { slices: Slice[] }) {
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
           <span className="text-xs text-white/60">{current ? current.label : "Funds split"}</span>
-          <span className="mt-1 text-4xl font-semibold tabular-nums text-gold-400">{current ? `${current.pct}%` : "3 ways"}</span>
+          <span className="mt-1 text-4xl font-semibold tabular-nums text-gold-400 gold-text">{current ? `${current.pct}%` : "3 ways"}</span>
         </div>
       </div>
 
@@ -88,7 +88,7 @@ export function FundsPlan({ slices }: { slices: Slice[] }) {
               <p className="text-lg font-semibold text-white">{a.label}</p>
               <p className="text-sm text-white/65">{a.text}</p>
             </div>
-            <p className="text-2xl font-semibold text-gold-400">
+            <p className="text-2xl font-semibold text-gold-400 gold-text">
               <CountUp value={a.pct} suffix="%" />
             </p>
           </motion.li>

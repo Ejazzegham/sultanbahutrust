@@ -26,7 +26,7 @@ export function GetInvolved() {
                 </span>
                 <h3 className={`mt-5 text-xl font-semibold ${primary ? "text-white" : "text-brand-900"}`}>{title}</h3>
                 <p className={`mt-2 flex-1 text-sm leading-relaxed ${primary ? "text-white/70" : "text-muted"}`}>{text}</p>
-                <span className={`mt-6 inline-flex items-center gap-2 text-sm font-semibold ${primary ? "text-gold-400" : "text-brand-800"}`}>
+                <span className={`mt-6 inline-flex items-center gap-2 text-sm font-semibold ${primary ? "text-gold-400 gold-text" : "text-brand-800"}`}>
                   {cta} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
                 </span>
               </Link>
