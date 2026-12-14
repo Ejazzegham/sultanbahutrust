@@ -73,3 +73,9 @@ Files: `src/components/volunteer/volunteer-ads.tsx`, `src/config/volunteer-ads.t
 
 ---
 
+
+## Footer, donation bar and gold update
+- Footer: scalloped curve band removed; logo box now the same rounded pill as the header.
+- Donation bar: 10 one-line sentences, each its own colour, jump in word by word and stay 3 s fully visible (new one every 4.5 s). `components/layout/donation-ticker.tsx`, styles under "Footer donation bar" in `globals.css`.
+- Gold: flat gold fills, text and line icons use the navbar Donate-button gold gradient site-wide (`gold-text`, `gold-text-deep`, `GoldDefs` in the root layout). Thin borders/rings and see-through tints stay flat.
+- Donate box: coin, rim, lid and sparkle turn dark on gold buttons so they stay visible.

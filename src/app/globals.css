@@ -266,6 +266,13 @@
   64% { transform: scale(1) rotate(45deg); opacity: 1; }
   80%, 100% { transform: scale(0) rotate(90deg); opacity: 0; }
 }
+/* On gold buttons the light-gold coin/trim would vanish into the button, so they go dark there */
+:is(.gold-foil, .bg-gold-400, .bg-gold-500) .donate-box .donate-coin-face { fill: #5c3f0d; stroke: #2a1a02; }
+:is(.gold-foil, .bg-gold-400, .bg-gold-500) .donate-box .donate-coin-ring { stroke: #f1c960; }
+:is(.gold-foil, .bg-gold-400, .bg-gold-500) .donate-box .donate-rim { stroke: #03281a; }
+:is(.gold-foil, .bg-gold-400, .bg-gold-500) .donate-box .donate-lid { fill: #7a5c22; }
+:is(.gold-foil, .bg-gold-400, .bg-gold-500) .donate-box .donate-spark { fill: #03281a; }
+
 @media (prefers-reduced-motion: reduce) {
   .donate-box .donate-coin, .donate-box .donate-body, .donate-box .donate-heart, .donate-box .donate-spark { animation: none !important; }
   .donate-box .donate-coin { opacity: 0; }

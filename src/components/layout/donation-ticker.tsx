@@ -2,9 +2,13 @@
 
 import { useEffect, useState, type CSSProperties } from "react";
 
-/** Five short, powerful lines for the footer donation bar. Each has its own colour and stays on one line. */
-const lines = [
-  { text: "Give Hope, Change a Life", color: "#f5d776" },
+/** Ten short, powerful lines for the footer donation bar. Each has its own colour and stays on one line. */
+type Line = { readonly text: string; readonly color: string };
+
+const HOPE: Line = { text: "Give Hope, Change a Life", color: "#f5d776" };
+
+const lines: readonly Line[] = [
+  HOPE,
   { text: "Clean Water Saves Lives", color: "#5eead4" },
   { text: "Feed a Hungry Child Today", color: "#ff9a85" },
   { text: "Educate a Child, Light a Future", color: "#8ecbff" },
@@ -14,7 +18,7 @@ const lines = [
   { text: "Every Gift Reaches Those in Need", color: "#c4b5fd" },
   { text: "Give Today, Heal Tomorrow", color: "#fff1d6" },
   { text: "Turn Your Love Into Action", color: "#ff7f9d" },
-] as const;
+];
 
 /** ~1.2 s jump-in + 3 s fully visible + 0.3 s exit. Keep in sync with the timings in globals.css (.dbar-*). */
 const INTERVAL_MS = 4500;
@@ -32,7 +36,7 @@ export function DonationTicker() {
     return () => clearInterval(id);
   }, []);
 
-  const { text, color } = lines[index];
+  const { text, color } = lines[index] ?? HOPE;
   const vars = { "--c": color, "--n": text.length } as CSSProperties;
 
   return (
