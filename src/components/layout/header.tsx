@@ -3,7 +3,7 @@
 import { DonateBox } from "@/components/common/donate-box";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   CalendarDays,
@@ -45,41 +45,69 @@ function isActive(pathname: string, item: NavItem) {
 }
 
 const linkBase =
-  "relative inline-flex h-[4.5rem] items-center gap-1 px-2.5 text-sm font-medium tracking-[0.01em] transition-colors 2xl:px-4 2xl:text-[0.95rem] after:absolute after:inset-x-2.5 after:bottom-0 after:h-0.5 after:origin-center after:rounded-t-full after:bg-gold-500 after:transition-transform after:duration-300 2xl:after:inset-x-4";
+  "nav-label relative z-10 inline-flex h-11 items-center gap-1 rounded-full px-3 transition-colors duration-300 2xl:px-[1.15rem]";
 
+/** Desktop links, with one gold pill that glides to the page you are on. */
 function DesktopNav({ pathname }: { pathname: string }) {
+  const ref = useRef<HTMLElement>(null);
+  const [pill, setPill] = useState<{ x: number; width: number } | null>(null);
+
+  useLayoutEffect(() => {
+    const nav = ref.current;
+    if (!nav) return;
+    const measure = () => {
+      const el = nav.querySelector<HTMLElement>("[data-active]");
+      // width is 0 while the desktop menu is hidden on smaller screens
+      setPill(el && el.offsetWidth ? { x: el.offsetLeft, width: el.offsetWidth } : null);
+    };
+    measure();
+    // also re-measures when the window changes size or the font arrives
+    const observer = new ResizeObserver(measure);
+    observer.observe(nav);
+    nav.querySelectorAll("a, button").forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [pathname]);
+
   return (
-    <nav aria-label="Main" className="hidden items-center xl:flex">
+    <nav ref={ref} aria-label="Main" className="relative hidden items-center xl:flex">
+      {pill && (
+        <span
+          aria-hidden
+          className="gold-foil absolute left-0 top-0 h-11 rounded-full transition-[transform,width] duration-500 ease-[cubic-bezier(.65,0,.25,1)]"
+          style={{ width: pill.width, transform: `translateX(${pill.x}px)` }}
+        />
+      )}
       {mainNav.map((item) => {
         const active = isActive(pathname, item);
-        const cls = cn(linkBase, active ? "text-gold-400 after:scale-x-100" : "text-white/80 after:scale-x-0 hover:text-white hover:after:scale-x-100");
+        // until the pill is measured, the active link paints its own gold background
+        const cls = cn(linkBase, active ? cn("text-brand-950", !pill && "gold-foil") : "text-white/85 hover:bg-white/[0.07] hover:text-gold-300");
         if (!item.children) {
           return (
-            <Link key={item.href} href={item.href} className={cls} aria-current={active ? "page" : undefined}>
+            <Link key={item.href} href={item.href} className={cls} data-active={active || undefined} aria-current={active ? "page" : undefined}>
               {item.label}
             </Link>
           );
         }
         return (
-          <DropdownMenu.Root key={item.href}>
-            <DropdownMenu.Trigger className={cn(cls, "cursor-pointer data-[state=open]:text-white data-[state=open]:after:scale-x-100")}>
+          <DropdownMenu.Root key={item.href} modal={false}>
+            <DropdownMenu.Trigger data-active={active || undefined} className={cn(cls, "cursor-pointer", !active && "data-[state=open]:bg-white/[0.07] data-[state=open]:text-gold-300")}>
               {item.label}
               <ChevronDown className="size-3.5 opacity-70" aria-hidden />
             </DropdownMenu.Trigger>
             <DropdownMenu.Portal>
               <DropdownMenu.Content
                 align="start"
-                sideOffset={1}
-                className="z-50 min-w-72 rounded-b-2xl border border-t-2 border-line border-t-gold-500 bg-white p-2 shadow-lift"
+                sideOffset={18}
+                className="capsule-panel z-50 min-w-72 rounded-3xl p-2.5 text-white"
               >
                 {item.children.map((c) => (
                   <DropdownMenu.Item key={c.href} asChild>
                     <Link
                       href={c.href}
-                      className="block cursor-pointer rounded-xl border-l-2 border-transparent px-3.5 py-3 text-sm outline-none transition-all data-[highlighted]:border-gold-500 data-[highlighted]:bg-brand-50 data-[highlighted]:pl-4"
+                      className="block cursor-pointer rounded-2xl px-4 py-2.5 text-sm outline-none transition-all data-[highlighted]:bg-white/[0.08] data-[highlighted]:pl-5 data-[highlighted]:text-gold-300"
                     >
-                      <span className="font-semibold">{c.label}</span>
-                      {c.description && <span className="mt-0.5 block text-xs text-muted">{c.description}</span>}
+                      <span className="font-medium">{c.label}</span>
+                      {c.description && <span className="mt-0.5 block text-xs text-white/60">{c.description}</span>}
                     </Link>
                   </DropdownMenu.Item>
                 ))}
@@ -153,20 +181,20 @@ function MobileNav({ pathname }: { pathname: string }) {
     setOpen(next);
   };
 
-  const rowBase = "flex min-h-[2.75rem] w-full items-center gap-3.5 rounded-lg px-3 text-left text-[0.95rem] font-medium transition-colors";
-  const rowTone = (on: boolean) => (on ? "bg-white/[0.08] text-gold-400" : "text-white/90 hover:bg-white/[0.05]");
+  const rowBase = "flex min-h-[2.75rem] w-full items-center gap-3.5 rounded-full px-4 text-left text-[0.95rem] font-medium transition-colors";
+  const rowTone = (on: boolean) => (on ? "bg-white/[0.08] text-gold-300" : "text-white/90 hover:bg-white/[0.05]");
 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Trigger asChild>
-        <Button variant="ghost" size="icon" aria-label="Open menu" className="border border-white/15 text-white hover:bg-white/10 xl:hidden">
+        <Button variant="ghost" size="icon" aria-label="Open menu" className="size-11 border border-gold-500/70 text-gold-300 hover:bg-white/10 xl:hidden">
           <Menu className="size-5" />
         </Button>
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-black/60" />
         <Dialog.Content
-          className="fixed z-50 flex justify-end overflow-hidden focus:outline-none"
+          className="fixed z-50 flex justify-end overflow-hidden p-2.5 focus:outline-none"
           style={screen}
           onClick={(e) => e.target === e.currentTarget && setOpen(false)}
         >
@@ -177,10 +205,10 @@ function MobileNav({ pathname }: { pathname: string }) {
             initial={reduce ? false : { x: "100%" }}
             animate={{ x: 0 }}
             transition={{ duration: 0.35, ease: drawerEase }}
-            className="flex h-full w-[86%] max-w-[20rem] flex-col bg-gradient-to-b from-[#06402a] to-brand-950 text-white shadow-[-20px_0_50px_-20px_rgb(0_0_0/0.7)]"
+            className="capsule-panel flex h-full w-[88%] max-w-[20rem] flex-col overflow-hidden rounded-[2rem] text-white"
           >
             <div className="flex shrink-0 items-center justify-between gap-3 border-b border-gold-500/30 px-4 py-3">
-              <div className="grid h-12 w-28 place-items-center rounded-xl bg-[#fbf7ea] [&_img]:h-10">
+              <div className="grid h-12 w-28 place-items-center rounded-full bg-[#fbf7ea] [&_img]:h-9">
                 <Logo />
               </div>
               <Dialog.Close aria-label="Close" className="grid size-10 shrink-0 place-items-center rounded-full border border-white/15 text-white transition-colors hover:bg-white/10">
@@ -198,7 +226,7 @@ function MobileNav({ pathname }: { pathname: string }) {
                     return (
                       <li key={item.href}>
                         <Dialog.Close asChild>
-                          <Link href={item.href} aria-current={active ? "page" : undefined} className={cn(rowBase, rowTone(active))}>
+                          <Link href={item.href} aria-current={active ? "page" : undefined} className={cn(rowBase, active ? "gold-foil text-brand-950 [&_svg]:text-brand-950" : rowTone(false))}>
                             {icon}
                             {item.label}
                           </Link>
@@ -291,25 +319,27 @@ export function Header() {
   }, []);
 
   return (
-    <header className={cn("sticky top-0 z-40 w-full border-b border-gold-500/35 bg-gradient-to-b from-[#06402a] to-[#04331f] transition-shadow duration-300", scrolled && "shadow-[0_12px_32px_-16px_rgb(0_0_0/0.65)]")}>
-      <Container className="flex h-[4.5rem] items-center justify-between gap-3">
-        <div className="grid h-[3.25rem] w-[7.5rem] shrink-0 place-items-center rounded-xl bg-[#fbf7ea] [&_img]:h-11">
-          <Logo priority />
-        </div>
-        <DesktopNav pathname={pathname} />
-        <div className="flex items-center gap-2">
-          <SearchDialog />
-          <Button asChild variant="gold" className="hidden gap-2 px-5 shadow-none sm:inline-flex">
-            <Link href="/donate">
-              <DonateBox /> Donate
-            </Link>
-          </Button>
-          <Button asChild variant="ghost" size="icon" className="hidden border border-white/15 text-white hover:bg-white/10 xl:inline-flex">
-            <Link href="/login" aria-label="Donor login">
-              <UserRound className="size-[1.1rem]" />
-            </Link>
-          </Button>
-          <MobileNav pathname={pathname} />
+    <header className={cn("sticky top-0 z-40 w-full py-2 transition-colors duration-300 lg:py-3", scrolled ? "bg-transparent" : "bg-brand-950")}>
+      <Container>
+        <div className={cn("capsule flex min-h-16 items-center justify-between gap-3 rounded-full px-2 transition-shadow duration-300 lg:min-h-[4.5rem] lg:px-2.5", scrolled && "shadow-[0_18px_40px_-14px_rgb(0_0_0/0.6)]")}>
+          <div className="grid h-12 w-[6.75rem] shrink-0 place-items-center rounded-full bg-[#fbf7ea] lg:h-[3.25rem] lg:w-[7.5rem] [&_img]:h-9 lg:[&_img]:h-10">
+            <Logo priority />
+          </div>
+          <DesktopNav pathname={pathname} />
+          <div className="flex items-center gap-2">
+            <SearchDialog />
+            <Button asChild variant="gold" className="hidden h-11 gap-2 px-5 shadow-none sm:inline-flex">
+              <Link href="/donate">
+                <DonateBox /> Donate
+              </Link>
+            </Button>
+            <Button asChild variant="ghost" size="icon" className="hidden size-11 border border-gold-500/70 text-gold-300 hover:bg-white/10 xl:inline-flex">
+              <Link href="/login" aria-label="Donor login">
+                <UserRound className="size-[1.1rem]" />
+              </Link>
+            </Button>
+            <MobileNav pathname={pathname} />
+          </div>
         </div>
       </Container>
     </header>

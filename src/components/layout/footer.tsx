@@ -92,6 +92,7 @@ export async function Footer() {
 
   return (
     <footer className="relative isolate overflow-hidden bg-brand-950 text-white">
+      <div aria-hidden className="gold-foil h-px w-full" />
       <div aria-hidden className="bg-lattice absolute inset-0 -z-10 opacity-20 md:opacity-40" />
       <div aria-hidden className="mihrab-edge h-[22px] border-t-2 border-gold-500" />
       <Container className="pt-10">

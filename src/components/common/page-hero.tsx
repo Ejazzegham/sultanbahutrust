@@ -2,7 +2,7 @@ import { textDirection } from "@/lib/script";
 import { Container } from "@/components/common/container";
 import { Breadcrumbs } from "@/components/common/breadcrumbs";
 import { HeroArt } from "@/components/common/hero-art";
-import { Rosette } from "@/components/common/rosette";
+import { Arches } from "@/components/common/arches";
 import { HeroNur } from "@/components/about/sky-scene";
 import { cn } from "@/lib/utils";
 import { RichText } from "@/components/common/rich-text";
@@ -36,14 +36,7 @@ function HeroBackdrop({ ornament }: { ornament: "rosette" | "nur" }) {
   return (
     <>
       <div aria-hidden className="hero-bg absolute inset-0 -z-10" />
-      <div aria-hidden className="bg-lattice mask-fade-radial absolute inset-0 -z-10 opacity-70" />
-      {ornament === "nur" ? (
-        <HeroNur />
-      ) : (
-        <div aria-hidden className="absolute -right-28 top-1/2 -z-10 size-[40rem] -translate-y-1/2 text-gold-500/20">
-          <Rosette className="size-full" />
-        </div>
-      )}
+      {ornament === "nur" ? <HeroNur /> : <Arches className="absolute bottom-0 right-0 -z-10 h-full w-full opacity-60 lg:w-[60%] lg:opacity-90" />}
       <div aria-hidden className="hero-sheen absolute inset-0 -z-10" />
       {dust.map((p, i) => (
         <span

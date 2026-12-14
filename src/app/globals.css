@@ -42,13 +42,14 @@
 }
 
 @theme {
-  --color-brand-950: #03281a;
+  --color-brand-950: #031a12;
   --color-brand-900: #054a2b;
   --color-brand-800: #075b35;
   --color-brand-700: #0b7343;
   --color-brand-600: #138b50;
   --color-brand-100: #dff0e5;
   --color-brand-50: #f5f9f6;
+  --color-gold-300: #f4e2a8;
   --color-gold-400: #e0c883;
   --color-gold-500: #c8a64b;
   --color-gold-600: #a8872f;
@@ -206,20 +207,12 @@
   select option::checkmark { order: 1; margin-inline-start: auto; }
 }
 
-.mihrab-edge { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='22'%3E%3Cpath d='M0 0q0 13 24 20Q48 13 48 0' fill='%2303281a' stroke='%23c8a64b' stroke-width='2.5'/%3E%3C/svg%3E") repeat-x top center; }
+.mihrab-edge { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='22'%3E%3Cpath d='M0 0q0 13 24 20Q48 13 48 0' fill='%23031a12' stroke='%23c8a64b' stroke-width='2.5'/%3E%3C/svg%3E") repeat-x top center; }
 
 /* ---------- Inner-page hero: one shared premium backdrop ---------- */
 .hero-bg {
-  background:
-    radial-gradient(40rem 22rem at 90% 4%, rgb(224 200 131 / 0.30), transparent 68%),
-    radial-gradient(36rem 24rem at 62% 125%, rgb(19 139 80 / 0.55), transparent 70%),
-    radial-gradient(26rem 18rem at -4% 100%, rgb(11 115 67 / 0.45), transparent 70%),
-    linear-gradient(118deg, #021a10 0%, #04301d 38%, #075b35 78%, #0a6a3f 100%);
-}
-/* soft vignette so the left (text) side stays deep and calm */
-.hero-bg::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(90deg, rgb(2 26 16 / 0.55) 0%, transparent 55%);
+  /* starts flat at the top so the banner and the navbar read as one surface */
+  background: linear-gradient(180deg, var(--color-brand-950) 0%, #0a3629 68%, #155541 100%);
 }
 /* a slow band of light that passes over the banner now and then */
 .hero-sheen { overflow: hidden; }
@@ -349,4 +342,32 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .stat-bob, .stat-ping, .stat-bar, .stat-card::after { animation: none !important; }
+}
+
+/* ---------- Gilded Capsule style ---------- */
+/* Website pages only (not the admin panel): classic serif headings. Urdu keeps Jameel Noori Nastaleeq. */
+.site {
+  --font-serif: "Jameel Noori Nastaleeq", "Cormorant Garamond", Georgia, serif;
+  font-variant-numeric: lining-nums;
+}
+
+@layer components {
+  .gold-foil { background-image: linear-gradient(120deg, #b8934a 0%, #f8ebbb 50%, #c9a45c 100%); }
+
+  /* green surface with a metallic gold rim */
+  .capsule, .capsule-panel {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(180deg, #0e4032, #06261c) padding-box,
+      linear-gradient(105deg, #7a5c22, #f8ebbb 22%, #8c6a2a 48%, #f4e2a8 76%, #7a5c22) border-box;
+  }
+  .capsule-panel { box-shadow: 0 24px 60px rgb(0 0 0 / 0.45); }
+
+  .nav-label {
+    font-family: "Jameel Noori Nastaleeq", "Tenor Sans", var(--font-sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
 }

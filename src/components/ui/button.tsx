@@ -13,7 +13,7 @@ export const buttonVariants = cva(
         outline: "border border-brand-800/25 bg-white text-brand-800 hover:bg-brand-50",
         ghost: "text-ink hover:bg-brand-50",
         onDark: "bg-white text-brand-800 hover:bg-brand-50",
-        gold: "bg-gold-500 text-brand-950 shadow-[0_8px_24px_-8px_rgb(200_166_75/0.7)] hover:bg-gold-400",
+        gold: "gold-foil text-brand-950 shadow-[0_8px_24px_-8px_rgb(200_166_75/0.7)] hover:brightness-110",
         glass: "border border-white/30 bg-white/5 text-white backdrop-blur hover:bg-white/15",
       },
       size: {

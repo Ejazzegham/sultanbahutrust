@@ -6,6 +6,7 @@ import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { ArrowRight, BadgeCheck, ChevronDown, MapPin, Network } from "lucide-react";
 import { Container } from "@/components/common/container";
 import { MediaImage } from "@/components/common/media-image";
+import { Arches } from "@/components/common/arches";
 import { Rosette } from "@/components/common/rosette";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
@@ -31,8 +32,8 @@ export function Hero({ eyebrow, heading, description, imageUrl }: HeroProps) {
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-brand-950 text-white">
       {/* Atmosphere */}
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(60rem_40rem_at_85%_10%,rgb(19_139_80/0.35),transparent_60%),radial-gradient(40rem_30rem_at_0%_100%,rgb(200_166_75/0.14),transparent_60%)]" />
-      <div aria-hidden className="bg-lattice mask-fade-radial absolute inset-0 -z-10" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,var(--color-brand-950)_0%,#0a3629_70%,#155541_100%)]" />
+      <Arches fit="meet" className="absolute bottom-0 left-[76%] -z-10 hidden h-full w-[72rem] -translate-x-1/2 lg:block" />
 
       <Container className="grid items-center gap-12 pb-36 pt-14 sm:pb-40 sm:pt-20 lg:min-h-[44rem] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-8 lg:pb-44">
         <motion.div variants={group} initial={state} animate="show" className="max-w-2xl">
@@ -41,11 +42,11 @@ export function Hero({ eyebrow, heading, description, imageUrl }: HeroProps) {
             {eyebrow}
           </motion.p>
 
-          <h1 id="hero-title" className="mt-5 text-[2.6rem] font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">
+          <h1 id="hero-title" className="mt-5 text-[3rem] font-medium leading-[1.02] sm:text-[4.5rem] lg:text-[5.5rem]">
             <motion.span variants={group} className="block">
               {words.map((w, i) => (
                 <span key={`${w}-${i}`} className="mr-[0.24em] inline-block overflow-hidden pb-[0.14em] align-bottom">
-                  <motion.span variants={word} className={i === words.length - 1 ? "text-gold-shine -mb-[0.12em] inline-block pb-[0.12em]" : "inline-block"}>
+                  <motion.span variants={word} className={i === words.length - 1 ? "text-gold-shine -mb-[0.12em] inline-block pb-[0.12em] pr-[0.08em] italic" : "inline-block"}>
                     {w}
                   </motion.span>
                 </span>
