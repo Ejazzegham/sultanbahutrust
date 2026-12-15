@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { Save } from "lucide-react";
 import { BranchesField, type LibraryImage } from "@/components/admin/branches-field";
 import { GalleryField, MediaField } from "@/components/admin/upload";
@@ -26,6 +26,31 @@ function Switch({ name, label, checked }: { name: string; label: string; checked
       </span>
       <span className="font-medium text-ink">{label}</span>
     </label>
+  );
+}
+
+
+/** A select with an extra "Other" choice. Choosing it shows a box to type a new value; the final value is sent as one field. */
+function SelectWithOther({ x, value }: { x: FieldDef; value?: string }) {
+  const options = x.options ?? [];
+  const isCustom = !!value && !options.includes(value);
+  const [choice, setChoice] = useState(isCustom ? "__other" : value || options[0] || "");
+  const [custom, setCustom] = useState(isCustom ? value! : "");
+  const other = choice === "__other";
+  return (
+    <>
+      <input type="hidden" name={x.name} value={other ? custom : choice} />
+      <select aria-label={x.label} value={choice} onChange={(e) => setChoice(e.target.value)} className={adminField}>
+        {options.map((o) => <option key={o} value={o}>{x.optionLabels?.[o] ?? o}</option>)}
+        <option value="__other">Other (write a new one)</option>
+      </select>
+      {other && (
+        <input
+          type="text" required maxLength={40} value={custom} onChange={(e) => setCustom(e.target.value)}
+          placeholder="Write the new cause, e.g. Orphan Care" aria-label={`New ${x.label.toLowerCase()}`} className={cn(adminField, "mt-2")}
+        />
+      )}
+    </>
   );
 }
 
@@ -56,7 +81,9 @@ export function Editor({ fields, initial, isNew, action, library = [] }: {
       <label key={x.name} className="block text-sm font-semibold text-brand-950">
         <span>{x.label.charAt(0).toUpperCase() + x.label.slice(1)}{x.required && <span className="text-rose-600" aria-hidden> *</span>}</span>
         <span className="mt-1.5 block">
-          {x.kind === "select" ? (
+          {x.kind === "select" && x.allowOther ? (
+            <SelectWithOther x={x} value={values[x.name]} />
+          ) : x.kind === "select" ? (
             <select {...common} className={adminField}>{x.options?.map((o) => <option key={o} value={o}>{x.optionLabels?.[o] ?? o}</option>)}</select>
           ) : long ? (
             <textarea {...common} rows={x.kind === "textarea" ? 4 : 6} className={adminArea} />

@@ -40,7 +40,7 @@ export async function listRelatedCauses(cause: Cause, limit = 3): Promise<Cause[
   return related((await causes()), cause, limit);
 }
 
-export async function listProjects(f: { q?: string; category?: CauseCategory; status?: ProjectStatus; featured?: boolean } = {}): Promise<Project[]> {
+export async function listProjects(f: { q?: string; category?: string; status?: ProjectStatus; featured?: boolean } = {}): Promise<Project[]> {
   return (await projects())
     .filter((p) => matches(f.q, p.title, p.location, p.description) && (!f.category || p.category === f.category) && (!f.status || p.status === f.status) && (!f.featured || p.featured))
     .sort((a, b) => Number(b.featured) - Number(a.featured));

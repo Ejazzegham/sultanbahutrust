@@ -119,7 +119,8 @@ export interface PageHeroOverride {
 
 export interface Project extends ProjectCard {
   pageHero?: PageHeroOverride;
-  category: CauseCategory;
+  /** One of the built-in causes, or a custom cause typed by the admin ("Other"). */
+  category: CauseCategory | (string & {});
   featured: boolean;
   longDescription: string[];
   objectives: string[];

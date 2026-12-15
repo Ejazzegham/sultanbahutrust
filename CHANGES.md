@@ -83,3 +83,9 @@ Files: `src/components/volunteer/volunteer-ads.tsx`, `src/config/volunteer-ads.t
 ## Clickable author names
 - Library cards (and news articles): an author name is a link that opens in a new tab. "Bahu Technology" links to https://bahutechnology.vercel.app automatically.
 - Admin → Library: new optional "Author website link" field gives any other author their own link.
+
+## Projects page: Editorial Showcase + custom causes
+- `/projects` restyled to the Editorial Showcase layout (hero with stats, featured card below the hero, cause chips, new project cards, closing Donate/Volunteer band).
+- Featured projects: one is shown as a card; two or more rotate automatically every 5 seconds (pause on hover/focus, arrows and dots, no auto-rotation with reduced-motion).
+- Admin > Projects: the "Cause" field has an extra "Other (write a new one)" option. A typed cause is saved as written and appears as its own filter chip on /projects.
+- New dependency: @fontsource-variable/playfair-display (headings in the new layout).

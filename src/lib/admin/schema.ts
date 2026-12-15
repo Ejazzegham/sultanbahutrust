@@ -2,10 +2,11 @@ import { allowedImage } from "../media/rules.ts";
 import { librarySections } from "../../config/library.ts";
 export type Kind = "text" | "textarea" | "lines" | "number" | "select" | "check" | "date" | "milestones" | "updates" | "branches" | "blocks" | "url" | "image" | "pdf" | "gallery";
 /** `size` is the exact picture size to upload, "width × height px". It is shown beside the upload button. */
-export interface FieldDef { name: string; label: string; kind: Kind; required?: boolean; options?: string[]; optionLabels?: Record<string, string>; hint?: string; size?: string }
+export interface FieldDef { name: string; label: string; kind: Kind; required?: boolean; options?: string[]; optionLabels?: Record<string, string>; /** select only: adds an "Other" choice that lets the admin type a new value */ allowOther?: boolean; hint?: string; size?: string }
 
 const f = (name: string, label: string, kind: Kind = "text", extra: Partial<FieldDef> = {}): FieldDef => ({ name, label, kind, ...extra });
 const categories = ["education", "healthcare", "food", "water", "emergency", "community"];
+const categoryLabels: Record<string, string> = { education: "Education & Empowerment", healthcare: "Healthcare Support", food: "Food & Nutrition", water: "Clean Water", emergency: "Emergency Relief", community: "Community Development" };
 const cover = (size: string, hint?: string) => f("imageUrl", "Cover image", "image", { size, hint });
 const alt = f("imageAlt", "Image description");
 const gallery = f("gallery", "Gallery", "gallery", { size: "1200 × 900 px" });
@@ -21,7 +22,7 @@ export const types: Record<string, { label: string; collection: string; docId?: 
       f("pageHero.description", "Lines under the heading", "textarea", { hint: "Two or three short lines. Blank uses the short description." }),
       f("pageHero.imageUrl", "Image on the right", "image", { size: "1200 × 900 px", hint: "A PNG or WebP with a transparent background looks best. Blank uses the standard Projects picture." }),
       gallery, f("location", "Location"), f("description", "Short description", "textarea"),
-      f("category", "Category", "select", { options: categories }),
+      f("category", "Cause", "select", { options: categories, allowOther: true, optionLabels: categoryLabels, hint: "Pick a cause, or choose Other and type a new one if it is not in the list." }),
       f("status", "Status", "select", { options: ["upcoming", "in-progress", "completed", "on-hold"] }),
       f("target", "Funding target", "number"), f("longDescription", "Full description", "lines", { hint: "One paragraph per line" }),
       f("objectives", "Objectives", "lines", { hint: "One per line" }), f("beneficiaries", "Beneficiaries", "textarea"),
@@ -126,7 +127,16 @@ export function fromInput(field: FieldDef, raw: string): unknown {
       if (s && (!/^\d{4}-\d{2}-\d{2}$/.test(s) || Number.isNaN(Date.parse(s)))) bad("use YYYY-MM-DD");
       return s;
     }
-    case "select": return !field.options || field.options.includes(s) ? s : bad("choose an option");
+    case "select": {
+      if (field.allowOther) {
+        if (!s) return field.options?.[0] ?? "";
+        if (s.length > 40) bad("the new name is too long (40 letters at most)");
+        if (/[<>]/.test(s)) bad("the new name cannot contain < or >");
+        const known = field.options?.find((o) => o === s || field.optionLabels?.[o]?.toLowerCase() === s.toLowerCase());
+        return known ?? s.replace(/\s+/g, " ");
+      }
+      return !field.options || field.options.includes(s) ? s : bad("choose an option");
+    }
     case "lines": return rows;
     case "image": return !s || allowedImage(s) ? s : bad("upload an image, or use a link from your media library");
     case "gallery": return rows.map((r) => {
