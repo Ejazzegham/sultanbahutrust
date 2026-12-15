@@ -5,14 +5,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
-  Activity, Archive, ChevronRight, FileText, Gift, FolderKanban, Globe, HandCoins, HandHeart, HeartHandshake, History, Images, LayoutDashboard, Library,
+  Activity, Archive, BookMarked, ChevronRight, FileText, Gift, FolderKanban, Globe, HandCoins, HandHeart, HeartHandshake, History, Images, LayoutDashboard, Library,
   LogOut, Mail, Megaphone, Menu, Newspaper, Quote, ScrollText, Settings, ShieldCheck, Users, X, type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const icons: Record<string, LucideIcon> = {
   overview: LayoutDashboard, projects: FolderKanban, causes: HeartHandshake, ads: Megaphone, appeals: Gift, news: Newspaper, reports: FileText,
-  library: Library, testimonials: Quote, privacy: ShieldCheck, terms: ScrollText, settings: Settings, donations: HandCoins, users: Users, volunteers: HandHeart,
+  library: Library, libraryAds: BookMarked, testimonials: Quote, privacy: ShieldCheck, terms: ScrollText, settings: Settings, donations: HandCoins, users: Users, volunteers: HandHeart,
   messages: Mail, media: Images, logs: History, archive: Archive, activity: Activity,
 };
 

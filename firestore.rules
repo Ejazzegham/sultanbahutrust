@@ -29,6 +29,7 @@ service cloud.firestore {
     match /projects/{id}      { allow read: if isPublic() || isAdmin(); }
     match /projectUpdates/{id}{ allow read: if isPublic() || isAdmin(); }
     match /sidebarAds/{id}    { allow read: if isPublic() || isAdmin(); }
+    match /libraryAds/{id}    { allow read: if isPublic() || isAdmin(); }
     match /news/{id}          { allow read: if isAdmin() || (isPublic() && resource.data.publishedAt <= request.time); }
     match /annualReports/{id} { allow read: if isAdmin(); }
     match /testimonials/{id}  { allow read: if isPublic() || isAdmin(); }

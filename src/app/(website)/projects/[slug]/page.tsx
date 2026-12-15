@@ -17,6 +17,8 @@ import { formatDate } from "@/lib/utils";
 import { projectHeroLines } from "@/config/page-heroes";
 import { pageMetadata } from "@/lib/seo";
 import { getProject, listRelatedProjects } from "@/services/content";
+import { listLibraryAds } from "@/services/library-ads";
+import { LibraryAdsRail } from "@/components/library/library-ads-rail";
 import type { ProjectStatus } from "@/types/content";
 import { RichText } from "@/components/common/rich-text";
 
@@ -39,7 +41,7 @@ export default async function ProjectDetailPage({ params }: Props) {
   const { slug } = await params;
   const project = await getProject(slug);
   if (!project) notFound();
-  const related = await listRelatedProjects(project);
+  const [related, libraryAds] = await Promise.all([listRelatedProjects(project), listLibraryAds()]);
   const meta = statusMeta[project.status];
 
   const card = "rounded-3xl border border-line bg-white p-6 shadow-card sm:p-8";
@@ -73,7 +75,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         </div>
       )}
       <Container className="py-10 sm:py-14">
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-12">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-12">
           <div className="min-w-0 space-y-8">
             <div className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-gold-500/40 shadow-lift">
               <MediaImage src={project.imageUrl} alt={project.title} sizes="(min-width:1024px) 60vw, 100vw" priority />
@@ -162,9 +164,11 @@ export default async function ProjectDetailPage({ params }: Props) {
             </section>
           </div>
 
-          <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start" aria-label="Fundraising">
+          {/* 400 px column. The donation box and share buttons sit at the top; the rest of the column's length is filled with library promo banners. */}
+          <aside className="flex min-w-0 flex-col gap-6" aria-label="Fundraising and library">
             <FundingPanel raised={project.raised} target={project.target} title={project.title} donateHref={`/donate?project=${project.slug}`} donateDisabledReason={donateNote[project.status]} />
             <ShareButtons path={`/projects/${project.slug}`} title={project.title} />
+            <LibraryAdsRail ads={libraryAds} />
           </aside>
         </div>
 

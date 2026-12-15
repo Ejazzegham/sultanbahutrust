@@ -1,7 +1,7 @@
 import "server-only";
 import { db } from "@/lib/firebase/admin";
 import { types, type FieldDef } from "@/lib/admin/schema";
-import { adIssue, type AdIssue } from "@/lib/ads";
+import { adIssue, libraryAdIssue, type AdIssue, type LibraryAdIssue } from "@/lib/ads";
 import { millis } from "@/services/firestore";
 
 /** Fields for a type, with the project choices filled in for ads. */
@@ -50,4 +50,10 @@ export async function adReport(ads: Record<string, any>[]): Promise<{ sidebarEna
     }),
   );
   return { sidebarEnabled, issues };
+}
+
+/** For the admin Library ads list: for each ad, why it is hidden (null = showing). */
+export function libraryAdReport(ads: Record<string, any>[]): Map<string, LibraryAdIssue | null> {
+  const now = Date.now();
+  return new Map(ads.map((d) => [d.id as string, libraryAdIssue({ published: d.published === true, hasImage: !!d.imageUrl, hasLink: !!d.linkUrl, startAt: millis(d.startAt), endAt: millis(d.endAt), now })] as const));
 }

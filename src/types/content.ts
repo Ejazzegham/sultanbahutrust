@@ -172,3 +172,22 @@ export interface AnnualReport {
   pdfUrl: string;
   coverUrl?: string;
 }
+
+/** A promo banner for something in the library (app, software, book, link). Shown on project pages and the home page. */
+export interface LibraryAd {
+  id: string;
+  title: string;
+  description: string;
+  imageUrl?: string;
+  imageAlt?: string;
+  /** Where the banner opens. Always an https:// link. */
+  href: string;
+  /** Library section label, for example "Desktop Software". */
+  sectionLabel: string;
+  /** Button text: the admin's own, or Read / Open / Download / Visit by section. */
+  actionLabel: string;
+  /** True when the picture already carries its own text, so no title or button is drawn on top. */
+  plain: boolean;
+  /** Added in the last 14 days. */
+  isNew: boolean;
+}

@@ -11,10 +11,12 @@ import { Newsletter } from "@/components/home/newsletter";
 import { ProjectAdsCarousel, ProjectAdsSidebar } from "@/components/home/project-ads-sidebar";
 import { Container } from "@/components/common/container";
 import { getHome } from "@/services/home";
+import { listLibraryAds } from "@/services/library-ads";
+import { LibraryPromoSlider } from "@/components/home/library-promo-slider";
 import { cn } from "@/lib/utils";
 
 export default async function HomePage() {
-  const { ads, causes, projects, stats, testimonials, hero, video } = await getHome();
+  const [{ ads, causes, projects, stats, testimonials, hero, video }, libraryAds] = await Promise.all([getHome(), listLibraryAds()]);
   const hasSidebar = ads.length > 0;
 
   return (
@@ -44,10 +46,13 @@ export default async function HomePage() {
         </Container>
       </div>
 
-      {/* 4 · Kalam-e-Bahu, full width */}
+      {/* 4 · Library promo slider (ads added in Admin > Library ads) */}
+      <LibraryPromoSlider ads={libraryAds} />
+
+      {/* 5 · Kalam-e-Bahu, full width */}
       <KalamEBahu video={video} />
 
-      {/* 5 · Newsletter, then the footer */}
+      {/* 6 · Newsletter, then the footer */}
       <Newsletter />
     </>
   );

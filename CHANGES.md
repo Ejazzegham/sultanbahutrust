@@ -1,3 +1,15 @@
+# Update: Library ads (project page sidebar + home page slider)
+
+- **Admin > Library ads (new):** add promo banners for anything in the Library: apps, desktop software, books, links. Fields: title, banner image (**400 x 660 px**), what it is (Library section), short line, link, optional button text, display order, Show from / Show until dates, Published. Tick "The picture has its own text" to show the picture only. These are separate from donation ads (Sidebar ads) and from projects. Each card in the list says if it is showing, or why not.
+- **Project pages:** the right column is now 400 px wide. Under the donation box and share buttons, the free length of the column is filled with library banners, each 400 x 660 px, as many as fit. When there are more ads than fit, the next set jumps in every 10 seconds (same effect as the home page), pauses on hover, and has arrows. On phones and tablets the banners are a swipeable row. The donation box no longer follows the scroll on computers (it would sit on top of the ads).
+- **Home page:** new section "Discover from the Library" between the main content and Kalam-e-Bahu: a 3D horizontal slider. Each time a new promo takes the centre it swings in, a gold ring spreads from it, a band of light sweeps across it, sparks burst out and a glow blooms behind it. Cards fan out from one stack when the section first scrolls into view. Auto-advances every 6 seconds; swipe, arrows, dots and keyboard also work. Banners added in the last 14 days get a "New" label.
+- Nothing shows on either page until at least one Library ad is published.
+
+Files: `src/lib/admin/schema.ts`, `src/lib/ads.ts`, `src/services/library-ads.ts` (new), `src/services/admin.ts`, `src/types/content.ts`, `src/components/library/library-ad-card.tsx` (new), `src/components/library/library-ads-rail.tsx` (new), `src/components/home/library-promo-slider.tsx` (new), `src/app/(website)/projects/[slug]/page.tsx`, `src/app/(website)/page.tsx`, `src/app/admin/layout.tsx`, `src/app/admin/content/actions.ts`, `src/app/admin/content/[type]/page.tsx`, `src/components/admin/shell.tsx`, `firestore.rules`.
+**Deploy:** publish the updated `firestore.rules` (adds the `libraryAds` collection).
+
+---
+
 # Update: Library in the admin, shorter Urdu banners
 
 - **Admin:** "Library" is now in the menu (it was left out), with an "Add to library" button on Overview. Sections show their real names.

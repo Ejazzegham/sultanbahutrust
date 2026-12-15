@@ -36,3 +36,26 @@ export const adIssueText: Record<AdIssue, string> = {
   "not-started": "its Show from date is in the future",
   expired: "its Show until date has passed",
 };
+
+/**
+ * Library promo ads use the same kind of rule, but they do not depend on a project or on the project sidebar switch.
+ * The project pages, the home page slider and the admin Library ads list all use it.
+ */
+export type LibraryAdIssue = "not-published" | "no-image" | "no-link" | "not-started" | "expired";
+
+export function libraryAdIssue(c: { published: boolean; hasImage: boolean; hasLink: boolean; startAt?: number; endAt?: number; now: number }): LibraryAdIssue | null {
+  if (!c.published) return "not-published";
+  if (!c.hasImage) return "no-image";
+  if (!c.hasLink) return "no-link";
+  if (set(c.startAt) && c.startAt > c.now) return "not-started";
+  if (set(c.endAt) && c.endAt < c.now) return "expired";
+  return null;
+}
+
+export const libraryAdIssueText: Record<LibraryAdIssue, string> = {
+  "not-published": "it is not marked Published",
+  "no-image": "it has no banner image",
+  "no-link": "it has no link",
+  "not-started": "its Show from date is in the future",
+  expired: "its Show until date has passed",
+};

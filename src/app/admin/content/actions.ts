@@ -28,7 +28,7 @@ export async function save(type: string, id: string | null, state: FormState, fo
   try {
     for (const field of await fieldsFor(type)) {
       let value = fromInput(field, values[field.name] ?? "");
-      if (type === "ads" && field.kind === "date") value = value ? new Date(`${value}T${field.name === "endAt" ? "23:59:59" : "00:00:00"}Z`) : null;
+      if ((type === "ads" || type === "libraryAds") && field.kind === "date") value = value ? new Date(`${value}T${field.name === "endAt" ? "23:59:59" : "00:00:00"}Z`) : null;
       // Stored as a timestamp so scheduling and security rules can compare it.
       if (type === "news" && field.name === "publishedAt") value = value ? new Date(`${value}T00:00:00Z`) : new Date();
       const [key, sub] = field.name.split(".") as [string, string?];
