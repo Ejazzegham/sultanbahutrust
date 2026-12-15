@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/plus-jakarta-sans";
-import "@fontsource-variable/playfair-display";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
 import { GoldDefs } from "@/components/common/gold-defs";

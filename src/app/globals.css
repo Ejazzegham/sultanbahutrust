@@ -431,6 +431,6 @@ svg[stroke="currentColor"]:is(.text-gold-300, .text-gold-400, .text-gold-500),
 svg[stroke="currentColor"].text-gold-600 { stroke: url(#gold-stroke-deep); }
 
 /* Projects page · Editorial Showcase */
-.ed-serif { font-family: "Playfair Display Variable", var(--font-serif); font-weight: 600; letter-spacing: -0.01em; }
+.ed-serif { font-family: var(--font-serif); font-weight: 600; }
 @keyframes slide-timer { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .slide-timer { transform-origin: left; animation: slide-timer 5s linear forwards; }

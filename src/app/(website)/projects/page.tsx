@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FolderOpen, LayoutGrid, List } from "lucide-react";
 import { Container } from "@/components/common/container";
+import { PageHero } from "@/components/common/page-hero";
 import { EmptyState } from "@/components/common/empty-state";
 import { FilterForm } from "@/components/common/filter-form";
 import { statusMeta } from "@/components/home/project-card";
@@ -75,31 +76,20 @@ export default async function ProjectsPage({ searchParams }: { searchParams: SP 
 
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-brand-950 bg-[radial-gradient(800px_380px_at_88%_0%,rgba(200,166,75,.3),transparent_70%)] pb-14 pt-12 text-white sm:pb-16 sm:pt-14">
-        <svg aria-hidden viewBox="0 0 400 400" className="pointer-events-none absolute -right-10 -top-5 -z-10 w-[520px] max-w-none opacity-[.14]" fill="none" stroke="#e0c883" strokeWidth="1.2">
-          <path d="M40 400V180a160 160 0 0 1 320 0v220M90 400V190a110 110 0 0 1 220 0v210M140 400V200a60 60 0 0 1 120 0v200M200 10v26M188 22h24" />
-        </svg>
-        <Container className="flex flex-wrap items-end justify-between gap-10">
-          <div className="max-w-[41rem] flex-1 basis-[32rem]">
-            <p className="flex items-center gap-3 text-[13px] font-bold uppercase tracking-[.2em] text-gold-400">
-              <span aria-hidden className="h-px w-9 bg-gold-400" />{pageHeroes.projects.eyebrow}
-            </p>
-            <h1 className="ed-serif mt-4 text-4xl leading-[1.08] text-white sm:text-5xl lg:text-[3.6rem]">{pageHeroes.projects.title}</h1>
-            <p className="mt-4 text-base leading-relaxed text-[#c9dccf] sm:text-[17px]">{pageHeroes.projects.description}</p>
-          </div>
-          <dl className="grid w-full grid-cols-3 divide-x divide-gold-400/30 rounded-2xl border border-gold-400/35 bg-white/[.04] sm:w-auto">
-            {stats.map((s) => (
-              <div key={s.label} className="flex flex-col-reverse px-4 py-4 sm:px-7 sm:py-[18px]">
-                <dt className="mt-0.5 text-[11px] uppercase tracking-[.08em] text-[#c9dccf] sm:text-xs">{s.label}</dt>
-                <dd className="ed-serif text-2xl text-gold-300 sm:text-[2.1rem]">{s.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </Container>
-      </section>
+      <PageHero art="/images/hero/projects.webp" {...pageHeroes.projects} crumbs={[{ label: "Projects" }]} />
+      <Container className="pt-8 sm:pt-10">
+        <dl className="admin-hero grid divide-y divide-white/15 overflow-hidden rounded-3xl text-white shadow-lift sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          {stats.map((s) => (
+            <div key={s.label} className="flex flex-col-reverse items-center p-5 text-center">
+              <dt className="text-sm text-white/75">{s.label}</dt>
+              <dd className="font-serif text-3xl font-semibold text-gold-400 gold-text">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </Container>
 
       {featured.length > 0 && (
-        <Container className="mt-8 sm:mt-10">
+        <Container className="mt-6 sm:mt-8">
           <FeaturedShowcase slides={featured} />
         </Container>
       )}

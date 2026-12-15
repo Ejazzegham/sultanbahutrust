@@ -88,4 +88,4 @@ Files: `src/components/volunteer/volunteer-ads.tsx`, `src/config/volunteer-ads.t
 - `/projects` restyled to the Editorial Showcase layout (hero with stats, featured card below the hero, cause chips, new project cards, closing Donate/Volunteer band).
 - Featured projects: one is shown as a card; two or more rotate automatically every 5 seconds (pause on hover/focus, arrows and dots, no auto-rotation with reduced-motion).
 - Admin > Projects: the "Cause" field has an extra "Other (write a new one)" option. A typed cause is saved as written and appears as its own filter chip on /projects.
-- New dependency: @fontsource-variable/playfair-display (headings in the new layout).
+- Uses the site's own fonts and the shared page hero (same size, Projects image).
