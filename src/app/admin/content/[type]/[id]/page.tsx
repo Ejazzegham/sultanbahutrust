@@ -3,6 +3,7 @@ import { Pencil, Plus, Settings, Trash2 } from "lucide-react";
 import { Editor } from "@/components/admin/editor";
 import { PageHeader, Panel } from "@/components/admin/kit";
 import { Button } from "@/components/ui/button";
+import { shajraDefaults } from "@/config/shajra";
 import { toInput, types } from "@/lib/admin/schema";
 import { requireAdmin } from "@/lib/auth/session";
 import { db } from "@/lib/firebase/admin";
@@ -17,12 +18,13 @@ export default async function Page({ params }: { params: Promise<{ type: string;
   const isSettings = !!fixed;
   const isNew = id === "new" && !isSettings;
   const snap = isNew ? null : await db().collection(types[type]!.collection).doc(fixed ?? id).get();
-  const data = snap?.data() ?? {};
+  const data = snap?.data() ?? (type === "shajra" ? { title: shajraDefaults.title, couplets: shajraDefaults.couplets.map(([a, b]) => ({ a, b })) } : {});
   if (!isNew && !isSettings && (!snap?.exists || data.deleted)) notFound();
 
   const fields = await fieldsFor(type);
   const library = type === "projects" ? await mediaLibrary() : [];
   const initial = Object.fromEntries(fields.map((x) => [x.name, toInput(x, data)]));
+  if (type === "shajra" && data.published === undefined) Object.assign(initial, { published: "on" });
   if (type === "settings" && data.sidebarEnabled === undefined) Object.assign(initial, { sidebarEnabled: "on" });
   const label = types[type]!.label;
   return (

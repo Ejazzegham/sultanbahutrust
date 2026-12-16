@@ -1,6 +1,6 @@
 import { allowedImage } from "../media/rules.ts";
 import { librarySections } from "../../config/library.ts";
-export type Kind = "text" | "textarea" | "lines" | "number" | "select" | "check" | "date" | "milestones" | "updates" | "branches" | "blocks" | "url" | "image" | "pdf" | "gallery";
+export type Kind = "text" | "textarea" | "lines" | "number" | "select" | "check" | "date" | "milestones" | "updates" | "branches" | "blocks" | "url" | "image" | "pdf" | "gallery" | "couplets";
 /** `size` is the exact picture size to upload, "width × height px". It is shown beside the upload button. */
 export interface FieldDef { name: string; label: string; kind: Kind; required?: boolean; options?: string[]; optionLabels?: Record<string, string>; /** select only: adds an "Other" choice that lets the admin type a new value */ allowOther?: boolean; hint?: string; size?: string }
 
@@ -87,6 +87,14 @@ export const types: Record<string, { label: string; collection: string; docId?: 
       f("linkUrl", "Read, download or website link", "url"), f("playUrl", "Google Play link", "url"), f("appStoreUrl", "App Store link", "url"),
       f("order", "Display order", "number", { hint: "Smaller numbers come first." }), publish],
   },
+  shajra: {
+    label: "Shajra Mubarakah", collection: "siteSettings", docId: "shajra",
+    fields: [f("title", "Heading", "text", { required: true, hint: "Shown inside the golden arch at the top of the page." }),
+      f("couplets", "Couplets", "couplets", { required: true, hint: "One couplet per line: first line | second line. The second line is shown in gold. The durood phrase (صلی اللہ علیہ وآلہ وسلم) is made smaller automatically, so just type it." }),
+      f("pdfUrl", "Downloadable PDF", "pdf", { hint: "After changing the words, open the page, press Save as PDF, then upload that file here so the Download PDF button gives visitors the new version. With nothing uploaded the button offers the original PDF only while the words are unchanged; otherwise it offers Save as PDF." }),
+      f("coverUrl", "Cover in the Library", "image", { size: "600 × 800 px", hint: "Optional. Blank shows a golden cover with the heading." }),
+      publish],
+  },
   testimonials: {
     label: "Testimonials", collection: "testimonials",
     fields: [f("name", "Name", "text", { required: true }), f("role", "Role"), f("imageUrl", "Photograph", "image", { size: "400 × 400 px", hint: "Square. Shown as a small round photo." }), f("quote", "Quote", "textarea", { required: true }),
@@ -119,6 +127,7 @@ export function toInput(field: FieldDef, data: Record<string, any>): string {
   if (field.kind === "branches") return (v as any[]).map((b) => [b.name, b.address, b.city, b.phone ?? "", b.hours ?? "", b.imageUrl ?? "", b.lat != null && b.lng != null ? `${b.lat}, ${b.lng}` : "", b.details ?? ""].join(" | ").replace(/( \| )+$/, "")).join("\n");
   if (field.kind === "updates") return (v as any[]).map((u) => [u.date, u.title, u.body].join(" | ")).join("\n");
   if (field.kind === "blocks") return (v as any[]).map((b) => (b.type === "heading" ? "## " : b.type === "quote" ? "> " : "") + b.text).join("\n");
+  if (field.kind === "couplets") return (v as any[]).map((c) => [c.a, c.b].join(" | ")).join("\n");
   if (field.kind === "gallery") return (v as any[]).map((g) => `${g.url} | ${g.alt}`).join("\n");
   return String(v);
 }
@@ -162,6 +171,13 @@ export function fromInput(field: FieldDef, raw: string): unknown {
     case "url": return !s || /^https:\/\/\S+$/.test(s) ? s : bad("enter a link starting with https://");
     case "blocks": return rows.map((r) =>
       r.startsWith("## ") ? { type: "heading", text: r.slice(3) } : r.startsWith("> ") ? { type: "quote", text: r.slice(2) } : { type: "paragraph", text: r });
+    case "couplets": return rows.slice(0, 200).map((r) => {
+      const [a = "", ...b] = r.split("|").map((x) => x.trim());
+      const second = b.join(" ").trim();
+      if (!a || !second) bad("each line needs two parts: first line | second line");
+      if (/[<>]/.test(r)) bad("cannot contain < or >");
+      return { a, b: second };
+    });
     case "milestones": return rows.map((r) => {
       const [title = "", date = "", done = ""] = r.split("|").map((x) => x.trim());
       return { title, date, done: done.toLowerCase() === "done" };

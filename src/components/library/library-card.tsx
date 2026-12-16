@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BookOpen, Download, ExternalLink, Link2, Monitor, Play, Smartphone } from "lucide-react";
 import { AuthorName } from "@/components/common/author-name";
 import { RichText } from "@/components/common/rich-text";
@@ -7,12 +8,13 @@ import { cn } from "@/lib/utils";
 
 const icons: Partial<Record<string, typeof Monitor>> = { "mobile-apps": Smartphone, "desktop-software": Monitor, "other-links": Link2 };
 
-function Action({ href, label, icon: Icon, primary }: { href: string; label: string; icon: typeof BookOpen; primary?: boolean }) {
+function Action({ href, label, icon: Icon, primary, internal }: { href: string; label: string; icon: typeof BookOpen; primary?: boolean; internal?: boolean }) {
+  const Tag = internal ? Link : "a";
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={cn("inline-flex h-10 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-colors",
+    <Tag href={href} {...(internal ? {} : { target: "_blank", rel: "noopener noreferrer" })} className={cn("inline-flex h-10 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-colors",
       primary ? "bg-(--tone) text-white hover:bg-(--deep)" : "border border-(--tone)/40 text-(--deep) hover:bg-(--tint)")}>
       <Icon className="size-4" aria-hidden /> {label}
-    </a>
+    </Tag>
   );
 }
 
@@ -20,7 +22,7 @@ export function LibraryCard({ item, action }: { item: LibraryItem; action: strin
   const Icon = icons[item.section];
   const links = [
     item.pdfUrl && { href: item.pdfUrl, label: "PDF", icon: Download },
-    item.linkUrl && { href: item.linkUrl, label: action, icon: Icon ? ExternalLink : BookOpen },
+    item.linkUrl && { href: item.linkUrl, label: action, icon: Icon ? ExternalLink : BookOpen, internal: item.internal },
     item.playUrl && { href: item.playUrl, label: "Google Play", icon: Play },
     item.appStoreUrl && { href: item.appStoreUrl, label: "App Store", icon: Smartphone },
   ].filter((x) => !!x);

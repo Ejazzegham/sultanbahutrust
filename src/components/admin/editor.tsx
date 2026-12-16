@@ -76,7 +76,7 @@ export function Editor({ fields, initial, isNew, action, library = [] }: {
     if (x.kind === "image" || x.kind === "pdf") return <MediaField key={x.name} name={x.name} label={x.label} initial={values[x.name]} pdf={x.kind === "pdf"} hint={x.hint} size={x.size} />;
     if (x.kind === "gallery") return <GalleryField key={x.name} name={x.name} label={x.label} initial={values[x.name]} size={x.size} />;
     if (x.kind === "branches") return <BranchesField key={x.name} name={x.name} label={x.label} initial={values[x.name]} library={library} />;
-    const long = ["textarea", "lines", "milestones", "updates", "blocks"].includes(x.kind);
+    const long = ["textarea", "lines", "milestones", "updates", "blocks", "couplets"].includes(x.kind);
     return (
       <label key={x.name} className="block text-sm font-semibold text-brand-950">
         <span>{x.label.charAt(0).toUpperCase() + x.label.slice(1)}{x.required && <span className="text-rose-600" aria-hidden> *</span>}</span>
@@ -86,7 +86,7 @@ export function Editor({ fields, initial, isNew, action, library = [] }: {
           ) : x.kind === "select" ? (
             <select {...common} className={adminField}>{x.options?.map((o) => <option key={o} value={o}>{x.optionLabels?.[o] ?? o}</option>)}</select>
           ) : long ? (
-            <textarea {...common} rows={x.kind === "textarea" ? 4 : 6} className={adminArea} />
+            <textarea {...common} rows={x.kind === "textarea" ? 4 : x.kind === "couplets" ? 16 : 6} dir={x.kind === "couplets" ? "auto" : undefined} className={adminArea} />
           ) : (
             <input {...common} type={x.kind === "number" ? "number" : x.kind === "date" ? "date" : "text"} min={x.kind === "number" ? 0 : undefined} className={adminField} />
           )}

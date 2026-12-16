@@ -101,3 +101,9 @@ Files: `src/components/volunteer/volunteer-ads.tsx`, `src/config/volunteer-ads.t
 - Featured projects: one is shown as a card; two or more rotate automatically every 5 seconds (pause on hover/focus, arrows and dots, no auto-rotation with reduced-motion).
 - Admin > Projects: the "Cause" field has an extra "Other (write a new one)" option. A typed cause is saved as written and appears as its own filter chip on /projects.
 - Uses the site's own fonts and the shared page hero (same size, Projects image).
+
+## Shajra Mubarakah (Library > Books)
+- New reading page `/library/shajra-mubarakah` in the original emerald and gold style (heartbeat watermark, mehrab heading, couplets). Works on phones and prints cleanly.
+- It heads the Books shelf in the Library, with Read and PDF buttons.
+- Admin > Website content > Shajra Mubarakah: edit the heading, couplets (`first line | second line`), upload the downloadable PDF, a Library cover, and publish or hide it.
+- Download PDF: the uploaded PDF wins. With none uploaded, the built-in A4 PDF (`public/downloads/shajra-mubarakah.pdf`) is offered only while the words are unchanged; otherwise the button becomes Save as PDF (print dialog).
