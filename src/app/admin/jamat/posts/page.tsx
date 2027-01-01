@@ -6,12 +6,12 @@ import { Button } from "@/components/ui/button";
 import { requireAdmin } from "@/lib/auth/session";
 import { jamatDb, jamatReady } from "@/lib/jamat/db";
 import { uploadsReady } from "@/lib/jamat/media";
-import { changePost, savePost, setLive } from "./actions";
+import { changePost, savePost, setAppBuild, setLive } from "./actions";
 
 export const metadata: Metadata = { title: "Jamat e Bahu posts and live", robots: { index: false } };
 
 const messages: Record<string, string> = {
-  saved: "Saved.", picture: "The pictures could not be uploaded. Check the files and the storage settings.", invalid: "Please fill in the title and text.", event: "An event needs a date and a location.", link: "Paste a YouTube link or a secure .m3u8 link.",
+  saved: "Saved.", build: "Only a super admin can set this. Enter a whole number.", picture: "The pictures could not be uploaded. Check the files and the storage settings.", invalid: "Please fill in the title and text.", event: "An event needs a date and a location.", link: "Paste a YouTube link or a secure .m3u8 link.",
   media: "This post has pictures. Hide it here, or delete it in the app.", forbidden: "Only a super admin can delete, with the box ticked.",
 };
 const input = "w-full rounded-xl border border-line bg-white px-3 py-2 text-sm";
@@ -59,6 +59,12 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
           {live?.active && <Button variant="outline" name="what" value="end">End live</Button>}
         </form>
       </section>
+      {user.role === "superadmin" && (
+        <form action={setAppBuild} className={`${card} flex flex-wrap items-end gap-3`}>
+          <label className="font-medium">Newest version code on Google Play<input name="build" type="number" min={1} required className={input} /></label>
+          <Button variant="outline">Show update banner to older apps</Button>
+        </form>
+      )}
       <details className={card}>
         <summary className="cursor-pointer font-semibold">New post or event</summary>
         <form action={savePost} className="mt-4 grid gap-3">

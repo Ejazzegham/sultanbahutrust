@@ -194,6 +194,10 @@ service cloud.firestore {
           && ((d.get('kind', '') == 'youtube' && d.get('videoId', '').matches('[A-Za-z0-9_-]{11}'))
            || (d.get('kind', '') == 'hls' && d.get('url', '').size() <= 500 && d.get('url', '').matches('https://[^ ]+[.]m3u8([?].*)?')))));
     }
+    match /systemSettings/appVersion {
+      allow read: if true;
+    }
+
     match /systemSettings/live {
       allow read: if true;
       allow create, update: if isContent() && validLive(request.resource.data);

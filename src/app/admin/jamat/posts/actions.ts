@@ -115,3 +115,13 @@ export async function setLive(f: FormData) {
   await log(admin.uid, f.get("what") === "end" ? "jamat.live.end" : "jamat.live.start", "live");
   done("saved");
 }
+
+/** The newest build live on Google Play. Older installs then show an update banner. */
+export async function setAppBuild(f: FormData) {
+  const admin = await requireAdmin();
+  const androidBuild = Number(f.get("build"));
+  if (admin.role !== "superadmin" || !Number.isInteger(androidBuild) || androidBuild < 1) done("build");
+  await jamatDb().collection("systemSettings").doc("appVersion").set({ androidBuild, updatedAt: FieldValue.serverTimestamp(), updatedBy: admin.uid });
+  await log(admin.uid, "jamat.app.version", String(androidBuild));
+  done("saved");
+}
