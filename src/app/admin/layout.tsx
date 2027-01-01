@@ -20,6 +20,7 @@ const groups: NavGroup[] = [
       { href: "/admin/donations", label: "Donations", icon: "donations" },
       { href: "/admin/users", label: "Donors and users", icon: "users" },
       { href: "/admin/volunteers", label: "Volunteers", icon: "volunteers" },
+      { href: "/admin/jamat", label: "Jamat e Bahu members", icon: "users" },
       { href: "/admin/messages", label: "Contact messages", icon: "messages" },
     ],
   },

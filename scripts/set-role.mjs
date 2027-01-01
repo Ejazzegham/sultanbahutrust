@@ -16,6 +16,6 @@ initializeApp({
 });
 const auth = getAuth();
 const user = await auth.getUserByEmail(email);
-await auth.setCustomUserClaims(user.uid, { role });
+await auth.setCustomUserClaims(user.uid, { ...user.customClaims, role });
 await auth.revokeRefreshTokens(user.uid);
 console.log(`${email} is now ${role}. They must sign in again.`);

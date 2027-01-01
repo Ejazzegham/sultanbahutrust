@@ -9,3 +9,5 @@ next-env.d.ts
 .vercel
 .firebase
 service-account*.json
+
+.env.copy

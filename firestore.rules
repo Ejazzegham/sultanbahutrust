@@ -47,5 +47,205 @@ service cloud.firestore {
     match /activityLogs/{id}          { allow read: if isAdmin(); }
     match /roles/{id}                 { allow read: if isAdmin(); }
     // No client writes anywhere except the owner's profile fields above.
+
+    // ===== Jamat e Bahu app =====
+
+
+    // ---------- helpers ----------
+    function adminPath() { return /databases/$(database)/documents/admins/$(request.auth.uid); }
+
+    // The caller's verified role, or '' when they are not a current, active admin.
+    function role() {
+      return (request.auth != null
+        && request.auth.token.get('appRole', '') != ''
+        && exists(adminPath())
+        && get(adminPath()).data.get('active', false) == true
+        && get(adminPath()).data.get('role', '') == request.auth.token.appRole)
+        ? request.auth.token.appRole : '';
+    }
+    function isSuper()       { return role() == 'super_admin'; }
+    function isContent()     { return role() in ['super_admin', 'content_admin']; }
+    function isMemberAdmin() { return role() in ['super_admin', 'member_manager']; }
+    function isRegional()    { return role() == 'regional_manager'; }
+    function ownProvince(id) { return isRegional() && request.auth.token.get('provinceId', '') == id; }
+
+    // An approved Khalifa: khalifaAccounts/{uid} says "approved". An admin approves it in the app; nobody can approve themselves.
+    function khalifaPath() { return /databases/$(database)/documents/khalifaAccounts/$(request.auth.uid); }
+    function isKhalifa() { return request.auth != null && exists(khalifaPath()) && get(khalifaPath()).data.get('status', '') == 'approved'; }
+    // A Khalifa reads only members of their own country and district.
+    function inKhalifaArea(d) {
+      return isKhalifa()
+        && d.get('countryId', '') == get(khalifaPath()).data.get('countryId', '-')
+        && d.get('districtKey', '') == get(khalifaPath()).data.get('districtKey', '-');
+    }
+
+    function shortText(v, max) { return v is string && v.size() > 0 && v.size() <= max; }
+    function onlyChanges(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
+
+    // ---------- geography (countries, provinces, districts, tehsils, localities) ----------
+    function validLocation(d) {
+      return d.keys().hasOnly(['name', 'active', 'createdAt', 'updatedAt', 'countryId', 'provinceId', 'districtId', 'tehsilId', 'type', 'code', 'nameUr'])
+        && shortText(d.name, 100)
+        && d.active is bool
+        && (!('type' in d) || d.type in ['city', 'union_council', 'village']);
+    }
+    match /{col}/{id} {
+      allow read: if col in ['countries', 'provinces', 'districts', 'tehsils', 'localities']
+        && (resource.data.active == true || isSuper());
+      // No delete: a location is deactivated instead, so members and Khalifas that point at it never dangle.
+      allow create: if col in ['countries', 'provinces', 'districts', 'tehsils', 'localities']
+        && isSuper() && validLocation(request.resource.data) && request.resource.data.createdAt == request.time;
+      allow update: if col in ['countries', 'provinces', 'districts', 'tehsils', 'localities']
+        && isSuper() && validLocation(request.resource.data) && onlyChanges(['name', 'active', 'updatedAt', 'type']);
+    }
+
+    // ---------- Khalifa directory ----------
+    function validKhalifa(d) {
+      return d.keys().hasOnly(['name', 'fatherName', 'designation', 'phone', 'address', 'profileImageUrl', 'leadershipLevel', 'jurisdiction',
+                               'countryId', 'provinceId', 'districtId', 'tehsilId', 'localityId', 'active', 'createdAt', 'updatedAt'])
+        && shortText(d.name, 100) && shortText(d.designation, 100)
+        && d.phone is string && d.phone.matches('[+][0-9]{8,15}')
+        && d.leadershipLevel in ['province', 'district', 'tehsil', 'locality']
+        && d.active is bool;
+    }
+    match /khalifas/{id} {
+      allow read: if resource.data.active == true || isSuper() || ownProvince(resource.data.get('provinceId', ''));
+      allow create: if validKhalifa(request.resource.data) && request.resource.data.createdAt == request.time
+        && (isSuper() || ownProvince(request.resource.data.get('provinceId', '')));
+      // Location fields cannot change after creation (a regional manager cannot move a record into another province).
+      allow update: if (isSuper() || ownProvince(resource.data.get('provinceId', '')))
+        && validKhalifa(request.resource.data)
+        && onlyChanges(['name', 'fatherName', 'designation', 'phone', 'address', 'profileImageUrl', 'active', 'updatedAt']);
+    }
+
+    // ---------- posts ----------
+    function validPost(d) {
+      return d.keys().hasOnly(['title', 'caption', 'media', 'postType', 'published', 'archived', 'publishedAt', 'createdBy', 'updatedAt'])
+        && shortText(d.title, 150) && shortText(d.caption, 5000)
+        && d.media is list && d.media.size() <= 10
+        && d.postType in ['text', 'event', 'image', 'video']
+        && d.published is bool && d.archived is bool;
+    }
+    match /posts/{id} {
+      allow read: if (resource.data.published == true && resource.data.archived == false) || isContent();
+      allow create: if isContent() && validPost(request.resource.data)
+        && request.resource.data.createdBy == request.auth.uid && request.resource.data.publishedAt == request.time;
+      allow update: if isContent() && validPost(request.resource.data)
+        && request.resource.data.createdBy == resource.data.createdBy;
+      // no delete
+    }
+
+    // ---------- media registry ----------
+    // The cleanup deletes files by reading this registry, so a record may only claim files inside its own post's folder.
+    function validMedia(d) {
+      return d.keys().hasOnly(['storagePath', 'publicUrl', 'mediaType', 'fileSize', 'ownerPostId', 'ownerEventId',
+                               'uploadStatus', 'deletionStatus', 'createdAt', 'publishedAt', 'uploadedBy'])
+        && d.ownerPostId is string && d.ownerPostId.matches('[A-Za-z0-9]{10,40}')
+        && d.storagePath is string && d.storagePath.matches('posts/' + d.ownerPostId + '/[A-Za-z0-9_-]+[.](webp|mp4)')
+        && (d.ownerEventId == null || d.ownerEventId == d.ownerPostId)
+        && d.mediaType in ['image', 'video']
+        && d.uploadStatus in ['temporary', 'published']
+        && d.get('deletionStatus', 'none') == 'none';
+    }
+    match /appMedia/{id} {
+      allow read: if isContent();
+      allow create: if isContent() && validMedia(request.resource.data);
+      // Files already being deleted by the Worker are off limits.
+      allow update: if isContent() && validMedia(request.resource.data) && resource.data.get('deletionStatus', 'none') == 'none';
+    }
+
+    // ---------- events ----------
+    match /events/{id} {
+      allow read: if resource.data.status == 'active' || isContent();
+      allow create: if isContent()
+        && request.resource.data.keys().hasOnly(['title', 'description', 'eventDate', 'eventLocation', 'relatedPostId', 'isPrimary', 'status', 'publishedAt'])
+        && shortText(request.resource.data.title, 150) && shortText(request.resource.data.description, 5000)
+        && request.resource.data.eventDate is timestamp && shortText(request.resource.data.eventLocation, 200)
+        && request.resource.data.status == 'active' && request.resource.data.isPrimary == true
+        && request.resource.data.relatedPostId == id && request.resource.data.publishedAt == request.time
+        && existsAfter(/databases/$(database)/documents/posts/$(id));   // an event must be published together with its post
+      // The app may only mark an event as replaced. The cleanup states are owned by the Worker.
+      allow update: if isContent() && onlyChanges(['isPrimary', 'status', 'replacedAt'])
+        && request.resource.data.status == 'replaced' && request.resource.data.isPrimary == false;
+    }
+
+    // ---------- primary event pointer ----------
+    // Must always point to an event that is active after the same write, so the ticker never points at nothing.
+    match /systemSettings/primaryEvent {
+      allow read: if true;
+      allow create, update: if isContent()
+        && request.resource.data.keys().hasOnly(['activeEventId', 'updatedAt', 'updatedBy', 'version'])
+        && request.resource.data.activeEventId is string
+        && request.resource.data.updatedBy == request.auth.uid && request.resource.data.updatedAt == request.time
+        && request.resource.data.version is int
+        && existsAfter(/databases/$(database)/documents/events/$(request.resource.data.activeEventId))
+        && getAfter(/databases/$(database)/documents/events/$(request.resource.data.activeEventId)).data.status == 'active';
+    }
+
+    // ---------- live broadcast ----------
+    // One document drives the Live banner and Live screen in every app. Anyone may watch; only content admins start or end it.
+    // YouTube is stored as an 11-character video id; a direct stream must be a secure .m3u8 link.
+    function validLive(d) {
+      return d.keys().hasOnly(['active', 'title', 'kind', 'videoId', 'url', 'startedAt', 'updatedAt', 'updatedBy'])
+        && d.active is bool
+        && d.updatedBy == request.auth.uid && d.updatedAt == request.time
+        && (d.active == false || (
+          shortText(d.title, 100)
+          && ((d.get('kind', '') == 'youtube' && d.get('videoId', '').matches('[A-Za-z0-9_-]{11}'))
+           || (d.get('kind', '') == 'hls' && d.get('url', '').size() <= 500 && d.get('url', '').matches('https://[^ ]+[.]m3u8([?].*)?')))));
+    }
+    match /systemSettings/live {
+      allow read: if true;
+      allow create, update: if isContent() && validLive(request.resource.data);
+    }
+
+    // ---------- members (private) ----------
+    match /members/{id} {
+      allow read: if isMemberAdmin() || inKhalifaArea(resource.data);
+      // create: never from the app (Worker only).
+      allow update: if isMemberAdmin()
+        && onlyChanges(['registrationStatus', 'approvedAt', 'approvedBy', 'updatedAt'])
+        && request.resource.data.registrationStatus in ['approved', 'rejected']
+        && request.resource.data.approvedBy == request.auth.uid
+        && request.resource.data.approvedAt == request.time;
+    }
+
+    // ---------- Khalifa accounts (a signed-in person asks for Khalifa access; an admin approves) ----------
+    function validKhalifaRequest(d) {
+      return d.keys().hasOnly(['name', 'phone', 'email', 'countryId', 'countryName', 'provinceId', 'districtId', 'districtName', 'districtKey', 'status', 'createdAt'])
+        && d.get('provinceId', '') is string && d.get('provinceId', '').size() <= 64
+        && shortText(d.name, 100) && d.phone is string && d.phone.matches('[+][1-9][0-9]{7,14}')
+        && d.get('email', '') is string && d.get('email', '').size() <= 200
+        && shortText(d.countryId, 64) && shortText(d.countryName, 100)
+        && shortText(d.districtId, 64) && shortText(d.districtName, 100) && shortText(d.districtKey, 140)
+        && d.status == 'pending' && d.createdAt == request.time;
+    }
+    match /khalifaAccounts/{uid} {
+      allow get: if request.auth != null && (request.auth.uid == uid || isMemberAdmin());
+      allow list: if isMemberAdmin();
+      // One request per signed-in person, always starting as pending. After that only an admin can change it.
+      allow create: if request.auth != null && request.auth.uid == uid && validKhalifaRequest(request.resource.data);
+      allow update: if isMemberAdmin()
+        && onlyChanges(['status', 'reviewedAt', 'reviewedBy'])
+        && request.resource.data.status in ['approved', 'rejected']
+        && request.resource.data.reviewedBy == request.auth.uid
+        && request.resource.data.reviewedAt == request.time;
+      // Delete account: only the owner, and never an admin.
+      allow delete: if request.auth != null && request.auth.uid == uid && role() == '';
+    }
+
+    // ---------- admins and audit trail ----------
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;   // lets an admin read their own record
+      allow list: if isSuper();
+      // writes: only scripts/create-admin.mjs (service account).
+    }
+    match /auditLogs/{id} {
+      allow read: if isSuper();
+      // writes: only the Worker / scripts.
+    }
+
+    // Everything else (notifications, tokens, future collections): closed until a rule is written for it.
+    match /{document=**} { allow read, write: if false; }
   }
 }

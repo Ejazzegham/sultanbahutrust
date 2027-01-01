@@ -68,6 +68,7 @@ export const mainNav: NavItem[] = [
   { label: "Volunteer", href: "/volunteer" },
   { label: "Library", href: "/library" },
   { label: "News", href: "/news" },
+  { label: "Jamat e Bahu", href: "/jamat-e-bahu" },
   { label: "About Us", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
