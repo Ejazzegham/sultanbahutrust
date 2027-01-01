@@ -60,6 +60,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
       {header}
       <Link href="/admin/jamat/khalifas" className="inline-block text-sm font-semibold underline">Khalifas and access requests</Link>
       <Link href="/admin/jamat/posts" className="ml-4 inline-block text-sm font-semibold underline">Posts, events and live</Link>
+      <Link href="/admin/jamat/locations" className="ml-4 inline-block text-sm font-semibold underline">Locations</Link>
       {messages[msg] && <p role="status" className="rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-900">{messages[msg]}</p>}
       <details className={card}>
         <summary className="cursor-pointer font-semibold">Add a member</summary>

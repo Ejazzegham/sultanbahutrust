@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { Container } from "@/components/common/container";
 import { PageHero } from "@/components/common/page-hero";
 import { jamatDb, jamatReady } from "@/lib/jamat/db";
-import { card, Prayer, RegisterForm, Tasbeeh } from "./widgets";
+import { card, RegisterForm } from "./widgets";
 
-export const metadata: Metadata = { title: "Jamat e Bahu", description: "News, events, live mehfil, prayer times and membership of Jamat e Bahu." };
+export const metadata: Metadata = { title: "Jamat e Bahu", description: "News, events, live mehfil and membership of Jamat e Bahu." };
 export const revalidate = 60;
 
 async function load() {
@@ -52,8 +52,7 @@ export default async function Page() {
             <p className="text-sm font-semibold">{new Intl.DateTimeFormat("en-PK", { dateStyle: "full", timeZone: "Asia/Karachi" }).format(e.eventDate.toDate())} · {e.eventLocation}</p>
           </section>
         ))}
-        <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
-          <div className="space-y-4">
+        <div className="space-y-4">
             <h2 className="font-serif text-2xl font-semibold">Latest posts</h2>
             {!data?.posts.length && <p className="text-muted">No posts yet.</p>}
             {data?.posts.map((p) => (
@@ -67,8 +66,6 @@ export default async function Page() {
               </article>
             ))}
           </div>
-          <aside className="space-y-6"><Prayer /><Tasbeeh /></aside>
-        </div>
         {!!data?.khalifas.length && (
           <section>
             <h2 className="mb-4 font-serif text-2xl font-semibold">Khalifa directory</h2>
