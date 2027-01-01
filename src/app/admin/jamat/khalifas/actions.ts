@@ -40,10 +40,12 @@ export async function saveKhalifa(f: FormData) {
     id = docId(f);
     await khalifas.doc(id).update({ ...data, updatedAt: now });
   } else {
-    // A new record takes its area from an approved Khalifa account.
-    const k = (await jamatDb().collection("khalifaAccounts").doc(docId(f, "area")).get()).data();
-    if (k?.status !== "approved" || !k.provinceId) done("area");
-    id = (await khalifas.add({ ...data, countryId: k!.countryId, provinceId: k!.provinceId, districtId: k!.districtId, leadershipLevel: "district", jurisdiction: k!.districtName, active: true, createdAt: now })).id;
+    const countryId = text(f, "countryId", 2).toUpperCase();
+    const provinceId = text(f, "provinceId", 80);
+    const districtId = text(f, "districtId", 80);
+    const jurisdiction = text(f, "jurisdiction", 100);
+    if (!/^[A-Z]{2}$/.test(countryId) || !provinceId || !districtId || !jurisdiction) done("area");
+    id = (await khalifas.add({ ...data, countryId, provinceId, districtId, leadershipLevel: "district", jurisdiction, active: true, createdAt: now })).id;
   }
   await log(admin.uid, "jamat.khalifa.save", id);
   done("saved");

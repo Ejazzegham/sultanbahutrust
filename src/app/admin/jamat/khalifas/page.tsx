@@ -5,12 +5,13 @@ import { PageHeader, StatusBadge } from "@/components/admin/kit";
 import { Button } from "@/components/ui/button";
 import { requireAdmin } from "@/lib/auth/session";
 import { jamatDb, jamatReady } from "@/lib/jamat/db";
+import { AreaPicker } from "./area-picker";
 import { changeKhalifa, decideRequest, saveKhalifa } from "./actions";
 
 export const metadata: Metadata = { title: "Jamat e Bahu Khalifas", robots: { index: false } };
 
 const messages: Record<string, string> = {
-  saved: "Saved.", invalid: "Please check the details.", area: "Choose an area that has a province.", confirm: "Tick the box to delete.", forbidden: "Only a super admin can delete.",
+  saved: "Saved.", invalid: "Please check the details.", area: "Choose the province and district.", confirm: "Tick the box to delete.", forbidden: "Only a super admin can delete.",
 };
 const input = "w-full rounded-xl border border-line bg-white px-3 py-2 text-sm";
 const card = "rounded-3xl border border-line bg-white p-5 text-sm shadow-card break-words";
@@ -66,7 +67,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
         <summary className="cursor-pointer font-semibold">Add a Khalifa</summary>
         <form action={saveKhalifa} className="mt-4 grid gap-3 sm:grid-cols-2">
           <Fields />
-          <label className="font-medium">Area<select name="area" required className={input}>{approved.docs.filter((d) => d.data().provinceId).map((d) => <option key={d.id} value={d.id}>{d.data().districtName}, {d.data().countryName}</option>)}</select></label>
+          <AreaPicker />
           <Button variant="emerald" className="sm:col-span-2">Add</Button>
         </form>
       </details>
