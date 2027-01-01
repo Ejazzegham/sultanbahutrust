@@ -41,11 +41,18 @@ export async function saveKhalifa(f: FormData) {
     await khalifas.doc(id).update({ ...data, updatedAt: now });
   } else {
     const countryId = text(f, "countryId", 2).toUpperCase();
-    const provinceId = text(f, "provinceId", 80);
-    const districtId = text(f, "districtId", 80);
-    const jurisdiction = text(f, "jurisdiction", 100);
-    if (!/^[A-Z]{2}$/.test(countryId) || !provinceId || !districtId || !jurisdiction) done("area");
-    id = (await khalifas.add({ ...data, countryId, provinceId, districtId, leadershipLevel: "district", jurisdiction, active: true, createdAt: now })).id;
+    const [provinceId, districtId, tehsilId] = ["provinceId", "districtId", "tehsilId"].map((k) => text(f, k, 80));
+    const [provinceName, districtName, tehsilName, localityName] = ["provinceName", "districtName", "tehsilName", "unionCouncil"].map((k) => text(f, k, 100));
+    if (!/^[A-Z]{2}$/.test(countryId) || !provinceId || !provinceName || !districtId || !districtName) done("area");
+    id = (await khalifas.add({
+      ...data, countryId, provinceId, provinceName, districtId, districtName,
+      ...(tehsilId && tehsilName && { tehsilId, tehsilName }),
+      ...(localityName && { localityId: "manual", localityName }),
+      // The app's directory groups by the smallest area given.
+      leadershipLevel: localityName ? "locality" : tehsilName ? "tehsil" : "district",
+      jurisdiction: [localityName, tehsilName, districtName, provinceName].filter(Boolean).join(", "),
+      active: true, createdAt: now,
+    })).id;
   }
   await log(admin.uid, "jamat.khalifa.save", id);
   done("saved");

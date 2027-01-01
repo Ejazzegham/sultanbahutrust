@@ -102,7 +102,12 @@ service cloud.firestore {
     // ---------- Khalifa directory ----------
     function validKhalifa(d) {
       return d.keys().hasOnly(['name', 'fatherName', 'designation', 'phone', 'address', 'profileImageUrl', 'leadershipLevel', 'jurisdiction',
-                               'countryId', 'provinceId', 'districtId', 'tehsilId', 'localityId', 'active', 'createdAt', 'updatedAt'])
+                               'countryId', 'provinceId', 'districtId', 'tehsilId', 'localityId', 'active', 'createdAt', 'updatedAt',
+                               'provinceName', 'districtName', 'tehsilName', 'localityName'])
+        && d.get('provinceName', '') is string && d.get('provinceName', '').size() <= 100
+        && d.get('districtName', '') is string && d.get('districtName', '').size() <= 100
+        && d.get('tehsilName', '') is string && d.get('tehsilName', '').size() <= 100
+        && d.get('localityName', '') is string && d.get('localityName', '').size() <= 100
         && shortText(d.name, 100) && shortText(d.designation, 100)
         && d.phone is string && d.phone.matches('[+][0-9]{8,15}')
         && d.leadershipLevel in ['province', 'district', 'tehsil', 'locality']
